@@ -1,0 +1,17 @@
+{
+  "idx": 99,
+  "name": "huffman-Frequency.v-frequency_list_unique",
+  "project": "huffman",
+  "file": "theories/Frequency.v",
+  "lemma": "frequency_list_unique",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 49.33,
+  "llm_requests": 8,
+  "prompt_tokens": 15048,
+  "completion_tokens": 15957,
+  "total_tokens": 31005,
+  "proof_len": 208
+}

@@ -1,0 +1,21 @@
+{
+  "example_name": "group-theory-g3.v-T_1_6_4",
+  "project_name": "CoqGym/coq_projects/group-theory",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 1,
+  "evaluated_candidates": 0,
+  "winners": 0,
+  "losers": 0,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 0,
+  "memo_hits": 0,
+  "fail_fast_skips": 0,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 16352,
+  "completion_tokens": 16355,
+  "elapsed_sec": 43.25
+}

@@ -1,0 +1,17 @@
+{
+  "idx": 45,
+  "name": "verdi-raft-AllEntriesLeaderSublogProof.v-allEntries_leader_sublog_append_entries",
+  "project": "verdi-raft",
+  "file": "raft-proofs/AllEntriesLeaderSublogProof.v",
+  "lemma": "allEntries_leader_sublog_append_entries",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 210.26,
+  "llm_requests": 8,
+  "prompt_tokens": 17424,
+  "completion_tokens": 31438,
+  "total_tokens": 48862,
+  "proof_len": 0
+}

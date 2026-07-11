@@ -1,0 +1,17 @@
+{
+  "idx": 94,
+  "name": "coq-wigderson-restrict.v-restrict_agree",
+  "project": "coq-wigderson",
+  "file": "restrict.v",
+  "lemma": "restrict_agree",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 100.98,
+  "llm_requests": 8,
+  "prompt_tokens": 15048,
+  "completion_tokens": 21919,
+  "total_tokens": 36967,
+  "proof_len": 0
+}

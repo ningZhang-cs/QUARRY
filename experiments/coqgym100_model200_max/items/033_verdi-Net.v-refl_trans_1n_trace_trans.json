@@ -1,0 +1,17 @@
+{
+  "idx": 33,
+  "name": "verdi-Net.v-refl_trans_1n_trace_trans",
+  "project": "verdi",
+  "file": "core/Net.v",
+  "lemma": "refl_trans_1n_trace_trans",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 85.68,
+  "llm_requests": 8,
+  "prompt_tokens": 12232,
+  "completion_tokens": 28031,
+  "total_tokens": 40263,
+  "proof_len": 0
+}

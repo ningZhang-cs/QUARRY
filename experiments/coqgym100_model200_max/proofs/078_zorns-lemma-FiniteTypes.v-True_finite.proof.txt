@@ -1,0 +1,28 @@
+Lemma aux_option_false_finite : FiniteT (option False).
+Proof.
+ sauto lq: on.
+Qed.
+
+Lemma aux_true_option_false_g_left : forall (x : option False), eq ((fun _ : True => None) ((fun _ : option False => I) x)) x.
+Proof.
+ sauto lq: on.
+Qed.
+
+Lemma aux_true_option_false_g_right : forall (y : True), eq ((fun _ : option False => I) ((fun _ : True => None) y)) y.
+Proof.
+ sauto lq: on.
+Qed.
+
+Lemma aux_true_option_false_invertible : invertible (fun _ : option False => I).
+Proof.
+apply intro_invertible with (fun _ : True => None).
+- exact aux_true_option_false_g_left.
+- exact aux_true_option_false_g_right.
+Qed.
+
+Lemma True_finite: FiniteT True.
+Proof.
+apply (bij_finite (option False) True (fun _ : option False => I)).
+- apply aux_option_false_finite.
+- apply aux_true_option_false_invertible.
+Qed.

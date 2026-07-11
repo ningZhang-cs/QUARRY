@@ -1,0 +1,6 @@
+Theorem Rmult_gt_compat_l_rev:
+  forall n m p : R, (p > 0)%R -> (p * n > p * m)%R -> (n > m)%R.
+Proof.
+intros n m p H H0.
+exact (Rmult_lt_compat_l_rev m n p H H0).
+Qed.

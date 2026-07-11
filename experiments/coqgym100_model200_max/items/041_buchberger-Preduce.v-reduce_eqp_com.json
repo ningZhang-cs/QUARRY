@@ -1,0 +1,17 @@
+{
+  "idx": 41,
+  "name": "buchberger-Preduce.v-reduce_eqp_com",
+  "project": "buchberger",
+  "file": "theories/Preduce.v",
+  "lemma": "reduce_eqp_com",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example buchberger-Preduce.v-reduce_eqp_com exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 16920,
+  "completion_tokens": 27241,
+  "total_tokens": 44161,
+  "proof_len": 0
+}

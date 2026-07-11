@@ -1,0 +1,17 @@
+{
+  "idx": 29,
+  "name": "PolTac-PolAux.v-eq_Rgt_trans_r",
+  "project": "PolTac",
+  "file": "PolAux.v",
+  "lemma": "eq_Rgt_trans_r",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 4.49,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 89
+}

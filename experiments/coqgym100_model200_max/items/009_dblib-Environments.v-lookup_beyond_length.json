@@ -1,0 +1,17 @@
+{
+  "idx": 9,
+  "name": "dblib-Environments.v-lookup_beyond_length",
+  "project": "dblib",
+  "file": "src/Environments.v",
+  "lemma": "lookup_beyond_length",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 54.25,
+  "llm_requests": 8,
+  "prompt_tokens": 16344,
+  "completion_tokens": 25334,
+  "total_tokens": 41678,
+  "proof_len": 536
+}

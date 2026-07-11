@@ -1,0 +1,28 @@
+Lemma aux_pl_non_empty_prec_empty : forall m : Map bool, pl_non_empty m prec_empty = true.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_pl_path_incl_nil_self : pl_path_incl pl_path_nil prec_empty.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_pl_path_true_nil_all : forall m : Map bool, pl_path_true pl_path_nil m.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_combine_nil_empty : (forall m : Map bool, pl_non_empty m prec_empty = true) -> pl_path_incl pl_path_nil prec_empty -> (forall m : Map bool, pl_path_true pl_path_nil m) -> pl_non_empty_path_true_def_0 pl_path_nil prec_empty.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma pl_non_empty_path_true_0 :
+ pl_non_empty_path_true_def_0 pl_path_nil prec_empty.
+Proof.
+apply aux_combine_nil_empty.
+- exact aux_pl_non_empty_prec_empty.
+- exact aux_pl_path_incl_nil_self.
+- exact aux_pl_path_true_nil_all.
+Qed.

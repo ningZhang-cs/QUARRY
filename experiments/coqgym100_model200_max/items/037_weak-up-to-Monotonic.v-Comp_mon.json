@@ -1,0 +1,17 @@
+{
+  "idx": 37,
+  "name": "weak-up-to-Monotonic.v-Comp_mon",
+  "project": "weak-up-to",
+  "file": "Monotonic.v",
+  "lemma": "Comp_mon",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 44.01,
+  "llm_requests": 8,
+  "prompt_tokens": 13576,
+  "completion_tokens": 28974,
+  "total_tokens": 42550,
+  "proof_len": 450
+}

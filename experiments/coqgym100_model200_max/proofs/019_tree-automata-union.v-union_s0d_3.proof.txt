@@ -1,0 +1,4 @@
+Lemma union_s0d_3 : union_s_prd0 (M0 prec_list).
+Proof.
+ sfirstorder.
+Qed.

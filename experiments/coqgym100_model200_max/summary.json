@@ -1,0 +1,60 @@
+{
+  "total": 100,
+  "solved": 55,
+  "success_rate": 0.55,
+  "leaf_solved": 55,
+  "decomp_solved": 0,
+  "timed_out": 19,
+  "wall_seconds": 3929.18,
+  "wall_minutes": 65.49,
+  "total_llm_requests": 720,
+  "avg_llm_requests": 7.2,
+  "total_tokens": 3852726,
+  "avg_tokens": 38527.3,
+  "checkpoints": {
+    "1m": {
+      "solved": 39,
+      "rate": 0.39
+    },
+    "2m": {
+      "solved": 48,
+      "rate": 0.48
+    },
+    "3m": {
+      "solved": 49,
+      "rate": 0.49
+    },
+    "5m": {
+      "solved": 52,
+      "rate": 0.52
+    },
+    "10m": {
+      "solved": 55,
+      "rate": 0.55
+    }
+  },
+  "config": {
+    "dataset_pkl": "data/COQGYM_TEST_SAMPLED_DATASET.pkl",
+    "out_dir": "experiments/coqgym100_model200_max",
+    "difficulty_model": "repro_tools/models/difficulty_model_200.json",
+    "disable_ranking": false,
+    "ranking_strategy": "weighted",
+    "ranking_aggregation": "max",
+    "ranking_random_seed": 0,
+    "model": "openai/gpt-5.2",
+    "rollout": 8,
+    "online_top_b": 1,
+    "online_try_all_topb": false,
+    "max_depth": 5,
+    "max_requests": 60,
+    "max_minutes": 10.0,
+    "hammer_timeout": 30,
+    "use_direct_proof": false,
+    "workers": 5,
+    "trace": true,
+    "resume": true,
+    "run_id": "coqgym100_model200_max",
+    "lemmas": "",
+    "limit": 0
+  }
+}

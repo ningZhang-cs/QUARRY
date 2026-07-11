@@ -1,0 +1,17 @@
+{
+  "idx": 77,
+  "name": "buchberger-Buch.v-buch_reds",
+  "project": "buchberger",
+  "file": "theories/Buch.v",
+  "lemma": "buch_reds",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 18.06,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 191
+}

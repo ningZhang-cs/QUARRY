@@ -1,0 +1,254 @@
+Lemma aux_two_list_l_add : forall (c1 : node) (s : S.t),
+S.In c1 (S.add c1 s).
+Proof.
+ sfirstorder use: SP.Dec.F.add_iff unfold: PositiveOrderedTypeBits.t, PositiveSet.elt, node.
+Qed.
+
+Lemma aux_two_list_l_unfold : forall (c1 c2 : node),
+S.In c1 (S.add c1 (S.add c2 S.empty)) -> S.In c1 (SP.of_list [c1; c2]).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_in_two_list_left : forall (c1 c2 : node),
+S.In c1 (SP.of_list [c1; c2]).
+Proof.
+intros c1 c2.
+apply aux_two_list_l_unfold.
+apply aux_two_list_l_add.
+Qed.
+
+Lemma aux_two_list_r_in_empty_add : forall (c : node),
+S.In c (S.add c S.empty).
+Proof.
+ strivial use: SP.Dec.F.add_iff unfold: PositiveOrderedTypeBits.t, PositiveSet.elt, PositiveSet.singleton, PositiveSet.empty, node.
+Qed.
+
+Lemma aux_two_list_r_add_mono : forall (c1 c2 : node) (s : S.t),
+S.In c2 s -> S.In c2 (S.add c1 s).
+Proof.
+ hauto use: SP.Dec.FSetDecideTestCases.test_iff_conj unfold: PositiveOrderedTypeBits.t, PositiveSet.elt, node.
+Qed.
+
+Lemma aux_two_list_r_of_list_eq : forall (c1 c2 : node),
+S.In c2 (S.add c1 (S.add c2 S.empty)) -> S.In c2 (SP.of_list [c1; c2]).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_in_two_list_right : forall (c1 c2 : node),
+S.In c2 (SP.of_list [c1; c2]).
+Proof.
+intros c1 c2.
+apply aux_two_list_r_of_list_eq.
+apply aux_two_list_r_add_mono.
+apply aux_two_list_r_in_empty_add.
+Qed.
+
+Lemma aux_two_color_step_v_unfold : forall (g : graph) (v : node) c1 c2 f,
+M.find v (two_color_step g v c1 c2 f) = M.find v (M.add v c1 (constant_color (adj g v) c2)).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_two_color_step_v_add_some : forall (v c1 : node) (m : coloring),
+M.find v (M.add v c1 m) = Some c1.
+Proof.
+ srun (eauto) use: PositiveMap.gss unfold: node, PositiveOrderedTypeBits.t, PositiveMap.key, coloring.
+Qed.
+
+Lemma aux_two_color_step_v_some_inj : forall (c1 ci : node),
+Some c1 = Some ci -> c1 = ci.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_two_color_step_v_eq_sym : forall (x y : node),
+x = y -> y = x.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_two_color_step_v_eq : forall (g : graph) (v : node) c1 c2 f ci,
+M.find v (two_color_step g v c1 c2 f) = Some ci ->
+ci = c1.
+Proof.
+intros g v c1 c2 f ci H.
+rewrite (aux_two_color_step_v_unfold g v c1 c2 f) in H.
+rewrite (aux_two_color_step_v_add_some v c1 (constant_color (adj g v) c2)) in H.
+apply (aux_two_color_step_v_eq_sym c1 ci).
+apply (aux_two_color_step_v_some_inj c1 ci).
+exact H.
+Qed.
+
+Lemma aux_two_color_step_adj_eq : forall (g : graph) (v : node) c1 c2 f i ci,
+no_selfloop g ->
+S.In i (adj g v) ->
+M.find i (two_color_step g v c1 c2 f) = Some ci ->
+ci = c2.
+Proof.
+ hauto use: @constant_color_inv2, @constant_color_colors, in_adj_exists, two_color_step_colors_adj_c2 unfold: two_color_step, PositiveSet.elt, PositiveMap.key, nodeset.
+Qed.
+
+Lemma aux_two_color_step_in_palette : forall (g : graph) (v : node) c1 c2 i ci,
+no_selfloop g ->
+M.find i (two_color_step g v c1 c2 (@M.empty _)) = Some ci ->
+S.In ci (SP.of_list [c1; c2]).
+Proof.
+intros g v c1 c2 i ci Hns Hfind.
+destruct (two_color_step_inv g v c1 c2 (@M.empty _) ci i Hfind) as [Heq | Hadj].
+- rewrite Heq in Hfind.
+rewrite (aux_two_color_step_v_eq g v c1 c2 (@M.empty _) ci Hfind).
+apply aux_in_two_list_left.
+- rewrite (aux_two_color_step_adj_eq g v c1 c2 (@M.empty _) i ci Hns Hadj Hfind).
+apply aux_in_two_list_right.
+Qed.
+
+Lemma aux_two_color_step_v_adj_neq : forall (g : graph) (v j : node) c1 c2 ci cj,
+c1 <> c2 ->
+no_selfloop g ->
+S.In j (adj g v) ->
+M.find v (two_color_step g v c1 c2 (@M.empty _)) = Some ci ->
+M.find j (two_color_step g v c1 c2 (@M.empty _)) = Some cj ->
+ci <> cj.
+Proof.
+ hauto use: two_color_step_colors_v_c1, @constant_color_inv2, PositiveMap.gso unfold: node, PositiveSet.elt, two_color_step, no_selfloop, PositiveOrderedTypeBits.t, PositiveMap.key, coloring.
+Qed.
+
+Lemma aux_two_color_step_adj_v_neq : forall (g : graph) (v i : node) c1 c2 ci cj,
+c1 <> c2 ->
+no_selfloop g ->
+undirected g ->
+S.In v (adj g i) ->
+M.find i (two_color_step g v c1 c2 (@M.empty _)) = Some ci ->
+M.find v (two_color_step g v c1 c2 (@M.empty _)) = Some cj ->
+ci <> cj.
+Proof.
+ hauto use: two_color_step_colors_v_c1, PositiveMap.gso, @constant_color_inv2 unfold: two_color_step, PositiveSet.elt, PositiveMap.key, node, coloring, no_selfloop, PositiveOrderedTypeBits.t.
+Qed.
+
+Lemma aux_adj_has_color : forall (g : graph) (p : colors) (m : coloring) (u x : node),
+undirected g ->
+coloring_complete p g m ->
+S.In x (adj g u) ->
+exists cx, M.find x m = Some cx.
+Proof.
+ sfirstorder use: undirected_adj_in unfold: node, PositiveSet.elt, PositiveOrderedTypeBits.t, PositiveMap.key, PositiveMap.In, PositiveMap.MapsTo, coloring_complete.
+Qed.
+
+Lemma aux_color_in_two_c_ok : forall (p : colors) (g : graph) (m : coloring),
+coloring_complete p g m ->
+coloring_ok p g m.
+Proof.
+ hauto lq: on.
+Qed.
+
+Lemma aux_color_in_two_c_in_palette : forall (p : colors) (g : graph) (m : coloring) (x y cx : node),
+coloring_ok p g m ->
+S.In y (adj g x) ->
+M.find x m = Some cx ->
+S.In cx p.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_color_in_two_c_of_list_to_add : forall (cx c1 c2 : node),
+S.In cx (SP.of_list [c1; c2]) ->
+S.In cx (S.add c1 (S.add c2 S.empty)).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_color_in_two_c_add_two_inv : forall (cx c1 c2 : node),
+S.In cx (S.add c1 (S.add c2 S.empty)) ->
+cx = c1 \/ cx = c2.
+Proof.
+ qauto use: SP.Dec.F.add_iff, PositiveSet.singleton_1 unfold: PositiveSet.empty, node, PositiveOrderedTypeBits.t, PositiveSet.elt, PositiveSet.singleton.
+Qed.
+
+Lemma aux_color_in_two_colors : forall (g : graph) (c1 c2 : node) (m : coloring) (x y cx : node),
+coloring_complete (SP.of_list [c1; c2]) g m ->
+S.In y (adj g x) ->
+M.find x m = Some cx ->
+cx = c1 \/ cx = c2.
+Proof.
+intros g c1 c2 m x y cx H H0 H1.
+apply aux_color_in_two_c_add_two_inv.
+apply aux_color_in_two_c_of_list_to_add.
+apply (aux_color_in_two_c_in_palette (SP.of_list [c1; c2]) g m x y cx).
+- apply aux_color_in_two_c_ok. exact H.
+- exact H0.
+- exact H1.
+Qed.
+
+Lemma aux_adj_colors_neq : forall (g : graph) (p : colors) (m : coloring) (x y cx cy : node),
+coloring_complete p g m ->
+S.In y (adj g x) ->
+M.find x m = Some cx ->
+M.find y m = Some cy ->
+cx <> cy.
+Proof.
+ strivial unfold: coloring_ok, PositiveSet.elt, node, PositiveOrderedTypeBits.t, coloring_complete.
+Qed.
+
+Lemma aux_three_neq_in_two_false : forall (cv ci cj c1 c2 : node),
+(cv = c1 \/ cv = c2) ->
+(ci = c1 \/ ci = c2) ->
+(cj = c1 \/ cj = c2) ->
+cv <> ci ->
+cv <> cj ->
+ci <> cj ->
+False.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_no_triangle_in_2_col : forall (g : graph) (v i j : node) c1 c2 m,
+undirected g ->
+coloring_complete (SP.of_list [c1; c2]) g m ->
+S.In i (adj g v) ->
+S.In j (adj g v) ->
+S.In j (adj g i) ->
+False.
+Proof.
+intros g v i j c1 c2 m Hg Hcomp Hvi Hvj Hij.
+assert (Hiv : S.In v (adj g i)).
+{ apply Hg. exact Hvi. }
+destruct (aux_adj_has_color g (SP.of_list [c1; c2]) m i v Hg Hcomp Hiv) as [cv Hcv].
+destruct (aux_adj_has_color g (SP.of_list [c1; c2]) m v i Hg Hcomp Hvi) as [ci Hci].
+destruct (aux_adj_has_color g (SP.of_list [c1; c2]) m v j Hg Hcomp Hvj) as [cj Hcj].
+apply (aux_three_neq_in_two_false cv ci cj c1 c2).
+- exact (aux_color_in_two_colors g c1 c2 m v i cv Hcomp Hvi Hcv).
+- exact (aux_color_in_two_colors g c1 c2 m i j ci Hcomp Hij Hci).
+- apply (aux_color_in_two_colors g c1 c2 m j v cj Hcomp).
++ apply Hg. exact Hvj.
++ exact Hcj.
+- exact (aux_adj_colors_neq g (SP.of_list [c1; c2]) m v i cv ci Hcomp Hvi Hcv Hci).
+- exact (aux_adj_colors_neq g (SP.of_list [c1; c2]) m v j cv cj Hcomp Hvj Hcv Hcj).
+- exact (aux_adj_colors_neq g (SP.of_list [c1; c2]) m i j ci cj Hcomp Hij Hci Hcj).
+Qed.
+
+Lemma two_color_step_correct : forall (g : graph) (v : node) c1 c2,
+    c1 <> c2 ->
+    no_selfloop g ->
+    undirected g ->
+    M.In v g ->
+    (exists m, two_coloring m (SP.of_list [c1;c2]) /\ coloring_complete (SP.of_list [c1;c2]) g m) ->
+    coloring_ok (SP.of_list [c1;c2]) g (two_color_step g v c1 c2 (@M.empty _)).
+Proof.
+intros g v c1 c2 Hneq Hns Hund Hvin Hm.
+destruct Hm as [m [H2c Hcomp]].
+intros i j Hij.
+split.
+- intros ci Hci.
+exact (aux_two_color_step_in_palette g v c1 c2 i ci Hns Hci).
+- intros ci cj Hci Hcj.
+destruct (two_color_step_inv g v c1 c2 (@M.empty _) ci i Hci) as [Hi | Hi].
++ subst i.
+exact (aux_two_color_step_v_adj_neq g v j c1 c2 ci cj Hneq Hns Hij Hci Hcj).
++ destruct (two_color_step_inv g v c1 c2 (@M.empty _) cj j Hcj) as [Hj | Hj].
+* subst j.
+exact (aux_two_color_step_adj_v_neq g v i c1 c2 ci cj Hneq Hns Hund Hij Hci Hcj).
+* exfalso.
+exact (aux_no_triangle_in_2_col g v i j c1 c2 m Hund Hcomp Hi Hj Hij).
+Qed.

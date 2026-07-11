@@ -1,0 +1,17 @@
+{
+  "idx": 80,
+  "name": "UnifySL-Complete_Kripke.v-complete_Classical_Kripke_identity",
+  "project": "UnifySL",
+  "file": "PropositionalLogic/DeepEmbedded/Complete_Kripke.v",
+  "lemma": "complete_Classical_Kripke_identity",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 67.16,
+  "llm_requests": 8,
+  "prompt_tokens": 17720,
+  "completion_tokens": 27210,
+  "total_tokens": 44930,
+  "proof_len": 0
+}

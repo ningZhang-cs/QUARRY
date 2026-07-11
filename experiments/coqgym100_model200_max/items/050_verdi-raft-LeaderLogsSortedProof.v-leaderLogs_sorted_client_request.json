@@ -1,0 +1,17 @@
+{
+  "idx": 50,
+  "name": "verdi-raft-LeaderLogsSortedProof.v-leaderLogs_sorted_client_request",
+  "project": "verdi-raft",
+  "file": "raft-proofs/LeaderLogsSortedProof.v",
+  "lemma": "leaderLogs_sorted_client_request",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example verdi-raft-LeaderLogsSortedProof.v-leaderLogs_sorted_client_request exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 13864,
+  "completion_tokens": 26753,
+  "total_tokens": 40617,
+  "proof_len": 0
+}

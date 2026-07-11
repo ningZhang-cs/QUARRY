@@ -1,0 +1,17 @@
+{
+  "idx": 93,
+  "name": "coq-wigderson-graph.v-adj_map",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "adj_map",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 36.41,
+  "llm_requests": 8,
+  "prompt_tokens": 19520,
+  "completion_tokens": 16638,
+  "total_tokens": 36158,
+  "proof_len": 250
+}

@@ -1,0 +1,17 @@
+{
+  "idx": 49,
+  "name": "tree-automata-signature.v-pl_tl_length_pl_compat",
+  "project": "tree-automata",
+  "file": "signature.v",
+  "lemma": "pl_tl_length_pl_compat",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 104.59,
+  "llm_requests": 8,
+  "prompt_tokens": 15461,
+  "completion_tokens": 27707,
+  "total_tokens": 43168,
+  "proof_len": 934
+}

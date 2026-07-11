@@ -1,0 +1,53 @@
+Lemma aux_empty_adj : forall s j, S.Subset (adj empty_graph j) s.
+Proof.
+intros s j a H.
+unfold adj, empty_graph in H.
+rewrite M.gempty in H.
+unfold S.In, S.empty in H.
+simpl in H.
+discriminate.
+Qed.
+
+Lemma aux_add_subgraph_adj : forall g' p x s j,
+(forall k, S.Subset (adj g' k) s) ->
+S.Subset (adj (if S.mem p s then M.add p (S.inter s x) g' else g') j) s.
+Proof.
+intros g' p x s j H a H0.
+destruct (S.mem p s).
+- unfold adj in *.
+rewrite WF.add_o in H0.
+destruct (E.eq_dec p j).
++ eapply S.inter_1. exact H0.
++ apply (H j). exact H0.
+- apply (H j). exact H0.
+Qed.
+
+Lemma aux_xfoldi_subgraph_adj : forall g p s g0 i,
+(forall j, S.Subset (adj g0 j) s) ->
+S.Subset (adj (M.xfoldi (fun v adj0 g' => if S.mem v s then M.add v (S.inter s adj0) g' else g') g g0 p) i) s.
+Proof.
+intros g.
+induction g as [| l IHl o r IHr]; intros p s g0 i H.
+- simpl. apply H.
+- destruct o as [x |]; simpl.
++ apply IHr. intros j. apply aux_add_subgraph_adj. intros k. apply IHl. exact H.
++ apply IHr. intros j. apply IHl. exact H.
+Qed.
+
+Lemma aux_fold_subgraph_adj : forall g s g0 i,
+(forall j, S.Subset (adj g0 j) s) ->
+S.Subset (adj (M.fold (fun v adj0 g' => if S.mem v s then M.add v (S.inter s adj0) g' else g') g g0) i) s.
+Proof.
+intros g s g0 i H.
+unfold M.fold.
+apply aux_xfoldi_subgraph_adj.
+exact H.
+Qed.
+
+Lemma subgraph_vertices_adj : forall g s i, S.Subset (adj (subgraph_of g s) i) s.
+Proof.
+intros g s i.
+unfold subgraph_of.
+apply aux_fold_subgraph_adj.
+apply aux_empty_adj.
+Qed.

@@ -1,0 +1,17 @@
+{
+  "idx": 76,
+  "name": "dblib-DeBruijn.v-closed_monotonic",
+  "project": "dblib",
+  "file": "src/DeBruijn.v",
+  "lemma": "closed_monotonic",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example dblib-DeBruijn.v-closed_monotonic exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.01,
+  "llm_requests": 8,
+  "prompt_tokens": 20120,
+  "completion_tokens": 26408,
+  "total_tokens": 46528,
+  "proof_len": 0
+}

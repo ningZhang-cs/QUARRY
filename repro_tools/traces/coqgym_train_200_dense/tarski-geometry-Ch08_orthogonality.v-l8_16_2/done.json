@@ -1,0 +1,21 @@
+{
+  "example_name": "tarski-geometry-Ch08_orthogonality.v-l8_16_2",
+  "project_name": "CoqGym/coq_projects/tarski-geometry",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 5,
+  "evaluated_candidates": 5,
+  "winners": 2,
+  "losers": 3,
+  "aborted": 0,
+  "pairwise_usable": true,
+  "unique_sublemmas_tested": 6,
+  "memo_hits": 1,
+  "fail_fast_skips": 3,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 14600,
+  "completion_tokens": 22045,
+  "elapsed_sec": 196.77
+}

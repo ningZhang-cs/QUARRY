@@ -1,0 +1,17 @@
+{
+  "idx": 97,
+  "name": "coquelicot-Lim_seq.v-ex_lim_seq_INR",
+  "project": "coquelicot",
+  "file": "theories/Lim_seq.v",
+  "lemma": "ex_lim_seq_INR",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 15.96,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 106
+}

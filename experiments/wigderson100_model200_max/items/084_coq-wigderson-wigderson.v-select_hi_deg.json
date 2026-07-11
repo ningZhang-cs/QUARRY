@@ -1,0 +1,17 @@
+{
+  "idx": 84,
+  "name": "coq-wigderson-wigderson.v-select_hi_deg",
+  "project": "coq-wigderson",
+  "file": "wigderson.v",
+  "lemma": "select_hi_deg",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 89.1,
+  "llm_requests": 8,
+  "prompt_tokens": 15092,
+  "completion_tokens": 21327,
+  "total_tokens": 36419,
+  "proof_len": 0
+}

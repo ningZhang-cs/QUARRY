@@ -1,0 +1,5 @@
+Lemma checkPrfEQ2IsPR : isPR 2 checkPrfEQ2.
+Proof.
+unfold checkPrfEQ2.
+exact (checkPrfEQnIsPR _).
+Qed.

@@ -1,0 +1,7 @@
+Lemma ok_coloring_set_eq : forall (g : graph) s1 s2 m,
+    S.Equal s1 s2 ->
+    coloring_ok s1 g m ->
+    coloring_ok s2 g m.
+Proof.
+ sfirstorder.
+Qed.

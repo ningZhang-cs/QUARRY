@@ -1,0 +1,17 @@
+{
+  "idx": 53,
+  "name": "chinese-Zmult.v-mult_oppZ_l",
+  "project": "chinese",
+  "file": "Zmult.v",
+  "lemma": "mult_oppZ_l",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 68.54,
+  "llm_requests": 8,
+  "prompt_tokens": 14384,
+  "completion_tokens": 26650,
+  "total_tokens": 41034,
+  "proof_len": 734
+}

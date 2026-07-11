@@ -1,0 +1,17 @@
+{
+  "idx": 57,
+  "name": "coq-wigderson-restrict.v-restrict_full",
+  "project": "coq-wigderson",
+  "file": "restrict.v",
+  "lemma": "restrict_full",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 70.92,
+  "llm_requests": 8,
+  "prompt_tokens": 15376,
+  "completion_tokens": 12880,
+  "total_tokens": 28256,
+  "proof_len": 676
+}

@@ -1,0 +1,17 @@
+{
+  "idx": 74,
+  "name": "coq-wigderson-graph.v-adj_ext",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "adj_ext",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 17.67,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 86
+}

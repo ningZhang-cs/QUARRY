@@ -1,0 +1,7 @@
+Lemma sorted_app :
+    forall l l',
+      sorted (l ++ l') ->
+      sorted l.
+Proof.
+ srun (eauto) use: @sorted_app_1.
+Qed.

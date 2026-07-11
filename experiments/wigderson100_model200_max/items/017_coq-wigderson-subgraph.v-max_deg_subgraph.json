@@ -1,0 +1,17 @@
+{
+  "idx": 17,
+  "name": "coq-wigderson-subgraph.v-max_deg_subgraph",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "max_deg_subgraph",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 81.46,
+  "llm_requests": 8,
+  "prompt_tokens": 14848,
+  "completion_tokens": 20318,
+  "total_tokens": 35166,
+  "proof_len": 0
+}

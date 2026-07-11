@@ -1,0 +1,17 @@
+{
+  "idx": 58,
+  "name": "coq-wigderson-graph.v-InA_map_fst_key",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "InA_map_fst_key",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 96.07,
+  "llm_requests": 8,
+  "prompt_tokens": 14592,
+  "completion_tokens": 20565,
+  "total_tokens": 35157,
+  "proof_len": 0
+}

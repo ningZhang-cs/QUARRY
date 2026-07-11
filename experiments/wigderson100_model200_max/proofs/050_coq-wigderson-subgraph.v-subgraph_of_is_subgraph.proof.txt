@@ -1,0 +1,4 @@
+Lemma subgraph_of_is_subgraph : forall g s, is_subgraph (subgraph_of g s) g.
+Proof.
+ srun (eauto) use: subgraph_vertices, subgraph_edges unfold: is_subgraph.
+Qed.

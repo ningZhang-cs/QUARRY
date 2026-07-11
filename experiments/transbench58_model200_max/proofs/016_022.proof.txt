@@ -1,0 +1,12 @@
+Lemma aux_find_odd_aux_length : forall arr : list Z, find_odd_numbers_aux arr (length arr) = filter_odd arr.
+Proof.
+induction arr as [|hd tl IH]; simpl; [reflexivity|].
+rewrite IH. reflexivity.
+Qed.
+
+Theorem find_odd_numbers_correct : forall (arr : list Z), find_odd_numbers_spec arr (find_odd_numbers arr).
+Proof.
+intros arr.
+unfold find_odd_numbers_spec, find_odd_numbers.
+apply aux_find_odd_aux_length.
+Qed.

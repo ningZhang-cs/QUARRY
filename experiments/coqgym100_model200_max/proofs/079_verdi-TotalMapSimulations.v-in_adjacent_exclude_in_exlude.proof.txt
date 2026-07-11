@@ -1,0 +1,17 @@
+Lemma in_adjacent_exclude_in_exlude :
+  forall ns failed n h,
+    In (tot_map_name_inv n) (filter_rel adjacent_to_dec h (remove_all name_eq_dec failed ns)) ->
+    In (tot_map_name_inv n) (remove_all name_eq_dec failed ns) /\ adjacent_to h (tot_map_name_inv n).
+Proof.
+intros ns failed n h H.
+revert H.
+generalize (remove_all name_eq_dec failed ns).
+intro l.
+induction l as [|x l IH]; intro H; simpl in H.
+- contradiction.
+- destruct (adjacent_to_dec h x) as [Hadj | Hnadj]; simpl in H.
++ destruct H as [Heq | Hin].
+* subst x. split; [left; reflexivity | assumption].
+* destruct (IH Hin) as [Hin' Hadj']. split; [right; assumption | assumption].
++ destruct (IH H) as [Hin' Hadj']. split; [right; assumption | assumption].
+Qed.

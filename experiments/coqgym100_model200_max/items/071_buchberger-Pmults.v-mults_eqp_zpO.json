@@ -1,0 +1,17 @@
+{
+  "idx": 71,
+  "name": "buchberger-Pmults.v-mults_eqp_zpO",
+  "project": "buchberger",
+  "file": "theories/Pmults.v",
+  "lemma": "mults_eqp_zpO",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 38.91,
+  "llm_requests": 8,
+  "prompt_tokens": 15632,
+  "completion_tokens": 26897,
+  "total_tokens": 42529,
+  "proof_len": 251
+}

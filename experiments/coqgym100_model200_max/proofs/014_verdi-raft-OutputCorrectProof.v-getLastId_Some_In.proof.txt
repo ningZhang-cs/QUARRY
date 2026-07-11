@@ -1,0 +1,14 @@
+Lemma assoc_Some_In_getLastId : forall (st0 : RaftState.raft_data term name entry logIndex serverType data clientId output) (c : clientId), getLastId st0 c = assoc (V := prod nat output) clientId_eq_dec (clientCache st0) c.
+Proof.
+ hauto lq: on.
+Qed.
+
+Lemma getLastId_Some_In :
+    forall st c n o,
+      getLastId st c = Some (n, o) ->
+      In (c, (n, o)) (clientCache st).
+Proof.
+intros st c n o H.
+rewrite assoc_Some_In_getLastId in H.
+exact (assoc_Some_In _ _ _ _ _ _ H).
+Qed.

@@ -1,0 +1,6 @@
+Theorem buch_reds :
+ forall (P : list (poly A0 eqA ltM)) (a b : poly A0 eqA ltM),
+ In a (buch P) -> In b (buch P) -> reds a b (buch P).
+Proof.
+ srun (eauto) use: pbuchf_Inv unfold: buch.
+Qed.

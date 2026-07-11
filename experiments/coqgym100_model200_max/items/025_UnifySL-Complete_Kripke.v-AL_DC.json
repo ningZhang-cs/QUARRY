@@ -1,0 +1,17 @@
+{
+  "idx": 25,
+  "name": "UnifySL-Complete_Kripke.v-AL_DC",
+  "project": "UnifySL",
+  "file": "PropositionalLogic/DeepEmbedded/Complete_Kripke.v",
+  "lemma": "AL_DC",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 49.64,
+  "llm_requests": 8,
+  "prompt_tokens": 15024,
+  "completion_tokens": 23097,
+  "total_tokens": 38121,
+  "proof_len": 211
+}

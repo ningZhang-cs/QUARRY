@@ -1,0 +1,54 @@
+Lemma aux_cond_pq_bounds : forall p q : Z, cond_pq p q -> 0 <= p /\ p <= q.
+Proof.
+intros p q H.
+unfold cond_pq, cond_pqb in H.
+repeat match goal with H0 : _ /\ _ |- _ => destruct H0 end.
+lia.
+Qed.
+
+Lemma aux_sq_sub_nonneg : forall p q : Z, 0 <= p -> p <= q -> 0 <= q * q - p * p.
+Proof.
+ srun (eauto) use: sqr_sub1.
+Qed.
+
+Lemma aux_sum_sq_nonneg : forall p q : Z, 0 <= p * p + q * q.
+Proof.
+ srun (eauto) use: sqr_sum2.
+Qed.
+
+Lemma aux_pytha_pos : forall a b c p q m : Z,
+(a = m * (q * q - p * p) /\ b = 2 * m * (p * q) \/
+a = 2 * m * (p * q) /\ b = m * (q * q - p * p)) ->
+c = m * (p * p + q * q) ->
+m >= 0 ->
+cond_pq p q ->
+pos_triple a b c.
+Proof.
+intros a b c p q m H Hc Hm Hpq.
+destruct (aux_cond_pq_bounds p q Hpq) as [Hp Hpq_le].
+assert (Hsub : 0 <= q * q - p * p).
+{ apply aux_sq_sub_nonneg; assumption. }
+assert (Hsum : 0 <= p * p + q * q).
+{ apply aux_sum_sq_nonneg. }
+assert (Hmul_pq : 0 <= p * q).
+{ apply Z.mul_nonneg_nonneg; lia. }
+assert (H1 : 0 <= m * (q * q - p * p)).
+{ apply Z.mul_nonneg_nonneg; lia. }
+assert (H2 : 0 <= 2 * m * (p * q)).
+{ apply Z.mul_nonneg_nonneg; lia. }
+assert (H3 : 0 <= m * (p * p + q * q)).
+{ apply Z.mul_nonneg_nonneg; lia. }
+unfold pos_triple.
+destruct H as [[Ha Hb] | [Ha Hb]]; subst; lia.
+Qed.
+
+Lemma pytha_thm2 : forall a b c : Z, (pytha_set a b c) -> (is_pytha a b c).
+Proof.
+intros a b c H.
+unfold pytha_set in H.
+destruct H as [p [q [m [Hab [Hc [Hm Hpq]]]]]].
+unfold is_pytha.
+split.
+- exact (aux_pytha_pos a b c p q m Hab Hc Hm Hpq).
+- destruct Hab as [[Ha Hb] | [Ha Hb]]; subst a b c; ring.
+Qed.

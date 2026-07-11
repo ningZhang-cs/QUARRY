@@ -1,0 +1,19 @@
+Lemma aux_sorted : forall nums : list Z, Sorted (fun x y => Z.leb x y = true) (ZSort.sort nums).
+Proof.
+intros nums.
+exact (ZSort.Sorted_sort nums).
+Qed.
+
+Lemma aux_perm : forall nums : list Z, Permutation nums (ZSort.sort nums).
+Proof.
+ srun (eauto) use: ZSort.Permuted_sort.
+Qed.
+
+Theorem bubble_sort_correct : forall nums : list Z, bubble_sort_spec nums (bubble_sort nums).
+Proof.
+intro nums.
+unfold bubble_sort_spec, bubble_sort.
+split.
+- apply aux_sorted.
+- apply aux_perm.
+Qed.

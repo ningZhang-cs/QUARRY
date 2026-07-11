@@ -1,0 +1,17 @@
+{
+  "idx": 15,
+  "name": "verdi-raft-OutputCorrectProof.v-in_output_trace_inp_inv",
+  "project": "verdi-raft",
+  "file": "raft-proofs/OutputCorrectProof.v",
+  "lemma": "in_output_trace_inp_inv",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 14.22,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 168
+}

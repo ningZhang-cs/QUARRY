@@ -1,0 +1,21 @@
+{
+  "example_name": "idxassoc-Assoc.v-assoc_semfind_del",
+  "project_name": "CoqGym/coq_projects/idxassoc",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 6,
+  "unique_nonempty_candidates": 5,
+  "evaluated_candidates": 5,
+  "winners": 3,
+  "losers": 2,
+  "aborted": 0,
+  "pairwise_usable": true,
+  "unique_sublemmas_tested": 8,
+  "memo_hits": 1,
+  "fail_fast_skips": 3,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 15936,
+  "completion_tokens": 25987,
+  "elapsed_sec": 200.52
+}

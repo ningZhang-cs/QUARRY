@@ -1,0 +1,17 @@
+{
+  "idx": 53,
+  "name": "coq-wigderson-subgraph.v-degree_remove",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "degree_remove",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 105.86,
+  "llm_requests": 8,
+  "prompt_tokens": 19036,
+  "completion_tokens": 18672,
+  "total_tokens": 37708,
+  "proof_len": 0
+}

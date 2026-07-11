@@ -1,0 +1,17 @@
+{
+  "idx": 0,
+  "name": "huffman-PBTree.v-pbleaf_or_not",
+  "project": "huffman",
+  "file": "theories/PBTree.v",
+  "lemma": "pbleaf_or_not",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 36.95,
+  "llm_requests": 8,
+  "prompt_tokens": 8032,
+  "completion_tokens": 17831,
+  "total_tokens": 25863,
+  "proof_len": 285
+}

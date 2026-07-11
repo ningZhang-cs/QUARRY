@@ -1,0 +1,17 @@
+{
+  "idx": 78,
+  "name": "zorns-lemma-FiniteTypes.v-True_finite",
+  "project": "zorns-lemma",
+  "file": "FiniteTypes.v",
+  "lemma": "True_finite",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 257.8,
+  "llm_requests": 16,
+  "prompt_tokens": 16800,
+  "completion_tokens": 52329,
+  "total_tokens": 69129,
+  "proof_len": 797
+}

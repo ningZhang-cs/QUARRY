@@ -1,0 +1,17 @@
+{
+  "idx": 47,
+  "name": "buchberger-BuchAux.v-zerop_dec",
+  "project": "buchberger",
+  "file": "theories/BuchAux.v",
+  "lemma": "zerop_dec",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 145.02,
+  "llm_requests": 8,
+  "prompt_tokens": 16816,
+  "completion_tokens": 29701,
+  "total_tokens": 46517,
+  "proof_len": 966
+}

@@ -1,0 +1,13 @@
+Lemma comp_star_star: eeq (comp (star T) (star T)) (star T).
+Proof.
+split.
+- unfold incl, comp.
+intros x z [y Hxy Hyz].
+revert z Hyz.
+induction Hxy as [x | y' x y H1 H2 IH]; intros z Hyz.
++ exact Hyz.
++ eapply S_star; [exact H1 | apply IH; exact Hyz].
+- unfold incl, comp.
+intros x z Hxz.
+econstructor; [apply star_refl | exact Hxz].
+Qed.

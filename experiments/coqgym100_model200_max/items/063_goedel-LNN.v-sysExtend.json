@@ -1,0 +1,17 @@
+{
+  "idx": 63,
+  "name": "goedel-LNN.v-sysExtend",
+  "project": "goedel",
+  "file": "LNN.v",
+  "lemma": "sysExtend",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 11.98,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 174
+}

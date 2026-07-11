@@ -1,0 +1,60 @@
+{
+  "total": 58,
+  "solved": 9,
+  "success_rate": 0.1552,
+  "leaf_solved": 9,
+  "decomp_solved": 0,
+  "timed_out": 0,
+  "wall_seconds": 1251.6,
+  "wall_minutes": 20.86,
+  "total_llm_requests": 886,
+  "avg_llm_requests": 15.28,
+  "total_tokens": 2718828,
+  "avg_tokens": 46876.3,
+  "checkpoints": {
+    "1m": {
+      "solved": 4,
+      "rate": 0.069
+    },
+    "2m": {
+      "solved": 8,
+      "rate": 0.1379
+    },
+    "3m": {
+      "solved": 9,
+      "rate": 0.1552
+    },
+    "5m": {
+      "solved": 9,
+      "rate": 0.1552
+    },
+    "10m": {
+      "solved": 9,
+      "rate": 0.1552
+    }
+  },
+  "config": {
+    "dataset_pkl": "data/TRANSBENCH_TEST_SAMPLED_DATASET.pkl",
+    "out_dir": "experiments/transbench58_model200_max",
+    "difficulty_model": "repro_tools/models/difficulty_model_200.json",
+    "disable_ranking": false,
+    "ranking_strategy": "weighted",
+    "ranking_aggregation": "max",
+    "ranking_random_seed": 0,
+    "model": "openai/gpt-5.2",
+    "rollout": 8,
+    "online_top_b": 1,
+    "online_try_all_topb": false,
+    "max_depth": 5,
+    "max_requests": 60,
+    "max_minutes": 10.0,
+    "hammer_timeout": 30,
+    "use_direct_proof": false,
+    "workers": 5,
+    "trace": true,
+    "resume": true,
+    "run_id": "transbench58_model200_max",
+    "lemmas": "",
+    "limit": 0
+  }
+}

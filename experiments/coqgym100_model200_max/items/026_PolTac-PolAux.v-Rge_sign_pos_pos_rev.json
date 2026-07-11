@@ -1,0 +1,17 @@
+{
+  "idx": 26,
+  "name": "PolTac-PolAux.v-Rge_sign_pos_pos_rev",
+  "project": "PolTac",
+  "file": "PolAux.v",
+  "lemma": "Rge_sign_pos_pos_rev",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 69.22,
+  "llm_requests": 8,
+  "prompt_tokens": 14760,
+  "completion_tokens": 20641,
+  "total_tokens": 35401,
+  "proof_len": 0
+}

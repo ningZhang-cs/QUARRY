@@ -1,0 +1,107 @@
+Lemma aux_loop1_nodup : forall (arr1 arr2 res : list Z), NoDup res -> NoDup (difference_loop1 arr1 arr2 res).
+Proof.
+intros arr1. induction arr1 as [| h t IH]; intros arr2 res Hres.
+- simpl. exact Hres.
+- simpl. destruct (negb (contains arr2 h) && negb (contains res h)) eqn:E.
++ apply IH. constructor.
+* apply andb_true_iff in E. destruct E as [_ E2].
+apply negb_true_iff in E2.
+clear IH Hres. induction res as [| x xs IHxs].
+-- simpl. auto.
+-- simpl in E2. destruct (Z.eqb x h) eqn:Exh.
+++ discriminate.
+++ simpl. intros [Heq | Hin].
+rewrite Heq in Exh. rewrite Z.eqb_refl in Exh. discriminate.
+apply (IHxs E2 Hin).
+* exact Hres.
++ apply IH. exact Hres.
+Qed.
+
+Lemma aux_loop1_in : forall (arr1 arr2 res : list Z) (x : Z), In x (difference_loop1 arr1 arr2 res) <-> In x res \/ (In x arr1 /\ ~ In x arr2).
+Proof.
+assert (Hcont : forall l y, contains l y = true <-> In y l).
+{ induction l as [|a l' IH]; intros y; simpl.
+- split; intro H; [discriminate | contradiction].
+- destruct (a =? y) eqn:Heq.
++ apply Z.eqb_eq in Heq; subst. split; intro H; auto.
++ apply Z.eqb_neq in Heq. split; intro H.
+* right; apply IH; exact H.
+* destruct H as [H | H]; [contradiction | apply IH; exact H]. }
+induction arr1 as [|h t IH]; intros arr2 res x; simpl.
+- split; intro H.
++ left; exact H.
++ destruct H as [H | [H _]]; [exact H | contradiction].
+- destruct (negb (contains arr2 h) && negb (contains res h)) eqn:Hcond.
++ rewrite IH; simpl.
+apply andb_true_iff in Hcond; destruct Hcond as [Hc1 Hc2].
+apply negb_true_iff in Hc1; apply negb_true_iff in Hc2.
+split; intro H.
+* destruct H as [[H | H] | [H1 H2]].
+-- subst. right; split; [left; reflexivity | intro Hin; apply Hcont in Hin; congruence].
+-- left; exact H.
+-- right; split; [right; exact H1 | exact H2].
+* destruct H as [H | [[H | H1] H2]].
+-- left; right; exact H.
+-- subst; left; left; reflexivity.
+-- right; split; assumption.
++ rewrite IH; simpl.
+split; intro H.
+* destruct H as [H | [H1 H2]].
+-- left; exact H.
+-- right; split; [right; exact H1 | exact H2].
+* destruct H as [H | [[H | H1] H2]].
+-- left; exact H.
+-- subst.
+destruct (contains arr2 x) eqn:Ha2; destruct (contains res x) eqn:Hres; simpl in Hcond.
+++ exfalso; apply H2; apply Hcont; exact Ha2.
+++ exfalso; apply H2; apply Hcont; exact Ha2.
+++ left; apply Hcont; exact Hres.
+++ discriminate.
+-- right; split; assumption.
+Qed.
+
+Lemma aux_loop2_eq : forall (arr2 arr1 res : list Z), difference_loop2 arr2 arr1 res = difference_loop1 arr2 arr1 res.
+Proof.
+ sfirstorder.
+Qed.
+
+Theorem difference_correct : forall (arr1 arr2 : list Z), difference_spec arr1 arr2 (difference arr1 arr2).
+Proof.
+intros arr1 arr2.
+unfold difference_spec, difference.
+rewrite aux_loop2_eq.
+split.
+- intros i Hi Hnot.
+apply In_nth with (d := 0%Z).
+rewrite aux_loop1_in. left.
+rewrite aux_loop1_in. right.
+split.
++ apply nth_In. exact Hi.
++ intro Hin. apply Hnot.
+destruct (In_nth arr2 (nth i arr1 0%Z) 0%Z Hin) as [j [Hj Heq]].
+exists j. split; assumption.
+- split.
++ intros i Hi Hnot.
+apply In_nth with (d := 0%Z).
+rewrite aux_loop1_in. right.
+split.
+* apply nth_In. exact Hi.
+* intro Hin. apply Hnot.
+destruct (In_nth arr1 (nth i arr2 0%Z) 0%Z Hin) as [j [Hj Heq]].
+exists j. split; assumption.
++ intros i j Hi Hj Hneq Heq.
+assert (Hnd : NoDup (difference_loop1 arr2 arr1 (difference_loop1 arr1 arr2 nil))).
+{ apply aux_loop1_nodup. apply aux_loop1_nodup. constructor. }
+assert (Hnth : forall (l : list Z) (a b : nat),
+NoDup l -> (a < length l)%nat -> (b < length l)%nat ->
+nth a l 0%Z = nth b l 0%Z -> a = b).
+{ intros l a b Hnd_l. revert a b.
+induction Hnd_l as [|x xs Hnin Hnd_xs IH]; intros a b Ha Hb Hab.
+- simpl in Ha. lia.
+- destruct a as [|a']; destruct b as [|b']; simpl in *.
++ reflexivity.
++ exfalso. apply Hnin. rewrite Hab. apply nth_In. lia.
++ exfalso. apply Hnin. rewrite <- Hab. apply nth_In. lia.
++ f_equal. apply IH; lia. }
+apply Hneq. eapply Hnth; eauto.
+Qed.

@@ -1,0 +1,19 @@
+Lemma aux_context_ext : forall (Phi Psi : context),
+(forall x, Phi x <-> Psi x) -> Phi = Psi.
+Proof.
+intros Phi Psi H.
+apply Extensionality_Ensembles.
+split; intros x Hx; apply H; exact Hx.
+Qed.
+
+Lemma sig_context_ext: forall (cP: context -> Prop) (Phi Psi: sig cP),
+  (forall x, proj1_sig Phi x <-> proj1_sig Psi x) -> Phi = Psi.
+Proof.
+intros cP [Phi HPhi] [Psi HPsi] H.
+simpl in H.
+assert (Heq: Phi = Psi).
+{ apply aux_context_ext. exact H. }
+subst Psi.
+f_equal.
+apply proof_irrelevance.
+Qed.

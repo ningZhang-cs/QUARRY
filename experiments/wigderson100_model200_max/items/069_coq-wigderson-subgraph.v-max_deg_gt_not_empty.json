@@ -1,0 +1,17 @@
+{
+  "idx": 69,
+  "name": "coq-wigderson-subgraph.v-max_deg_gt_not_empty",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "max_deg_gt_not_empty",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 80.2,
+  "llm_requests": 8,
+  "prompt_tokens": 15008,
+  "completion_tokens": 19148,
+  "total_tokens": 34156,
+  "proof_len": 476
+}

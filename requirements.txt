@@ -1,0 +1,30 @@
+# Minimal CPU-only dependencies for QUARRY artifact replay/online runs.
+# Offline replay (`python offline_replay.py --all`) needs only the Python standard library.
+-e .
+
+openai==0.27.10
+python-dotenv==1.0.1
+click==8.1.7
+tiktoken==0.4.0
+tqdm==4.66.4
+tqdm-multiprocess @ git+https://github.com/sakekasi/tqdm-multiprocess.git@784b4ead21f8fd8eb59d8ab3451058f76434aa21
+python-json-logger==2.0.7
+json-repair==0.12.3
+jsonlines==4.0.0
+sexpdata==1.0.2
+termcolor==2.4.0
+word2number==1.1
+dataclasses-jsonschema==2.16.0
+PrettyPrintTree==2.0.0
+toolong==1.5.0
+hypothesis==6.102.4
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.0
+scikit-learn<1.7
+matplotlib==3.8.4
+z3-solver==4.15.4.0
+
+coq-modeling @ https://github.com/rkthomps/coq-modeling/archive/a424d81aace6e60b4089d5ff488a26148bce5066.tar.gz
+coq-serapy @ git+https://github.com/sakekasi/coq_serapy.git@0dcac9927fed5a96a295ec1463dd8c576f5707f0
+coqpyt @ git+https://github.com/sr-lab/coqpyt.git@14cd0b52943c6f54ef0a2341af20d75fc5bb1214

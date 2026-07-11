@@ -1,0 +1,11 @@
+Theorem mults_eqp_zpO :
+ forall a : Term A n,
+ ~ zeroP (A:=A) A0 eqA (n:=n) a ->
+ forall p : list (Term A n),
+ eqP A eqA n (mults a p) (pO A n) -> eqP A eqA n p (pO A n).
+Proof.
+intros a Ha p H.
+destruct p as [| b q].
+- apply eqP0.
+- inversion H.
+Qed.

@@ -1,0 +1,4 @@
+Theorem eq_Rgt_trans_r : forall x y z, (y = z) -> (x > y) -> (x > z).
+Proof.
+ sauto.
+Qed.

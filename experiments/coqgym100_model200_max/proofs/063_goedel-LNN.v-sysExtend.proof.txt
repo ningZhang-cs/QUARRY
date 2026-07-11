@@ -1,0 +1,6 @@
+Lemma sysExtend :
+ forall (T U : System) (f : Formula),
+ Included _ T U -> SysPrf T f -> SysPrf U f.
+Proof.
+ srun (eauto) use: sysExtend unfold: Formula, SysPrf, System.
+Qed.

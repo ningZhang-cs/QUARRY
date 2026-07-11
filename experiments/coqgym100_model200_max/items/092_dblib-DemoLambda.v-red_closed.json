@@ -1,0 +1,17 @@
+{
+  "idx": 92,
+  "name": "dblib-DemoLambda.v-red_closed",
+  "project": "dblib",
+  "file": "src/DemoLambda.v",
+  "lemma": "red_closed",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 61.32,
+  "llm_requests": 8,
+  "prompt_tokens": 15872,
+  "completion_tokens": 28494,
+  "total_tokens": 44366,
+  "proof_len": 0
+}

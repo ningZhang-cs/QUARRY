@@ -1,0 +1,17 @@
+{
+  "idx": 87,
+  "name": "UnifySL-ContextProperty.v-sig_context_ext",
+  "project": "UnifySL",
+  "file": "GeneralLogic/Complete/ContextProperty.v",
+  "lemma": "sig_context_ext",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 248.17,
+  "llm_requests": 16,
+  "prompt_tokens": 15512,
+  "completion_tokens": 54087,
+  "total_tokens": 69599,
+  "proof_len": 495
+}

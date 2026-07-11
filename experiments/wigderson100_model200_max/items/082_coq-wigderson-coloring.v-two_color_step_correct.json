@@ -1,0 +1,17 @@
+{
+  "idx": 82,
+  "name": "coq-wigderson-coloring.v-two_color_step_correct",
+  "project": "coq-wigderson",
+  "file": "coloring.v",
+  "lemma": "two_color_step_correct",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 569.96,
+  "llm_requests": 56,
+  "prompt_tokens": 123176,
+  "completion_tokens": 118898,
+  "total_tokens": 242074,
+  "proof_len": 8447
+}

@@ -1,0 +1,133 @@
+You are a world-class expert in formal verification and programming language translation, specializing in Rust/Verus and Coq.
+
+# TASK: Stage 1 - Functionalization
+
+Your task is to translate Verus/Rust imperative code into pure functional Coq code.
+
+## Context
+
+You are given a Verus function with the following components:
+
+**Function Signature:**
+```rust
+{signature}
+```
+
+**Function Implementation:**
+```rust
+{implementation}
+```
+
+## Translation Requirements
+
+### 1. Target Environment
+- **Coq Version:** 8.20.0 or later
+- **Style:** Software Foundations style with explicit types
+- **Libraries:** Use standard library (ZArith, List, String, etc.)
+
+### 2. Core Translation Rules
+
+**Imperative to Functional:**
+- Convert all loops (for/while) to recursive `Fixpoint` functions
+- Mutable variables become function parameters
+- Use helper functions with `_loop` or `_aux` suffix for loop bodies
+
+**Type Mapping:**
+- `i32`, `i64`, `isize`, `usize` → `Z` (from ZArith)
+- `Vec<T>`, `&[T]` → `list T`
+- `Option<T>` → `option T`
+- `bool` → `bool`
+- `HashMap<K,V>` → `list (K * V)` (association list)
+
+**Control Flow:**
+- `if/else` → `if ... then ... else ...`
+- `match` → `match ... with ... end`
+- `return` → direct value (functional style)
+- Early returns → restructure logic
+
+**Operations:**
+- Array/Vec indexing `v[i]` → `nth i v default_value`
+- Array length `v.len()` → `length v`
+- Range iteration → recursive function with counter
+
+### 3. Code Structure
+
+**Required Headers (you must include):**
+```coq
+Require Import ZArith.
+Require Import List.
+Import ListNotations.
+Open Scope Z_scope.
+```
+
+**Main Definition:**
+- Preserve the original function name
+- Use `Definition` for non-recursive functions
+- Use `Fixpoint` for recursive functions
+- Provide explicit type signatures
+
+**Helper Functions:**
+- Create helper functions for loop bodies
+- Name them descriptively (e.g., `function_name_loop`)
+- Include termination measures for `Fixpoint`
+
+### 4. Important Notes
+
+- **DO NOT** include any specifications or proofs
+- **DO NOT** include `requires`/`ensures` clauses
+- **ONLY** translate the implementation logic
+- The code must compile with `coqc` without errors
+- Use modern Coq syntax (avoid deprecated tactics)
+
+### 5. Output Format
+
+Provide ONLY the Coq code in a single code block:
+
+```coq
+(* Your translation here *)
+```
+
+Do NOT include:
+- The original Verus/Rust code
+- Explanatory text outside the code block
+- Specifications or theorems
+
+## Example Translation Pattern
+
+**Verus Input:**
+```rust
+fn sum_array(arr: &[i32]) -> i32 {
+    let mut sum = 0;
+    let mut i = 0;
+    while i < arr.len() {
+        sum = sum + arr[i];
+        i = i + 1;
+    }
+    sum
+}
+```
+
+**Coq Output:**
+```coq
+Require Import ZArith.
+Require Import List.
+Import ListNotations.
+Open Scope Z_scope.
+
+Fixpoint sum_array_loop (arr: list Z) (i: nat) (sum: Z) : Z :=
+  match i with
+  | O => sum
+  | S i' =>
+      match nth_error arr i' with
+      | Some val => sum_array_loop arr i' (sum + val)
+      | None => sum
+      end
+  end.
+
+Definition sum_array (arr: list Z) : Z :=
+  sum_array_loop arr (length arr) 0.
+```
+
+---
+
+Now translate the provided Verus code to Coq.

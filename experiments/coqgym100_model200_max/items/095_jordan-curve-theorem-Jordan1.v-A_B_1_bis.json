@@ -1,0 +1,17 @@
+{
+  "idx": 95,
+  "name": "jordan-curve-theorem-Jordan1.v-A_B_1_bis",
+  "project": "jordan-curve-theorem",
+  "file": "Jordan1.v",
+  "lemma": "A_B_1_bis",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 88.2,
+  "llm_requests": 8,
+  "prompt_tokens": 18965,
+  "completion_tokens": 30911,
+  "total_tokens": 49876,
+  "proof_len": 1534
+}

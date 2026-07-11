@@ -1,0 +1,17 @@
+{
+  "idx": 5,
+  "name": "tree-automata-union.v-u_merge_2_4",
+  "project": "tree-automata",
+  "file": "union.v",
+  "lemma": "u_merge_2_4",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 23.49,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 296
+}

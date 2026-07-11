@@ -1,0 +1,10 @@
+Lemma subset_nodes_sub:  forall P g, S.Subset (subset_nodes P g) (nodes g).
+Proof.
+intros P g a H.
+unfold subset_nodes, nodes in *.
+rewrite Sin_domain in H |- *.
+destruct H as [e H].
+rewrite WP.filter_iff in H.
+- destruct H as [H _]. exists e. exact H.
+- unfold Proper, respectful, E.eq. intros x y Hxy e1 e2 He. subst. reflexivity.
+Qed.

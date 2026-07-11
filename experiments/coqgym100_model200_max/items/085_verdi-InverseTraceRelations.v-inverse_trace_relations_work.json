@@ -1,0 +1,17 @@
+{
+  "idx": 85,
+  "name": "verdi-InverseTraceRelations.v-inverse_trace_relations_work",
+  "project": "verdi",
+  "file": "core/InverseTraceRelations.v",
+  "lemma": "inverse_trace_relations_work",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 74.91,
+  "llm_requests": 8,
+  "prompt_tokens": 13688,
+  "completion_tokens": 27109,
+  "total_tokens": 40797,
+  "proof_len": 0
+}

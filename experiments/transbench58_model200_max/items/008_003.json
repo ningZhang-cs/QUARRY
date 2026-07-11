@@ -1,0 +1,17 @@
+{
+  "idx": 8,
+  "name": "003",
+  "project": "transbench",
+  "file": "task_003.v",
+  "lemma": "havoc_inline_post_correct",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 45.37,
+  "llm_requests": 8,
+  "prompt_tokens": 7168,
+  "completion_tokens": 13068,
+  "total_tokens": 20236,
+  "proof_len": 416
+}

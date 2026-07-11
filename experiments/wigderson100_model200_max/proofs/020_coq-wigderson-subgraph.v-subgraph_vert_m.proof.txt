@@ -1,0 +1,4 @@
+Lemma subgraph_vert_m : forall g' g v, is_subgraph g' g -> M.In v g' -> M.In v g.
+Proof.
+ hfcrush use: Sin_domain unfold: nodemap, graph, PositiveSet.Subset, nodes, PositiveMap.key, is_subgraph, PositiveSet.elt.
+Qed.

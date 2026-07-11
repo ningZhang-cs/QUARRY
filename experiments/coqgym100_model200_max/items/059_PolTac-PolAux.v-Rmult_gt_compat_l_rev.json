@@ -1,0 +1,17 @@
+{
+  "idx": 59,
+  "name": "PolTac-PolAux.v-Rmult_gt_compat_l_rev",
+  "project": "PolTac",
+  "file": "PolAux.v",
+  "lemma": "Rmult_gt_compat_l_rev",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 37.28,
+  "llm_requests": 8,
+  "prompt_tokens": 15592,
+  "completion_tokens": 24139,
+  "total_tokens": 39731,
+  "proof_len": 168
+}

@@ -1,0 +1,51 @@
+You are an expert in Coq formal verification.
+Runtime: {coq_runtime_profile}
+Scope/Section: {scope_and_section_notes}
+Depth: {goal_depth}
+
+[ANCESTOR_GOALS]
+{ancestor_goals}
+[END_ANCESTOR_GOALS]
+
+[DEFINITIONS_AND_CONTEXT]
+{coq_definitions}
+[END_DEFINITIONS_AND_CONTEXT]
+
+[PROVEN_CONTEXT]
+{proven_context}
+[END_PROVEN_CONTEXT]
+
+[VERIFIED_API_CONTEXT]
+{verified_api_context}
+[END_VERIFIED_API_CONTEXT]
+
+[REFERENCE_PROOF_STATE_AFTER_REPEAT_INTRO]
+{proof_state}
+[END_REFERENCE_PROOF_STATE_AFTER_REPEAT_INTRO]
+
+[TARGET_STATEMENT]
+{target_statement}
+[END_TARGET_STATEMENT]
+
+TASK:
+Decompose [TARGET_STATEMENT] into helper lemmas for CoqHammer, then prove [TARGET_STATEMENT] assuming those helper lemmas.
+
+OUTPUT FORMAT (STRICT, PLAIN TEXT ONLY, NO MARKDOWN):
+- Zero or more helper lemma blocks:
+[LEMMA]
+Lemma aux_<name> : <statement>.
+[END]
+- Followed by exactly one target block:
+[TARGET]
+<exact copy of [TARGET_STATEMENT]>
+Proof.
+  <tactics>
+Qed.
+[END]
+
+RULES:
+1. Inside each [LEMMA] block output ONLY the lemma declaration statement (NO Proof./Qed.). CoqHammer or recursion will prove each helper lemma later.
+2. Prefer a direct proof (0 [LEMMA] blocks) if short; otherwise propose 1-4 genuinely simpler, true, Hammer-friendly helper lemmas with distinct `aux_` names.
+3. Do NOT repeat any goal in [ANCESTOR_GOALS] or create a circular sublemma.
+4. No `Admitted`, `Abort`, or `hammer.` in [TARGET]. Respect active scopes and Section variables.
+5. Use only visible names from context/API and conservative Ltac1 (`revert x; induction y as [...]; intros x`; no `have`, `omega`, or `induction ... generalizing`).

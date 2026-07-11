@@ -1,0 +1,17 @@
+{
+  "idx": 86,
+  "name": "coq-wigderson-subgraph.v-list_max_witness",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "list_max_witness",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 161.44,
+  "llm_requests": 32,
+  "prompt_tokens": 53112,
+  "completion_tokens": 69878,
+  "total_tokens": 122990,
+  "proof_len": 1096
+}

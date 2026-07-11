@@ -1,0 +1,43 @@
+Lemma aux_subTerm_var_unfold :
+forall (v x : nat) (s : fol.Term L),
+substituteTerm (var v) x s =
+match eq_nat_dec x v with
+| left _ => s
+| right _ => var v
+end.
+Proof.
+ hammer.
+Qed.
+
+Lemma aux_eq_nat_dec_diag :
+forall (v : nat) (a b : fol.Term L),
+match eq_nat_dec v v with
+| left _ => a
+| right _ => b
+end = a.
+Proof.
+ hammer.
+Qed.
+
+Lemma aux_eq_trans_term :
+forall a b c : fol.Term L, a = b -> b = c -> a = c.
+Proof.
+ hammer.
+Qed.
+
+Lemma aux_eq_refl_term :
+forall a : fol.Term L, a = a.
+Proof.
+ hammer.
+Qed.
+
+Lemma subTermVar1 :
+ forall (v : nat) (s : fol.Term L), substituteTerm (var v) v s = s.
+Proof.
+intros v s.
+eapply aux_eq_trans_term.
+- apply aux_subTerm_var_unfold.
+- eapply aux_eq_trans_term.
++ apply aux_eq_nat_dec_diag.
++ apply aux_eq_refl_term.
+Qed.

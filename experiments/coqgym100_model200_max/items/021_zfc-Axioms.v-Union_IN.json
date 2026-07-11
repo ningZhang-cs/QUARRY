@@ -1,0 +1,17 @@
+{
+  "idx": 21,
+  "name": "zfc-Axioms.v-Union_IN",
+  "project": "zfc",
+  "file": "Axioms.v",
+  "lemma": "Union_IN",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 55.37,
+  "llm_requests": 8,
+  "prompt_tokens": 14232,
+  "completion_tokens": 30169,
+  "total_tokens": 44401,
+  "proof_len": 553
+}

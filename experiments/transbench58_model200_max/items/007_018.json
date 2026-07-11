@@ -1,0 +1,17 @@
+{
+  "idx": 7,
+  "name": "018",
+  "project": "transbench",
+  "file": "benchmark_25_Misc_filter_0.v",
+  "lemma": "myfun4_correct",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 266.24,
+  "llm_requests": 40,
+  "prompt_tokens": 44248,
+  "completion_tokens": 68601,
+  "total_tokens": 112849,
+  "proof_len": 0
+}

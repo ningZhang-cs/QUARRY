@@ -1,0 +1,17 @@
+{
+  "idx": 18,
+  "name": "verdi-PartialMapExecutionSimulations.v-pt_map_onet_hd_step_ordered_failure_star",
+  "project": "verdi",
+  "file": "core/PartialMapExecutionSimulations.v",
+  "lemma": "pt_map_onet_hd_step_ordered_failure_star",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 437.07,
+  "llm_requests": 8,
+  "prompt_tokens": 22376,
+  "completion_tokens": 31494,
+  "total_tokens": 53870,
+  "proof_len": 0
+}

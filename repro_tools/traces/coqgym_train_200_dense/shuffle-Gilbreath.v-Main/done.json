@@ -1,0 +1,21 @@
+{
+  "example_name": "shuffle-Gilbreath.v-Main",
+  "project_name": "CoqGym/coq_projects/shuffle",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 3,
+  "evaluated_candidates": 3,
+  "winners": 1,
+  "losers": 2,
+  "aborted": 0,
+  "pairwise_usable": true,
+  "unique_sublemmas_tested": 6,
+  "memo_hits": 0,
+  "fail_fast_skips": 3,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 14944,
+  "completion_tokens": 33026,
+  "elapsed_sec": 81.96
+}

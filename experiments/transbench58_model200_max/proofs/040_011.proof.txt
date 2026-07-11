@@ -1,0 +1,12 @@
+Theorem reverse_to_k_correct : forall (l : list Z) (n : nat), (0 < n < length l)%nat -> reverse_to_k_spec l n (reverse_to_k l n).
+Proof.
+intros l n H.
+unfold reverse_to_k_spec, reverse_to_k.
+assert (Haux : forall m xs acc, reverse_prefix_aux xs m acc = rev (firstn m xs) ++ acc ++ skipn m xs).
+{ induction m as [| m' IHm]; intros [| x xs] acc; simpl.
+- reflexivity.
+- reflexivity.
+- rewrite app_nil_r. reflexivity.
+- rewrite IHm, <- app_assoc. reflexivity. }
+rewrite Haux. reflexivity.
+Qed.

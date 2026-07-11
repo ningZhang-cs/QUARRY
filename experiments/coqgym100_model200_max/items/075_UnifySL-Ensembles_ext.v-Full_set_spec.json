@@ -1,0 +1,17 @@
+{
+  "idx": 75,
+  "name": "UnifySL-Ensembles_ext.v-Full_set_spec",
+  "project": "UnifySL",
+  "file": "lib/Ensembles_ext.v",
+  "lemma": "Full_set_spec",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 79.96,
+  "llm_requests": 8,
+  "prompt_tokens": 9600,
+  "completion_tokens": 25484,
+  "total_tokens": 35084,
+  "proof_len": 614
+}

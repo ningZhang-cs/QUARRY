@@ -1,0 +1,21 @@
+Lemma aux_restrict_in : forall {A} (s : S.t) (f : M.t A) (i : M.key), S.In i s -> M.In i f -> M.In i (restrict f s).
+Proof.
+ srun (eauto) use: @restrict_restricts unfold: PositiveSet.elt, restrict, PositiveMap.t, PositiveMap.empty, PositiveMap.key.
+Qed.
+
+Lemma aux_domain_iff : forall (A : Type) (n : S.elt) (g : M.t A), M.In n g -> S.In n (Mdomain g).
+Proof.
+ strivial use: Sin_domain.
+Qed.
+
+Lemma restrict_full {A} :
+  forall s (f : M.t A) (v i : M.key),
+    S.In i s ->
+    M.In i f ->
+    S.Subset (Mdomain (restrict f s)) (Mdomain f) ->
+    S.In i (Mdomain (restrict f s)).
+Proof.
+intros s f v i Hin HIM Hsub.
+apply aux_domain_iff.
+apply aux_restrict_in; assumption.
+Qed.

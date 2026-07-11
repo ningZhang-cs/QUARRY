@@ -1,0 +1,198 @@
+You are an expert in formal verification, specializing in translating specifications between Verus and Coq.
+
+# TASK: Stage 2 - Specification Mapping
+
+Your task is to translate Verus specifications (requires/ensures clauses and spec functions) into Coq propositions and create a correctness theorem.
+
+## Context
+
+**Function Name:** `{function_name}`
+
+**Coq Implementation (for reference):**
+```coq
+{coq_impl}
+```
+
+**Verus Specifications to Translate:**
+```rust
+{verus_spec}
+```
+
+## Translation Requirements
+
+### 1. What You Must Generate
+
+You must generate **ONLY NEW** Coq definitions:
+
+1. **Auxiliary Spec Functions:** Translate any Verus `spec fn` to Coq `Definition`
+2. **Main Specification:** Create `{function_name}_spec` that combines all requires/ensures
+3. **Correctness Theorem:** Create `{function_name}_correct` theorem
+
+**CRITICAL:** Do NOT re-define anything that already exists in the Coq Implementation above!
+
+### 2. Translation Rules
+
+**Type Mapping:**
+- `int`, `i32`, `i64`, `usize` → `Z`
+- For list indexing, use `nat` for indices, convert with `Z.of_nat`
+- `bool` → `bool`
+- `Vec<T>`, `&[T]` → `list T`
+
+**Specification Constructs:**
+
+**requires clause:**
+```rust
+requires x > 0
+requires arr.len() > 0
+```
+→
+```coq
+x > 0 /\ Z.of_nat (length arr) > 0
+```
+
+**ensures clause:**
+```rust
+ensures result == x + y
+ensures forall |i: int| 0 <= i < arr.len() ==> result[i] == arr[i]
+```
+→
+```coq
+result = x + y /\
+forall (i: nat), Z.of_nat i < Z.of_nat (length arr) -> 
+  nth i result 0 = nth i arr 0
+```
+
+**Quantifiers:**
+- `forall |i: int| 0 <= i < n ==> P(i)` → `forall (i: nat), Z.of_nat i < n -> P i`
+- `exists |x: int| P(x)` → `exists (x: Z), P x`
+
+**Operators:**
+- `&&` → `/\`
+- `||` → `\/`
+- `==>` → `->`
+- `==` → `=`
+- `!=` → `<>`
+
+**Array/List Operations:**
+- `arr.len()` → `length arr`
+- `arr[i]` → `nth i arr default_value` (use appropriate default)
+- `arr@` (view) → just use `arr` directly in Coq
+
+### 3. Specification Definition Structure
+
+Create a `Definition` named `{function_name}_spec` that:
+- Takes the same parameters as the Coq function
+- Takes an additional `res` parameter for the result
+- Returns a `Prop`
+- Combines preconditions and postconditions
+
+**Template:**
+```coq
+Definition {function_name}_spec (param1: type1) (param2: type2) ... (res: result_type) : Prop :=
+  (* Preconditions from requires *)
+  precond1 /\ precond2 /\ ... /\
+  (* Postconditions from ensures *)
+  postcond1 /\ postcond2 /\ ...
+```
+
+### 4. Correctness Theorem Structure
+
+Create a theorem that states the Coq function satisfies the specification:
+
+```coq
+Theorem {function_name}_correct :
+  forall (param1: type1) (param2: type2) ...,
+    (* Preconditions *)
+    precond1 -> precond2 -> ... ->
+    (* Specification holds for the result *)
+    {function_name}_spec param1 param2 ... ({function_name} param1 param2 ...).
+Proof.
+  Admitted.
+Qed.
+```
+
+### 5. Special Cases
+
+**Loop Invariants:**
+- Verus invariants reference loop variables that don't exist in the function signature
+- These should be incorporated into the overall specification logic
+- Focus on the relationship between inputs and outputs
+
+**Spec Functions:**
+- Translate each `spec fn` to a Coq `Definition`
+- Preserve the function name
+- Ensure type correctness
+
+**Index Bounds:**
+- Always use `nat` for list indices
+- Convert to `Z` for comparisons: `Z.of_nat i < Z.of_nat (length lst)`
+
+### 6. Output Format
+
+Provide ONLY the Coq code in a single code block:
+
+```coq
+(* Auxiliary spec functions if any *)
+
+(* Main specification *)
+Definition {function_name}_spec ... : Prop := ...
+
+(* Correctness theorem *)
+Theorem {function_name}_correct : ...
+Proof.
+  Admitted.
+Qed.
+```
+
+Do NOT include:
+- The Coq implementation (it's already provided)
+- The original Verus code
+- Explanatory text outside code blocks
+
+## Example
+
+**Verus Spec:**
+```rust
+spec fn is_sorted(arr: &[i32]) -> bool {
+    forall |i: int| 0 <= i < arr.len() - 1 ==> arr[i] <= arr[i+1]
+}
+
+fn binary_search(arr: &[i32], target: i32) -> Option<usize>
+    requires is_sorted(arr)
+    ensures match result {
+        Some(idx) => 0 <= idx < arr.len() && arr[idx] == target,
+        None => forall |i: int| 0 <= i < arr.len() ==> arr[i] != target
+    }
+```
+
+**Coq Output:**
+```coq
+Definition is_sorted (arr: list Z) : Prop :=
+  forall (i: nat), 
+    Z.of_nat i < Z.of_nat (length arr) - 1 ->
+    nth i arr 0 <= nth (i + 1) arr 0.
+
+Definition binary_search_spec (arr: list Z) (target: Z) (res: option nat) : Prop :=
+  is_sorted arr /\
+  match res with
+  | Some idx => 
+      Z.of_nat idx < Z.of_nat (length arr) /\ 
+      nth idx arr 0 = target
+  | None => 
+      forall (i: nat), 
+        Z.of_nat i < Z.of_nat (length arr) -> 
+        nth i arr 0 <> target
+  end.
+
+Theorem binary_search_correct :
+  forall (arr: list Z) (target: Z),
+    is_sorted arr ->
+    binary_search_spec arr target (binary_search arr target).
+Proof.
+  Admitted.
+Qed.
+```
+
+---
+
+Now translate the provided Verus specifications to Coq.

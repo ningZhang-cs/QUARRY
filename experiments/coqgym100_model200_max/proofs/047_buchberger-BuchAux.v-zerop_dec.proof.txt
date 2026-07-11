@@ -1,0 +1,43 @@
+Lemma aux_pO_nil : pO A n = @nil (Term A n).
+Proof.
+ sauto lq: on.
+Qed.
+
+Lemma aux_zerop_intro : forall a : poly A0 eqA ltM, proj1_sig a = pO A n -> zerop a.
+Proof.
+ fcrush.
+Qed.
+
+Lemma aux_zerop_elim : forall a : poly A0 eqA ltM, zerop a -> proj1_sig a = pO A n.
+Proof.
+ sauto.
+Qed.
+
+Lemma aux_nil_not_cons : forall (t : Term A n) (l : list (Term A n)), t :: l <> @nil (Term A n).
+Proof.
+ hauto lq: on.
+Qed.
+
+Lemma aux_proj1_exist : forall (l : list (Term A n)) (H : canonical A0 eqA ltM l), proj1_sig (exist (fun x : list (Term A n) => canonical A0 eqA ltM x) l H) = l.
+Proof.
+ hauto.
+Qed.
+
+Theorem zerop_dec : forall a : poly A0 eqA ltM, {zerop a} + {~ zerop a}.
+Proof.
+intros a.
+destruct a as [l H].
+destruct l as [| t l'].
+- left.
+apply aux_zerop_intro.
+rewrite aux_proj1_exist.
+rewrite aux_pO_nil.
+reflexivity.
+- right.
+intro Hz.
+apply aux_zerop_elim in Hz.
+rewrite aux_proj1_exist in Hz.
+rewrite aux_pO_nil in Hz.
+apply (aux_nil_not_cons t l').
+exact Hz.
+Qed.

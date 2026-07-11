@@ -1,0 +1,11 @@
+Theorem restrict_code_pbbuild :
+ forall c : code A,
+ not_null c ->
+ unique_prefix c ->
+ in_alphabet m c ->
+ m <> nil ->
+ permutation (map fst (frequency_list eqA_dec m))
+   (all_pbleaves (pbbuild empty (restrict_code m c))).
+Proof.
+ hauto lq: on use: restrict_not_null, frequency_list_restric_code_map, all_pbleaves_pbbuild, restrict_unique_prefix unfold: code.
+Qed.

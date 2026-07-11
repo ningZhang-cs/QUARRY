@@ -1,0 +1,17 @@
+{
+  "idx": 6,
+  "name": "002",
+  "project": "transbench",
+  "file": "task_002.v",
+  "lemma": "bubble_sort_correct",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 96.6,
+  "llm_requests": 16,
+  "prompt_tokens": 14016,
+  "completion_tokens": 24327,
+  "total_tokens": 38343,
+  "proof_len": 483
+}

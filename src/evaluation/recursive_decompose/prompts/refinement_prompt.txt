@@ -1,0 +1,49 @@
+You are an expert in Coq formal verification.
+
+The following Coq script FAILED verification. Analyze the error and generate a CORRECTED proof.
+
+========================================
+COQ RUNTIME CONTRACT
+========================================
+{coq_runtime_profile}
+
+========================================
+VERIFIED API CONTEXT
+========================================
+Every entry below was verified in this exact Coq session. Do not invent a library lemma name absent here and absent from the failed script context.
+{verified_api_context}
+
+========================================
+FAILED COQ SCRIPT
+========================================
+{constructed_script}
+
+========================================
+PROOF STATE AFTER `Proof. repeat intro.`
+========================================
+{proof_state}
+
+========================================
+VERIFICATION ERROR
+========================================
+{error_message}
+
+========================================
+ERROR-DIRECTED REPAIR GUIDANCE
+========================================
+{failure_guidance}
+
+========================================
+TASK
+========================================
+Return ONLY a corrected Coq proof for the LAST lemma in the failed script.
+
+OUTPUT REQUIREMENTS (STRICT):
+1) Output plain Coq proof code ONLY.
+2) Output MUST start with `Proof.` and end with `Qed.` or `Defined.`.
+3) Do NOT output the lemma statement, block tags, explanations, markdown, or backticks.
+4) Do NOT use `Admitted`, `Abort`, or `hammer.`.
+
+Make minimal changes: preserve every command before the failing point that is consistent with the displayed proof state. Replace only the failing command or close the remaining goal.
+
+Use portable Ltac1 for Coq 8.10-8.20: `revert x; induction y as [...]; intros x` (never `induction y generalizing x`), `assert`/`pose proof` (never `have`), `unfold f; cbn` or `simpl [f]`.

@@ -1,0 +1,11 @@
+Lemma adj_map : forall (f : nodeset -> nodeset) g i,
+    f S.empty = S.empty ->
+    adj (M.map f g) i = f (adj g i).
+Proof.
+intros f g i H.
+unfold adj.
+rewrite WP.F.map_o.
+destruct (M.find i g) as [v|].
+- reflexivity.
+- simpl. symmetry. exact H.
+Qed.

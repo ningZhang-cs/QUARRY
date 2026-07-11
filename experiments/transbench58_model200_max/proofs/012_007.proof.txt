@@ -1,0 +1,16 @@
+Lemma aux_loop : forall (arr : list Z) (acc : Z), sum_negatives_loop arr acc = acc + sum_negatives_ref arr.
+Proof.
+intros arr acc.
+revert acc.
+induction arr as [|h t IH].
+- intros acc. simpl. lia.
+- intros acc. simpl. rewrite IH. destruct (h <? 0); lia.
+Qed.
+
+Theorem sum_negatives_correct : forall arr : list Z, sum_negatives_spec arr (sum_negatives arr).
+Proof.
+intros arr.
+unfold sum_negatives_spec, sum_negatives.
+rewrite aux_loop.
+lia.
+Qed.

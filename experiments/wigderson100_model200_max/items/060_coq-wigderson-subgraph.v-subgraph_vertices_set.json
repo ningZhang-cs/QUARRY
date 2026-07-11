@@ -1,0 +1,17 @@
+{
+  "idx": 60,
+  "name": "coq-wigderson-subgraph.v-subgraph_vertices_set",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "subgraph_vertices_set",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 219.71,
+  "llm_requests": 40,
+  "prompt_tokens": 93652,
+  "completion_tokens": 117222,
+  "total_tokens": 210874,
+  "proof_len": 1806
+}

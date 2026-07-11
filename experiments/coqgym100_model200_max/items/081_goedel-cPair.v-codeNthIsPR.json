@@ -1,0 +1,17 @@
+{
+  "idx": 81,
+  "name": "goedel-cPair.v-codeNthIsPR",
+  "project": "goedel",
+  "file": "cPair.v",
+  "lemma": "codeNthIsPR",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example goedel-cPair.v-codeNthIsPR exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 12656,
+  "completion_tokens": 26825,
+  "total_tokens": 39481,
+  "proof_len": 0
+}

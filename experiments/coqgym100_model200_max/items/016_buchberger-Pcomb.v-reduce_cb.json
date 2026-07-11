@@ -1,0 +1,17 @@
+{
+  "idx": 16,
+  "name": "buchberger-Pcomb.v-reduce_cb",
+  "project": "buchberger",
+  "file": "theories/Pcomb.v",
+  "lemma": "reduce_cb",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 83.51,
+  "llm_requests": 8,
+  "prompt_tokens": 20144,
+  "completion_tokens": 26823,
+  "total_tokens": 46967,
+  "proof_len": 0
+}

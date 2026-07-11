@@ -1,0 +1,299 @@
+You are an expert in formal verification, specializing in proof structure translation between Verus and Coq.
+
+# TASK: Stage 3 - Proof Structure Triangulation
+
+Your task is to generate a Coq proof sketch that is **structurally guided** by the proof elements (invariants and asserts) from the original Verus code.
+
+## Context
+
+**Function Name:** `{function_name}`
+
+**Coq Implementation:**
+```coq
+{coq_impl}
+```
+
+**Coq Specification:**
+```coq
+{coq_spec}
+```
+
+**Verus Proof Structure:**
+
+**Loop Invariants:**
+```json
+{verus_invariants}
+```
+
+**Assert Statements:**
+```json
+{verus_asserts}
+```
+
+**Loop Contexts:**
+```json
+{verus_loops}
+```
+
+## Your Mission: Proof Structure Triangulation
+
+The key innovation of this stage is **triangulation**: precisely mapping Verus proof structures to corresponding positions in the Coq proof.
+
+### What is Triangulation?
+
+In Verus, programmers use:
+- **`invariant`** clauses to specify loop invariants
+- **`assert`** statements to mark important intermediate facts
+
+Your job is to:
+1. Identify where these proof elements would naturally appear in a Coq proof
+2. Translate them to Coq `assert` tactics at the appropriate positions
+3. Create a proof sketch that mirrors the Verus proof structure
+
+### Translation Strategy
+
+#### 1. Loop Invariants → Induction Hypotheses
+
+When you see a Verus loop with invariants:
+```rust
+while i < n
+    invariant 0 <= i <= n
+    invariant sum == sum_of_first_i_elements
+{
+    // loop body
+}
+```
+
+In the Coq proof, this becomes:
+```coq
+Proof.
+  intros.
+  (* Unfold definitions *)
+  unfold function_name, function_name_spec.
+  
+  (* For recursive functions, use induction *)
+  induction n.
+  - (* Base case *)
+    simpl. lia.
+  
+  - (* Inductive case *)
+    simpl.
+    
+    (* Assert the loop invariant as an intermediate lemma *)
+    assert (H_invariant: forall i sum,
+      0 <= i <= n ->
+      sum = sum_of_first_i_elements ->
+      (* invariant properties *)
+    ). {{ admit. }}
+    
+    (* Use the invariant *)
+    apply H_invariant.
+    (* Continue proof *)
+Admitted.
+```
+
+#### 2. Assert Statements → Assert Tactics
+
+When you see a Verus assert:
+```rust
+assert(x > 0);
+assert(arr[i] == expected_value);
+```
+
+In the Coq proof, insert corresponding asserts:
+```coq
+(* Assert the intermediate fact *)
+assert (H_x_positive: x > 0). {{ admit. }}
+
+assert (H_arr_i: nth i arr 0 = expected_value). {{ admit. }}
+
+(* Use these facts in subsequent reasoning *)
+rewrite H_arr_i.
+```
+
+#### 3. Positioning Strategy
+
+**Where to place asserts:**
+- **After unfolding:** Place structural asserts after unfolding definitions
+- **In induction cases:** Place invariant-related asserts in inductive steps
+- **Before key tactics:** Place asserts before `rewrite`, `apply`, or `destruct`
+- **Logical flow:** Follow the logical flow of the original Verus proof
+
+### Proof Sketch Requirements
+
+#### 1. Structure
+
+Your proof must follow this template:
+
+```coq
+Proof.
+  (* 1. Introduce variables and hypotheses *)
+  intros.
+  
+  (* 2. Unfold definitions *)
+  unfold {function_name}_spec, {function_name}.
+  unfold (* any auxiliary definitions *).
+  
+  (* 3. Handle the main proof structure *)
+  (* For recursive functions: use induction *)
+  (* For case analysis: use destruct *)
+  
+  (* 4. Insert asserts based on Verus proof structure *)
+  (* Map each Verus invariant/assert to a Coq assert *)
+  
+  (* 5. Use modern tactics *)
+  (* lia for arithmetic *)
+  (* reflexivity for equality *)
+  (* apply/rewrite for lemmas *)
+  
+  (* 6. Admit subgoals *)
+  (* Each assert proof is {{ admit. }} *)
+  
+(* 7. End with Admitted *)
+Admitted.
+```
+
+#### 2. Assert Format
+
+Every assert must follow this format:
+
+```coq
+assert (H_descriptive_name: proposition). {{ admit. }}
+```
+
+**Important:**
+- Use `{{ admit. }}` (double braces) for assert proofs
+- Give descriptive names to hypotheses
+- State propositions clearly
+
+#### 3. Modern Tactics (Coq 8.20+)
+
+**Use these tactics:**
+- `lia` - for linear integer arithmetic (NOT `omega`, which is deprecated)
+- `reflexivity` - for equality
+- `simpl` - for simplification
+- `unfold` - for unfolding definitions
+- `induction` - for inductive proofs
+- `destruct` - for case analysis
+- `rewrite` - for rewriting with equations
+- `apply` - for applying lemmas
+
+**Do NOT use:**
+- `omega` (deprecated, use `lia`)
+- `intuition` (too powerful, not instructive)
+- `auto`, `eauto` (we want explicit structure)
+
+#### 4. Multiple Sketches
+
+Generate **{num_sketches}** different proof sketches, each with a different approach:
+- Different induction strategies
+- Different case splits
+- Different orderings of asserts
+- Different intermediate lemmas
+
+### Example: Complete Triangulation
+
+**Verus Code:**
+```rust
+fn sum_n(n: u32) -> u32
+    requires n >= 0
+    ensures result == n * (n + 1) / 2
+{{
+    let mut sum = 0;
+    let mut i = 0;
+    while i < n
+        invariant 0 <= i <= n
+        invariant sum == i * (i + 1) / 2
+    {{
+        i = i + 1;
+        sum = sum + i;
+        assert(sum == i * (i + 1) / 2);
+    }}
+    sum
+}}
+```
+
+**Coq Proof Sketch (with Triangulation):**
+```coq
+Proof.
+  intros n.
+  unfold sum_n_spec, sum_n.
+  
+  (* The function is implemented as a recursive helper *)
+  (* We prove by induction on n *)
+  induction n using nat_ind.
+  
+  - (* Base case: n = 0 *)
+    simpl.
+    lia.
+  
+  - (* Inductive case: n = S n' *)
+    simpl.
+    
+    (* Assert the loop invariant (mapped from Verus invariant) *)
+    assert (H_loop_invariant: forall i sum,
+      Z.of_nat i <= Z.of_nat n ->
+      sum = Z.of_nat i * (Z.of_nat i + 1) / 2 ->
+      (* After one iteration *)
+      sum + Z.of_nat (i + 1) = Z.of_nat (i + 1) * (Z.of_nat (i + 1) + 1) / 2
+    ). {{ admit. }}
+    
+    (* Assert the final property (mapped from Verus assert) *)
+    assert (H_final: forall sum i,
+      i = n ->
+      sum = Z.of_nat i * (Z.of_nat i + 1) / 2 ->
+      sum = Z.of_nat n * (Z.of_nat n + 1) / 2
+    ). {{ admit. }}
+    
+    (* Apply the invariant *)
+    apply H_loop_invariant.
+    
+    (* Use induction hypothesis *)
+    apply IHn.
+    
+    (* Arithmetic *)
+    lia.
+Admitted.
+```
+
+### Key Principles
+
+1. **Fidelity:** Your proof structure should reflect the Verus proof structure
+2. **Clarity:** Each assert should have a clear purpose
+3. **Completeness:** Cover all major proof obligations
+4. **Validity:** The sketch must be syntactically valid Coq code
+5. **Admissibility:** Use `{{ admit. }}` for assert proofs and end with `Admitted.`
+
+### Output Format
+
+Provide **{num_sketches}** proof sketch(es) in code blocks:
+
+```coq
+(* Proof Sketch 1 *)
+Proof.
+  (* ... *)
+Admitted.
+```
+
+If generating multiple sketches, separate them clearly:
+
+```coq
+(* Proof Sketch 1: Induction on n *)
+Proof.
+  (* ... *)
+Admitted.
+
+(* Proof Sketch 2: Strong induction *)
+Proof.
+  (* ... *)
+Admitted.
+```
+
+Do NOT include:
+- The Coq implementation or specification (already provided)
+- Explanatory text outside code blocks
+- Complete proofs (use `admit` for subgoals)
+
+---
+
+Now generate the proof sketch(es) with proper triangulation of the Verus proof structure.

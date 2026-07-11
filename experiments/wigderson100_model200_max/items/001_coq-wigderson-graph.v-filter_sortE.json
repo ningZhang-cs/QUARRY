@@ -1,0 +1,17 @@
+{
+  "idx": 1,
+  "name": "coq-wigderson-graph.v-filter_sortE",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "filter_sortE",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 67.2,
+  "llm_requests": 8,
+  "prompt_tokens": 13248,
+  "completion_tokens": 19571,
+  "total_tokens": 32819,
+  "proof_len": 0
+}

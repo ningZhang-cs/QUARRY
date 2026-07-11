@@ -1,0 +1,17 @@
+{
+  "idx": 56,
+  "name": "verdi-raft-GhostLogsLogPropertiesProof.v-log_properties_hold_on_ghost_logs_do_leader",
+  "project": "verdi-raft",
+  "file": "raft-proofs/GhostLogsLogPropertiesProof.v",
+  "lemma": "log_properties_hold_on_ghost_logs_do_leader",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 153.59,
+  "llm_requests": 8,
+  "prompt_tokens": 17024,
+  "completion_tokens": 30435,
+  "total_tokens": 47459,
+  "proof_len": 0
+}

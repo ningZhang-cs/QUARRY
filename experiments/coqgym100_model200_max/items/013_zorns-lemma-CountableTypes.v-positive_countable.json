@@ -1,0 +1,17 @@
+{
+  "idx": 13,
+  "name": "zorns-lemma-CountableTypes.v-positive_countable",
+  "project": "zorns-lemma",
+  "file": "CountableTypes.v",
+  "lemma": "positive_countable",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example zorns-lemma-CountableTypes.v-positive_countable exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 10088,
+  "completion_tokens": 26797,
+  "total_tokens": 36885,
+  "proof_len": 0
+}

@@ -1,0 +1,17 @@
+{
+  "idx": 2,
+  "name": "coq-wigderson-graph.v-lt_proper",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "lt_proper",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 8.97,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 172
+}

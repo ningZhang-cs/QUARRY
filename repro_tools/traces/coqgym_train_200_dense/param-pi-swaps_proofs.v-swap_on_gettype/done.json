@@ -1,0 +1,21 @@
+{
+  "example_name": "param-pi-swaps_proofs.v-swap_on_gettype",
+  "project_name": "CoqGym/coq_projects/param-pi",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 2,
+  "evaluated_candidates": 2,
+  "winners": 0,
+  "losers": 2,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 2,
+  "memo_hits": 0,
+  "fail_fast_skips": 4,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 10424,
+  "completion_tokens": 13399,
+  "elapsed_sec": 117.48
+}

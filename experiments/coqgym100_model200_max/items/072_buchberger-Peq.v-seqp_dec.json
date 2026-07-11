@@ -1,0 +1,17 @@
+{
+  "idx": 72,
+  "name": "buchberger-Peq.v-seqp_dec",
+  "project": "buchberger",
+  "file": "theories/Peq.v",
+  "lemma": "seqp_dec",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example buchberger-Peq.v-seqp_dec exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.01,
+  "llm_requests": 8,
+  "prompt_tokens": 15648,
+  "completion_tokens": 26278,
+  "total_tokens": 41926,
+  "proof_len": 0
+}

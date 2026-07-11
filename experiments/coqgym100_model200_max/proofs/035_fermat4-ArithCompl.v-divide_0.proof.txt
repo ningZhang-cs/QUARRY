@@ -1,0 +1,31 @@
+Lemma aux_divide_ex : forall a b : Z, (a | b) -> exists q : Z, b = q * a.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_mul_comm : forall x y : Z, x * y = y * x.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_mul_0_l : forall q : Z, 0 * q = 0.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_eq_trans : forall x y z : Z, x = y -> y = z -> x = z.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma divide_0 : forall z : Z, (0 | z) -> z = 0.
+Proof.
+intros z H.
+apply aux_divide_ex in H.
+destruct H as [q Hq].
+eapply aux_eq_trans.
+- exact Hq.
+- eapply aux_eq_trans.
++ apply aux_mul_comm.
++ apply aux_mul_0_l.
+Qed.

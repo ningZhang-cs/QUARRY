@@ -1,0 +1,17 @@
+{
+  "idx": 28,
+  "name": "zfc-zfc.v-CIN_EXType",
+  "project": "zfc",
+  "file": "zfc.v",
+  "lemma": "CIN_EXType",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 9.39,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 132
+}

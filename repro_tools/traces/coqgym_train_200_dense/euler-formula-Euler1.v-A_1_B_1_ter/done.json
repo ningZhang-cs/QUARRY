@@ -1,0 +1,21 @@
+{
+  "example_name": "euler-formula-Euler1.v-A_1_B_1_ter",
+  "project_name": "CoqGym/coq_projects/euler-formula",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 6,
+  "evaluated_candidates": 6,
+  "winners": 6,
+  "losers": 0,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 11,
+  "memo_hits": 1,
+  "fail_fast_skips": 0,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 16812,
+  "completion_tokens": 31671,
+  "elapsed_sec": 85.03
+}

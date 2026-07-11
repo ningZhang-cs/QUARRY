@@ -1,0 +1,26 @@
+Lemma aux_lookup_nil : forall A (x : nat), lookup x (@nil (option A)) = None.
+Proof.
+ sauto lq: on.
+Qed.
+
+Lemma aux_lookup_cons_succ : forall A (a : option A) (e : env A) (x : nat), lookup (S x) (a :: e) = lookup x e.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma lookup_beyond_length:
+  forall A (e : env A) x,
+  length e <= x ->
+  lookup x e = None.
+Proof.
+intros A e.
+induction e as [|a e IH]; intros x H.
+- apply aux_lookup_nil.
+- simpl in H.
+destruct x as [|x'].
++ lia.
++ apply le_S_n in H.
+rewrite aux_lookup_cons_succ.
+apply IH.
+exact H.
+Qed.

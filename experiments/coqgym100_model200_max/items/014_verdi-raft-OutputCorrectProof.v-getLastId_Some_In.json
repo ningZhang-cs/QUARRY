@@ -1,0 +1,17 @@
+{
+  "idx": 14,
+  "name": "verdi-raft-OutputCorrectProof.v-getLastId_Some_In",
+  "project": "verdi-raft",
+  "file": "raft-proofs/OutputCorrectProof.v",
+  "lemma": "getLastId_Some_In",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 52.41,
+  "llm_requests": 8,
+  "prompt_tokens": 20008,
+  "completion_tokens": 22445,
+  "total_tokens": 42453,
+  "proof_len": 481
+}

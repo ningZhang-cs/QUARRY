@@ -1,0 +1,21 @@
+{
+  "example_name": "rsa-Divides.v-lt_prime",
+  "project_name": "CoqGym/coq_projects/rsa",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 2,
+  "evaluated_candidates": 2,
+  "winners": 2,
+  "losers": 0,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 3,
+  "memo_hits": 2,
+  "fail_fast_skips": 0,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 9720,
+  "completion_tokens": 8414,
+  "elapsed_sec": 60.78
+}

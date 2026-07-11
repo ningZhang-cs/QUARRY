@@ -1,0 +1,5 @@
+Lemma map_o {A} : forall (m : M.t A) (x : M.key) f,
+ @M.find A x (M.map f m) = Datatypes.option_map f (M.find x m).
+Proof.
+ srun (eauto) use: WF.map_o.
+Qed.

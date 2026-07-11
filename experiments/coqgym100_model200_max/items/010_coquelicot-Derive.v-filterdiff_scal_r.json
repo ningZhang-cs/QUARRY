@@ -1,0 +1,17 @@
+{
+  "idx": 10,
+  "name": "coquelicot-Derive.v-filterdiff_scal_r",
+  "project": "coquelicot",
+  "file": "theories/Derive.v",
+  "lemma": "filterdiff_scal_r",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 87.45,
+  "llm_requests": 8,
+  "prompt_tokens": 19536,
+  "completion_tokens": 25882,
+  "total_tokens": 45418,
+  "proof_len": 0
+}

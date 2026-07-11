@@ -1,0 +1,11 @@
+Lemma cardinal_map:  forall A B (f: A -> B) g, 
+     M.cardinal (M.map f g) = M.cardinal g.
+Proof.
+intros A B f g.
+unfold M.map, M.mapi.
+assert (H : forall (p : positive), M.cardinal (M.xmapi (fun _ : M.key => f) g p) = M.cardinal g).
+{ induction g as [| l IHl o r IHr]; intros p; simpl.
+- reflexivity.
+- destruct o; simpl; rewrite IHl, IHr; reflexivity. }
+apply H.
+Qed.

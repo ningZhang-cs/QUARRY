@@ -1,0 +1,13 @@
+Lemma aux_restrict_in_set_unpack {A} : forall (m : M.t A) s k (v : A), M.MapsTo k v (restrict m s) -> S.In k s.
+Proof.
+ srun (eauto) use: @restrict_in_set unfold: restrict, PositiveMap.t, PositiveMap.empty, PositiveMap.MapsTo.
+Qed.
+
+Lemma restrict_in_set2 {A} : forall (m : M.t A) s k,
+    M.In k (restrict m s) ->
+    S.In k s.
+Proof.
+intros m s k H.
+destruct H as [v Hv].
+exact (aux_restrict_in_set_unpack m s k v Hv).
+Qed.

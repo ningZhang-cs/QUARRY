@@ -1,0 +1,54 @@
+# Coq Proof Sketch Generation - LLM Fine-tuning Project
+# Python Dependencies
+
+# Core dependencies
+torch>=2.0.0
+transformers>=4.35.0
+datasets>=2.14.0
+accelerate>=0.24.0
+peft>=0.6.0
+bitsandbytes>=0.41.0
+
+# LLaMA-Factory (install from source)
+# git clone https://github.com/hiyouga/LLaMA-Factory.git
+# cd LLaMA-Factory && pip install -e .
+
+# DeepSpeed for distributed training
+deepspeed>=0.12.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+tqdm>=4.65.0
+
+# Evaluation metrics
+nltk>=3.8.0
+python-Levenshtein>=0.21.0
+rouge-score>=0.1.2
+
+# Logging and monitoring
+tensorboard>=2.14.0
+wandb>=0.15.0  # Optional
+
+# Database
+sqlite3  # Built-in with Python
+
+# Utilities
+pyyaml>=6.0
+jsonlines>=3.1.0
+fire>=0.5.0
+
+# Jupyter for notebooks
+jupyter>=1.0.0
+ipywidgets>=8.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Code quality
+black>=23.0.0
+flake8>=6.0.0
+isort>=5.12.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0

@@ -1,0 +1,5 @@
+Lemma restrict_spec : forall {A} (m : M.t A) s k,
+    M.In k (restrict m s) <-> M.In k m /\ S.In k s.
+Proof.
+ strivial use: @restrict_in_set2, @restrict_restricts, @restrict_incl unfold: PositiveSet.elt, restrict, PositiveMap.t, PositiveMap.empty, PositiveMap.key.
+Qed.

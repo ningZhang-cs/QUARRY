@@ -1,0 +1,17 @@
+{
+  "idx": 99,
+  "name": "coq-wigderson-subgraph.v-empty_subgraph_is_subgraph",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "empty_subgraph_is_subgraph",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 131.39,
+  "llm_requests": 24,
+  "prompt_tokens": 33408,
+  "completion_tokens": 50837,
+  "total_tokens": 84245,
+  "proof_len": 696
+}

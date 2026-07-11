@@ -1,0 +1,17 @@
+{
+  "idx": 64,
+  "name": "verdi-DupDropReordering.v-dup_drop_step_star_step_1",
+  "project": "verdi",
+  "file": "core/DupDropReordering.v",
+  "lemma": "dup_drop_step_star_step_1",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 6.85,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 136
+}

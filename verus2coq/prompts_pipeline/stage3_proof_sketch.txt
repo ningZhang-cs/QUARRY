@@ -1,0 +1,48 @@
+You are an expert in Coq formal verification. Your task is to generate a Coq proof sketch that is **structurally guided** by the proof elements (invariants and asserts) from the original Verus code.
+
+
+**Here is the context including necessary definitions and the main theorem to prove:**
+```coq
+{coq_impl}
+
+{coq_spec}
+```
+
+**Verus Proof Structure:**
+
+**Loop Invariants:**
+```json
+{verus_invariants}
+```
+
+**Assert Statements:**
+```json
+{verus_asserts}
+```
+
+Please provide a proof sketch for the main theorem.
+
+IMPORTANT INSTRUCTIONS:
+
+- Your goal is to outline the high-level structure of the proof.
+- For any complex or detailed intermediate step, you MUST use the assert tactic to state the subgoal.
+- The proof for each assert MUST be replaced with the placeholder { admit. }. Do NOT attempt to prove the assertions.
+- The overall proof sketch must be a valid Coq term that can be checked by a Coq compiler if we assume the asserted lemmas are true.
+- The final proof sketch must end with "Admitted.".
+- USE MODERN TACTICS: Your proof must use modern Coq tactics suitable for Coq version 8.20 and later. For instance, you MUST use `lia` for linear arithmetic; the `omega` tactic is deprecated and forbidden.
+- Do NOT include the Coq implementation or specification (already provided) and the explanatory text outside code block
+
+Example of a good sketch fragment:
+
+```Coq
+
+Proof.
+  intros.
+  unfold some_definition.
+  assert (H_intermediate: forall n, n + 0 = n). { admit. }
+  rewrite H_intermediate.
+  reflexivity.
+Admitted.
+
+```
+Now, generate the proof sketch for the provided theorem.

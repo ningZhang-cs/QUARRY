@@ -1,0 +1,17 @@
+{
+  "idx": 39,
+  "name": "chinese-Z_succ_pred.v-succ_pred_pred_succZ",
+  "project": "chinese",
+  "file": "Z_succ_pred.v",
+  "lemma": "succ_pred_pred_succZ",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 197.83,
+  "llm_requests": 8,
+  "prompt_tokens": 9600,
+  "completion_tokens": 26042,
+  "total_tokens": 35642,
+  "proof_len": 756
+}

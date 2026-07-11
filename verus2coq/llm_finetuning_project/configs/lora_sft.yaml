@@ -1,0 +1,55 @@
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct  # 基础模型路径
+
+stage: sft  # 监督微调
+do_train: true
+finetuning_type: lora  # 使用LoRA微调
+lora_target: all  # 对所有线性层应用LoRA
+lora_rank: 64  # LoRA秩
+lora_alpha: 128  # LoRA alpha参数
+lora_dropout: 0.05  # LoRA dropout
+
+dataset: coq_proof_generation  # 数据集名称（需要在dataset_info.json中定义）
+template: default  # 使用默认模板
+cutoff_len: 4096  # 最大序列长度
+max_samples: 100000  # 最大样本数
+overwrite_cache: true
+preprocessing_num_workers: 16
+
+output_dir: models/checkpoints/lora_qwen2.5_7b  # 输出目录
+logging_steps: 10
+save_steps: 500
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 4  # 每个GPU的batch size
+gradient_accumulation_steps: 4  # 梯度累积步数（有效batch size = 4 * 4 * 2 = 32）
+learning_rate: 5.0e-5  # 学习率
+num_train_epochs: 3.0  # 训练轮数
+lr_scheduler_type: cosine  # 学习率调度器
+warmup_ratio: 0.1  # warm-up比例
+
+val_size: 0.1  # 验证集比例（从训练集中划分）
+per_device_eval_batch_size: 4
+eval_strategy: steps
+eval_steps: 500
+load_best_model_at_end: true
+
+optim: adamw_torch  # 优化器
+weight_decay: 0.01
+max_grad_norm: 1.0
+gradient_checkpointing: true  # 启用梯度检查点以节省显存
+
+ddp_timeout: 180000000
+ddp_find_unused_parameters: false
+
+bf16: true  # 使用bf16混合精度（4090支持）
+fp16: false
+
+report_to: tensorboard  # 使用tensorboard记录
+logging_dir: logs/tensorboard/lora_qwen2.5_7b
+
+save_total_limit: 3  # 最多保存3个checkpoint
+save_strategy: steps
+save_only_model: false
+
+seed: 42

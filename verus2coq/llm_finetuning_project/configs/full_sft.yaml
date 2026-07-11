@@ -1,0 +1,52 @@
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+
+stage: sft
+do_train: true
+finetuning_type: full  # 全参数微调
+deepspeed: configs/ds_z2_config.json  # DeepSpeed ZeRO-2配置
+
+dataset: coq_proof_generation
+template: default
+cutoff_len: 4096
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 16
+
+output_dir: models/checkpoints/full_qwen2.5_7b
+logging_steps: 10
+save_steps: 500
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 2  # 全参数微调需要更小的batch size
+gradient_accumulation_steps: 8  # 有效batch size = 2 * 8 * 2 = 32
+learning_rate: 2.0e-5  # 全参数微调使用更小的学习率
+num_train_epochs: 2.0  # 全参数微调通常需要更少的epoch
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+
+val_size: 0.1
+per_device_eval_batch_size: 2
+eval_strategy: steps
+eval_steps: 500
+load_best_model_at_end: true
+
+optim: adamw_torch
+weight_decay: 0.01
+max_grad_norm: 1.0
+gradient_checkpointing: true
+
+ddp_timeout: 180000000
+ddp_find_unused_parameters: false
+
+bf16: true
+fp16: false
+
+report_to: tensorboard
+logging_dir: logs/tensorboard/full_qwen2.5_7b
+
+save_total_limit: 2
+save_strategy: steps
+save_only_model: false
+
+seed: 42

@@ -1,0 +1,29 @@
+Lemma aux_full_set_intro : forall (A : Type) (v : A), In A (Full_set A) v.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_in_unfold : forall (A : Type) (S : Ensemble A) (v : A), In A S v -> S v.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_full_set_to_true : forall (A : Type) (v : A), Full_set A v -> True.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_iff_intro : forall P Q : Prop, (P -> Q) -> (Q -> P) -> (P <-> Q).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma Full_set_spec: forall A (v: A), Full_set A v <-> True.
+Proof.
+intros A v.
+apply aux_iff_intro.
+- apply aux_full_set_to_true.
+- intros _.
+apply aux_in_unfold.
+apply aux_full_set_intro.
+Qed.

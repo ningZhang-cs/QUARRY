@@ -1,0 +1,17 @@
+{
+  "idx": 11,
+  "name": "goedel-codeSubFormula.v-makeTraceImpNice",
+  "project": "goedel",
+  "file": "codeSubFormula.v",
+  "lemma": "makeTraceImpNice",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 40.96,
+  "llm_requests": 8,
+  "prompt_tokens": 17432,
+  "completion_tokens": 21848,
+  "total_tokens": 39280,
+  "proof_len": 404
+}

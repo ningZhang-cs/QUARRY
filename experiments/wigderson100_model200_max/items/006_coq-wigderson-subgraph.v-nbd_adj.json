@@ -1,0 +1,17 @@
+{
+  "idx": 6,
+  "name": "coq-wigderson-subgraph.v-nbd_adj",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "nbd_adj",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 70.57,
+  "llm_requests": 8,
+  "prompt_tokens": 17368,
+  "completion_tokens": 18096,
+  "total_tokens": 35464,
+  "proof_len": 429
+}

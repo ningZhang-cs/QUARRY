@@ -1,0 +1,17 @@
+{
+  "idx": 35,
+  "name": "fermat4-ArithCompl.v-divide_0",
+  "project": "fermat4",
+  "file": "ArithCompl.v",
+  "lemma": "divide_0",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 96.68,
+  "llm_requests": 8,
+  "prompt_tokens": 10472,
+  "completion_tokens": 26794,
+  "total_tokens": 37266,
+  "proof_len": 562
+}

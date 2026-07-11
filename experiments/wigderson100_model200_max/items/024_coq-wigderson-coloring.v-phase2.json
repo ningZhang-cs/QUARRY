@@ -1,0 +1,17 @@
+{
+  "idx": 24,
+  "name": "coq-wigderson-coloring.v-phase2",
+  "project": "coq-wigderson",
+  "file": "coloring.v",
+  "lemma": "phase2",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 204.26,
+  "llm_requests": 8,
+  "prompt_tokens": 21288,
+  "completion_tokens": 22115,
+  "total_tokens": 43403,
+  "proof_len": 0
+}

@@ -1,0 +1,17 @@
+{
+  "idx": 12,
+  "name": "jordan-curve-theorem-Jordan1.v-succ_pred_clos",
+  "project": "jordan-curve-theorem",
+  "file": "Jordan1.v",
+  "lemma": "succ_pred_clos",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 86.72,
+  "llm_requests": 8,
+  "prompt_tokens": 16871,
+  "completion_tokens": 30244,
+  "total_tokens": 47115,
+  "proof_len": 1793
+}

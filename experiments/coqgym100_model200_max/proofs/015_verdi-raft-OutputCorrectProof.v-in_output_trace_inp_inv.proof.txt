@@ -1,0 +1,7 @@
+Lemma in_output_trace_inp_inv :
+    forall h i tr,
+      in_output_trace client id out ((h, inl i) :: tr) ->
+      in_output_trace client id out tr.
+Proof.
+ hauto.
+Qed.

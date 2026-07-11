@@ -1,0 +1,21 @@
+{
+  "example_name": "ails-trajectory.v-no_conflict_scenario_1_Omega",
+  "project_name": "CoqGym/coq_projects/ails",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 2,
+  "evaluated_candidates": 2,
+  "winners": 0,
+  "losers": 2,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 2,
+  "memo_hits": 0,
+  "fail_fast_skips": 2,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 18975,
+  "completion_tokens": 15765,
+  "elapsed_sec": 158.27
+}

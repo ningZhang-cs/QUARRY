@@ -1,0 +1,17 @@
+{
+  "idx": 23,
+  "name": "buchberger-POrder.v-ltp_not_refl",
+  "project": "buchberger",
+  "file": "theories/POrder.v",
+  "lemma": "ltp_not_refl",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example buchberger-POrder.v-ltp_not_refl exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 20224,
+  "completion_tokens": 26561,
+  "total_tokens": 46785,
+  "proof_len": 0
+}

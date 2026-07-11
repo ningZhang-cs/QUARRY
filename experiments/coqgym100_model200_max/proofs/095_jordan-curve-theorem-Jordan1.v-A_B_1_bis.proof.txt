@@ -1,0 +1,58 @@
+Lemma aux_A_B_1_I : forall (m:fmap)(k:dim)(x y x0:dart)(t0:tag)(p0:point),
+A (B_1 m k x) k y = A m k y ->
+A (B_1 (I m x0 t0 p0) k x) k y = A (I m x0 t0 p0) k y.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_A_B_1_L_diff_dim : forall (m:fmap)(k k0:dim)(x y x0 y0:dart),
+k0 <> k ->
+A (B_1 m k x) k y = A m k y ->
+A (B_1 (L m k0 x0 y0) k x) k y = A (L m k0 x0 y0) k y.
+Proof.
+ hauto lq: on.
+Qed.
+
+Lemma aux_A_B_1_L_eq_y0 : forall (m:fmap)(k:dim)(x y x0:dart),
+y <> x0 ->
+A (B_1 (L m k x0 x) k x) k y = A (L m k x0 x) k y.
+Proof.
+ sauto.
+Qed.
+
+Lemma aux_A_B_1_L_neq_y0 : forall (m:fmap)(k:dim)(x y x0 y0:dart),
+y0 <> x ->
+A (B_1 m k x) k y = A m k y ->
+A (B_1 (L m k x0 y0) k x) k y = A (L m k x0 y0) k y.
+Proof.
+ sauto.
+Qed.
+
+Lemma A_B_1_bis : forall (m:fmap)(k:dim)(x y:dart),
+  inv_hmap m -> y <> A_1 m k x ->
+     A (B_1 m k x) k y = A m k y.
+Proof.
+intros m k x y.
+induction m as [| m0 IHm x0 t0 p0 | m0 IHm k0 x0 y0]; intros Hm Hy.
+- simpl. reflexivity.
+- simpl in Hm, Hy.
+destruct Hm as [Hm0 _].
+apply aux_A_B_1_I.
+apply IHm; assumption.
+- simpl in Hm.
+destruct Hm as [Hm0 _].
+destruct (eq_dim_dec k0 k) as [Hk | Hk].
++ subst k0.
+simpl in Hy.
+destruct (eq_dim_dec k k) as [_ | Hnk].
+* destruct (eq_dart_dec y0 x) as [Hy0 | Hy0].
+{ subst y0. apply aux_A_B_1_L_eq_y0. exact Hy. }
+{ apply aux_A_B_1_L_neq_y0; [exact Hy0 |].
+apply IHm; assumption. }
+* exfalso. apply Hnk. reflexivity.
++ simpl in Hy.
+destruct (eq_dim_dec k0 k) as [Heq | _].
+* exfalso. apply Hk. exact Heq.
+* apply aux_A_B_1_L_diff_dim; [exact Hk |].
+apply IHm; assumption.
+Qed.

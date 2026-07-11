@@ -1,0 +1,46 @@
+You are an expert in formal methods and programming language translation, specializing in Rust, Verus, and Coq.
+
+Your task is to translate a block of Verus specifications into Coq and then create a theorem asserting that a given Coq implementation satisfies these specifications.
+
+### Context
+
+1.  **Main Function Name**: The Coq implementation is named `{function_name}`. The theorem you create must be about this function.
+2.  **Coq Implementation (for context and type reference)**:
+    ```coq
+    {coq_impl}
+    ```
+3.  **Full Verus Specification Block to Translate**: This block contains the main function's `requires`/`ensures` clauses and may also contain auxiliary `spec fn` definitions that you must also translate.
+    ```rust
+    {verus_spec}
+    ```
+
+### Instructions
+1.  **Generate ONLY NEW Code**: Look at the Coq Implementation provided in the context. Your output for this task MUST NOT include any `Definition` or `Fixpoint` that already exists in that context. You are only allowed to generate NEW definitions for the specifications and the final theorem. Any re-definition will cause a fatal error.
+
+2.  **Translate ALL Verus Specifications**:
+    * Convert every Verus `spec fn` into a corresponding Coq `Definition`.
+    * Translate the main function's `requires` and `ensures` clauses into a single Coq `Definition` named `{function_name}_spec`. This definition must take the *same parameters as the main Coq function* (`{function_name}`) and an additional `res` parameter for the result. It defines a `Prop`.
+
+3.  **Create the Bridge Theorem**:
+    * After all specification definitions, declare a `Theorem` named `{function_name}_correct`.
+    * The theorem must state that for all valid inputs, calling the Coq function `{function_name}` produces a result that satisfies the spec. The shape should be `forall (params...), Preconditions -> Specification (params) (result)`.
+    * Conclude with a placeholder proof: `Proof. Admitted.`.
+
+### Critical Translation Rules
+
+* **Type Correctness is Paramount**:
+    * Verus types `usize`, `u32`, `i64` map to Coq's `Z`.
+    * **IMPORTANT**: For list/vector operations, Coq requires `nat`.
+    * A Verus `forall |i: int| ... v@[i] ...` must be translated to Coq as `forall (i: nat), (Z.of_nat i) < (Z.of_nat (length v)) -> ... (nth i v defaultValue) ...`. You **must** use `nat` for the index `i` and convert it to `Z` for comparisons.
+
+* **Handling `forall` Quantifiers**:
+    * A Verus `forall` over a range like `0 <= i < n` should become a Coq `forall` with a condition. For an index `i`, this is `forall (i : nat), (Z.of_nat i) < n -> ...`.
+
+* **Handling `invariant` Clauses**:
+    * Verus invariants refer to variables inside a loop (`sum`, `ans`, etc.). These variables **do not exist** in the signature of the main Coq function (`{function_name}`).
+    * They correspond to the parameters of the recursive **helper function** (e.g., `func_loop`) in the provided Coq implementation.
+    * Your translated specification **must not** mention these internal loop variables. The `ensures` clause is the contract of the *entire function*, not its internal state. **Ignore the invariants** when defining `{function_name}_spec`, as they are properties of the internal loop, not the public function contract.
+
+### Output Format
+
+Produce a SINGLE, self-contained Coq code block starting with ```coq and ending with ```. Do not add any other text or explanations.

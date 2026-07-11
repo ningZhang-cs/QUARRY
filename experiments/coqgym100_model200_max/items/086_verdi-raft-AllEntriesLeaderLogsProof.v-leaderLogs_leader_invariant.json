@@ -1,0 +1,17 @@
+{
+  "idx": 86,
+  "name": "verdi-raft-AllEntriesLeaderLogsProof.v-leaderLogs_leader_invariant",
+  "project": "verdi-raft",
+  "file": "raft-proofs/AllEntriesLeaderLogsProof.v",
+  "lemma": "leaderLogs_leader_invariant",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 116.39,
+  "llm_requests": 8,
+  "prompt_tokens": 16267,
+  "completion_tokens": 25775,
+  "total_tokens": 42042,
+  "proof_len": 0
+}

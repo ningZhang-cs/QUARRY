@@ -1,0 +1,17 @@
+{
+  "idx": 70,
+  "name": "fermat4-ArithCompl.v-Zodd_sqr1",
+  "project": "fermat4",
+  "file": "ArithCompl.v",
+  "lemma": "Zodd_sqr1",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 3.19,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 82
+}

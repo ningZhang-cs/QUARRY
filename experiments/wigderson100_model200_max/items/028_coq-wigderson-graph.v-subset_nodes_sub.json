@@ -1,0 +1,17 @@
+{
+  "idx": 28,
+  "name": "coq-wigderson-graph.v-subset_nodes_sub",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "subset_nodes_sub",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 40.29,
+  "llm_requests": 8,
+  "prompt_tokens": 20424,
+  "completion_tokens": 20902,
+  "total_tokens": 41326,
+  "proof_len": 337
+}

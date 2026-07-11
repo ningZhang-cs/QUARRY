@@ -1,0 +1,25 @@
+Theorem in_frequency_map :
+ forall l a, In a l -> In a (map fst (frequency_list l)).
+Proof.
+assert (H1 : forall m a, In a (map fst (add_frequency_list a m))).
+{ intros m a. induction m as [| [c n] m IH]; simpl.
+- left. reflexivity.
+- destruct (eqA_dec a c); simpl.
++ left. reflexivity.
++ right. exact IH. }
+assert (H2 : forall m a b, In a (map fst m) -> In a (map fst (add_frequency_list b m))).
+{ intros m a b. induction m as [| [c n] m IH]; simpl; intro H.
+- contradiction.
+- destruct (eqA_dec b c) as [Heq | Hneq]; simpl in *.
++ destruct H as [H | H].
+* left. congruence.
+* right. exact H.
++ destruct H as [H | H].
+* left. exact H.
+* right. apply IH. exact H. }
+intros l a H. induction l as [| b l IH]; simpl in *.
+- contradiction.
+- destruct H as [H | H].
++ subst b. apply H1.
++ apply H2. apply IH. exact H.
+Qed.

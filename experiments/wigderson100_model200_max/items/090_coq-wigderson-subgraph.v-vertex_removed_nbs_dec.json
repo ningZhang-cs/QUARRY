@@ -1,0 +1,17 @@
+{
+  "idx": 90,
+  "name": "coq-wigderson-subgraph.v-vertex_removed_nbs_dec",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "vertex_removed_nbs_dec",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 69.02,
+  "llm_requests": 8,
+  "prompt_tokens": 18168,
+  "completion_tokens": 20212,
+  "total_tokens": 38380,
+  "proof_len": 0
+}

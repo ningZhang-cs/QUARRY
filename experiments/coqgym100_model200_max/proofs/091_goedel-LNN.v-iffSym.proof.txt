@@ -1,0 +1,24 @@
+Lemma aux_iffE1' : forall (T : System) (f g : Formula), SysPrf T (iffH f g) -> SysPrf T (impH f g).
+Proof.
+ srun (eauto) use: iffE1.
+Qed.
+
+Lemma aux_iffE2' : forall (T : System) (f g : Formula), SysPrf T (iffH f g) -> SysPrf T (impH g f).
+Proof.
+ srun (eauto) use: iffE2.
+Qed.
+
+Lemma aux_iffI' : forall (T : System) (f g : Formula), SysPrf T (impH f g) -> SysPrf T (impH g f) -> SysPrf T (iffH f g).
+Proof.
+ srun (eauto) use: iffI.
+Qed.
+
+Lemma iffSym :
+ forall (T : System) (f g : Formula),
+ SysPrf T (iffH f g) -> SysPrf T (iffH g f).
+Proof.
+intros T f g H.
+apply (aux_iffI' T g f).
+- exact (aux_iffE2' T f g H).
+- exact (aux_iffE1' T f g H).
+Qed.

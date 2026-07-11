@@ -1,0 +1,17 @@
+{
+  "idx": 68,
+  "name": "zorns-lemma-Cardinals.v-cardinals_unbounded",
+  "project": "zorns-lemma",
+  "file": "Cardinals.v",
+  "lemma": "cardinals_unbounded",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 61.82,
+  "llm_requests": 8,
+  "prompt_tokens": 9872,
+  "completion_tokens": 26869,
+  "total_tokens": 36741,
+  "proof_len": 0
+}

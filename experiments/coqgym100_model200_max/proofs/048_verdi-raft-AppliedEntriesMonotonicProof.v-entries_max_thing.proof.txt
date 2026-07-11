@@ -1,0 +1,55 @@
+Lemma aux_entries_sorted :
+forall net p es,
+raft_intermediate_reachable net ->
+In p (nwPackets net) ->
+mEntries (pBody p) = Some es ->
+sorted es.
+Proof.
+intros net p es H H0 H1.
+apply logs_sorted_invariant in H.
+unfold logs_sorted, logs_sorted_nw in H.
+destruct H as [_ Hnw].
+destruct (pBody p) eqn:Heq; simpl in H1; try discriminate.
+inversion H1; subst.
+eapply Hnw; eauto.
+Qed.
+
+Lemma aux_entries_ge_1 :
+forall net p es e,
+raft_intermediate_reachable net ->
+In p (nwPackets net) ->
+mEntries (pBody p) = Some es ->
+In e es ->
+1 <= eIndex e.
+Proof.
+intros net p es e H H0 H1 H2.
+destruct (pBody p) eqn:Heqp; simpl in H1; try discriminate.
+injection H1; intros; subst.
+destruct (log_matching_invariant net H) as [_ Hnw].
+unfold log_matching_nw in Hnw.
+specialize (Hnw _ _ _ _ _ _ _ H0 Heqp).
+repeat match goal with
+| [ H' : _ /\ _ |- _ ] => destruct H'
+end.
+match goal with
+| [ H' : forall e0, In e0 _ -> _ < eIndex e0 |- _ ] => specialize (H' e H2); lia
+| [ H' : forall e0, In e0 _ -> _ <= eIndex e0 |- _ ] => specialize (H' e H2); lia
+end.
+Qed.
+
+Lemma entries_max_thing :
+    forall net p es,
+      raft_intermediate_reachable net ->
+      In p (nwPackets net) ->
+      mEntries (pBody p) = Some es ->
+      es <> nil ->
+      1 <= maxIndex es.
+Proof.
+intros net p es H H0 H1 H2.
+destruct es as [| e es'].
+- congruence.
+- assert (Hsorted : sorted (e :: es')) by (eapply aux_entries_sorted; eauto).
+assert (Hge1 : 1 <= eIndex e) by (eapply aux_entries_ge_1; eauto; simpl; left; reflexivity).
+assert (Hmax : maxIndex (e :: es') >= eIndex e) by (apply maxIndex_is_max; [exact Hsorted | simpl; left; reflexivity]).
+lia.
+Qed.

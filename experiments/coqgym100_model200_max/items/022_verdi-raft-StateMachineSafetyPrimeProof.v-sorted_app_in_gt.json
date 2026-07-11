@@ -1,0 +1,17 @@
+{
+  "idx": 22,
+  "name": "verdi-raft-StateMachineSafetyPrimeProof.v-sorted_app_in_gt",
+  "project": "verdi-raft",
+  "file": "raft-proofs/StateMachineSafetyPrimeProof.v",
+  "lemma": "sorted_app_in_gt",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 84.47,
+  "llm_requests": 8,
+  "prompt_tokens": 16736,
+  "completion_tokens": 27092,
+  "total_tokens": 43828,
+  "proof_len": 0
+}

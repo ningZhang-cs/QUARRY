@@ -1,0 +1,17 @@
+{
+  "idx": 31,
+  "name": "010",
+  "project": "transbench",
+  "file": "task_010.v",
+  "lemma": "two_sum_correct",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 111.06,
+  "llm_requests": 24,
+  "prompt_tokens": 25640,
+  "completion_tokens": 49195,
+  "total_tokens": 74835,
+  "proof_len": 1619
+}

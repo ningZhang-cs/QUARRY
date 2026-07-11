@@ -1,0 +1,4 @@
+Lemma lt_proper: Proper (eq ==> eq ==> iff) E.lt.
+Proof.
+ srun (eauto) use: PositiveMap.ME.MO.lt_compat unfold: PositiveOrderedTypeBits.eq, PositiveOrderedTypeBits.lt.
+Qed.

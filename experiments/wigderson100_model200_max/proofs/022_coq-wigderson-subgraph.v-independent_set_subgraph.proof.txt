@@ -1,0 +1,5 @@
+Lemma independent_set_subgraph : forall (g g' : graph) (s : nodeset),
+    is_subgraph g' g -> independent_set g s -> independent_set g' s.
+Proof.
+ sfirstorder.
+Qed.

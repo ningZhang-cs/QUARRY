@@ -1,0 +1,9 @@
+Lemma remove_max_deg_adj' : forall (g : graph) (i j : node),
+    max_deg g > 0 ->
+    M.In i g ->
+    degree j g = Some (max_deg g) ->
+    degree j (remove_node i g) = Some (max_deg g) ->
+    ~ (S.In i (adj g j)).
+Proof.
+ srun (eauto) use: remove_max_deg_adj, remove_node_neq2, degree_gt_0_in unfold: node, PositiveOrderedTypeBits.t, PositiveMap.key.
+Qed.

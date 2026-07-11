@@ -1,0 +1,17 @@
+{
+  "idx": 22,
+  "name": "coq-wigderson-subgraph.v-independent_set_subgraph",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "independent_set_subgraph",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 31.29,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 164
+}

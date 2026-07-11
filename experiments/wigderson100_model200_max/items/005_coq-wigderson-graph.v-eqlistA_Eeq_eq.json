@@ -1,0 +1,17 @@
+{
+  "idx": 5,
+  "name": "coq-wigderson-graph.v-eqlistA_Eeq_eq",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "eqlistA_Eeq_eq",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 92.84,
+  "llm_requests": 16,
+  "prompt_tokens": 20680,
+  "completion_tokens": 39154,
+  "total_tokens": 59834,
+  "proof_len": 435
+}

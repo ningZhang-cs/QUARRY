@@ -1,0 +1,17 @@
+{
+  "idx": 4,
+  "name": "coq-wigderson-subgraph.v-remove_nodes_singleton",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "remove_nodes_singleton",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 95.39,
+  "llm_requests": 8,
+  "prompt_tokens": 17594,
+  "completion_tokens": 20085,
+  "total_tokens": 37679,
+  "proof_len": 0
+}

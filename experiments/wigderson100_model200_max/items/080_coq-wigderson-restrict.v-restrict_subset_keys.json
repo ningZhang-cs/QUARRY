@@ -1,0 +1,17 @@
+{
+  "idx": 80,
+  "name": "coq-wigderson-restrict.v-restrict_subset_keys",
+  "project": "coq-wigderson",
+  "file": "restrict.v",
+  "lemma": "restrict_subset_keys",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 68.2,
+  "llm_requests": 7,
+  "prompt_tokens": 12092,
+  "completion_tokens": 17100,
+  "total_tokens": 29192,
+  "proof_len": 0
+}

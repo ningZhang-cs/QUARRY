@@ -1,0 +1,11 @@
+Lemma aux_cP_closed : forall Phi : context, cP Phi -> derivable_closed Phi.
+Proof.
+ sauto.
+Qed.
+
+Lemma AL_DC: at_least derivable_closed cP.
+Proof.
+unfold at_least.
+intros Phi H.
+exact (aux_cP_closed Phi H).
+Qed.

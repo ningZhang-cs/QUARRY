@@ -1,0 +1,17 @@
+{
+  "idx": 37,
+  "name": "040",
+  "project": "transbench",
+  "file": "human_eval_json_40_0.v",
+  "lemma": "smallest_num_correct",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 68.67,
+  "llm_requests": 8,
+  "prompt_tokens": 7456,
+  "completion_tokens": 20585,
+  "total_tokens": 28041,
+  "proof_len": 0
+}

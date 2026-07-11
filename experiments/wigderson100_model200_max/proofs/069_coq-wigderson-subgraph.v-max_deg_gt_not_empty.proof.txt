@@ -1,0 +1,16 @@
+Lemma aux_empty_elements : forall (g : graph), M.Empty g -> M.elements g = nil.
+Proof.
+ strivial use: WP.elements_Empty unfold: graph, nodemap.
+Qed.
+
+Lemma aux_max_deg_nil : forall (g : graph), M.elements g = nil -> max_deg g = 0.
+Proof.
+ hauto use: WP.elements_empty, max_deg_empty unfold: max_deg.
+Qed.
+
+Lemma max_deg_gt_not_empty (g : graph) : max_deg g > 0 -> ~ M.Empty g.
+Proof.
+intros Hdeg Hend.
+rewrite (aux_max_deg_nil g (aux_empty_elements g Hend)) in Hdeg.
+lia.
+Qed.

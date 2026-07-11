@@ -1,0 +1,14 @@
+Lemma aux_nodes_remove_node : forall g i j, S.In j (nodes (remove_node i g)) -> S.In j (nodes g).
+Proof.
+ strivial use: remove_node_subgraph unfold: is_subgraph, nodes, PositiveSet.Subset.
+Qed.
+
+Lemma nbd_adj : forall g i j, S.In j (nodes (neighborhood g i)) -> S.In j (adj g i).
+Proof.
+intros g i j H.
+unfold neighborhood in H.
+apply aux_nodes_remove_node in H.
+apply subgraph_of_nodes in H.
+unfold neighbors in H.
+exact H.
+Qed.

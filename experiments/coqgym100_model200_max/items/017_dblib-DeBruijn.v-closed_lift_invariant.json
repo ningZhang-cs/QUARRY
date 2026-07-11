@@ -1,0 +1,17 @@
+{
+  "idx": 17,
+  "name": "dblib-DeBruijn.v-closed_lift_invariant",
+  "project": "dblib",
+  "file": "src/DeBruijn.v",
+  "lemma": "closed_lift_invariant",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 97.24,
+  "llm_requests": 8,
+  "prompt_tokens": 19728,
+  "completion_tokens": 27021,
+  "total_tokens": 46749,
+  "proof_len": 0
+}

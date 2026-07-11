@@ -1,0 +1,17 @@
+{
+  "idx": 39,
+  "name": "coq-wigderson-subgraph.v-extract_vertices_deg0_empty",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "extract_vertices_deg0_empty",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 113.58,
+  "llm_requests": 8,
+  "prompt_tokens": 19226,
+  "completion_tokens": 21699,
+  "total_tokens": 40925,
+  "proof_len": 0
+}

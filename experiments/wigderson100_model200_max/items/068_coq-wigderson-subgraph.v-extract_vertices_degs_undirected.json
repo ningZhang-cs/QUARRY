@@ -1,0 +1,17 @@
+{
+  "idx": 68,
+  "name": "coq-wigderson-subgraph.v-extract_vertices_degs_undirected",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "extract_vertices_degs_undirected",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 127.06,
+  "llm_requests": 8,
+  "prompt_tokens": 20024,
+  "completion_tokens": 21812,
+  "total_tokens": 41836,
+  "proof_len": 0
+}

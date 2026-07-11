@@ -1,0 +1,17 @@
+{
+  "idx": 94,
+  "name": "buchberger-Pminus.v-minuspf_eq_inv1",
+  "project": "buchberger",
+  "file": "theories/Pminus.v",
+  "lemma": "minuspf_eq_inv1",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 85.78,
+  "llm_requests": 8,
+  "prompt_tokens": 19552,
+  "completion_tokens": 29683,
+  "total_tokens": 49235,
+  "proof_len": 0
+}

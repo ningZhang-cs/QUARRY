@@ -1,0 +1,17 @@
+{
+  "idx": 1,
+  "name": "huffman-Frequency.v-in_frequency_map",
+  "project": "huffman",
+  "file": "theories/Frequency.v",
+  "lemma": "in_frequency_map",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 46.52,
+  "llm_requests": 8,
+  "prompt_tokens": 10576,
+  "completion_tokens": 28654,
+  "total_tokens": 39230,
+  "proof_len": 816
+}

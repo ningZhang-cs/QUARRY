@@ -1,0 +1,17 @@
+{
+  "idx": 30,
+  "name": "goedel-folProp.v-subTermVar1",
+  "project": "goedel",
+  "file": "folProp.v",
+  "lemma": "subTermVar1",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 100.15,
+  "llm_requests": 8,
+  "prompt_tokens": 17165,
+  "completion_tokens": 28123,
+  "total_tokens": 45288,
+  "proof_len": 763
+}

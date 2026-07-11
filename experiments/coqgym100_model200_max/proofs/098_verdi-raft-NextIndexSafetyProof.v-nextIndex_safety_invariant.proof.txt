@@ -1,0 +1,38 @@
+Lemma aux_nextIndex_safety_master :
+forall (inv : network -> Prop),
+raft_net_invariant_init inv ->
+raft_net_invariant_timeout inv ->
+raft_net_invariant_do_leader inv ->
+raft_net_invariant_do_generic_server inv ->
+raft_net_invariant_state_same_packet_subset inv ->
+raft_net_invariant_request_vote inv ->
+raft_net_invariant_request_vote_reply inv ->
+raft_net_invariant_client_request inv ->
+raft_net_invariant_append_entries inv ->
+raft_net_invariant_append_entries_reply inv ->
+raft_net_invariant_reboot inv ->
+forall net, raft_intermediate_reachable net -> inv net.
+Proof.
+ qauto use: @raft_net_invariant.
+Qed.
+
+Lemma nextIndex_safety_invariant :
+    forall net,
+      raft_intermediate_reachable net ->
+      nextIndex_safety net.
+Proof.
+intros net Hreach.
+apply (aux_nextIndex_safety_master nextIndex_safety);
+[ apply nextIndex_safety_init
+| apply nextIndex_safety_timeout
+| apply nextIndex_safety_do_leader
+| apply nextIndex_safety_do_generic_server
+| apply nextIndex_safety_state_same_packet_subset
+| apply nextIndex_safety_request_vote
+| apply nextIndex_safety_request_vote_reply
+| apply nextIndex_safety_client_request
+| apply nextIndex_safety_append_entries
+| apply nextIndex_safety_append_entries_reply
+| apply nextIndex_safety_reboot
+| exact Hreach ].
+Qed.

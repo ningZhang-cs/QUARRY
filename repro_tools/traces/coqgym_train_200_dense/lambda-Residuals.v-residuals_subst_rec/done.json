@@ -1,0 +1,21 @@
+{
+  "example_name": "lambda-Residuals.v-residuals_subst_rec",
+  "project_name": "CoqGym/coq_projects/lambda",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 3,
+  "unique_nonempty_candidates": 3,
+  "evaluated_candidates": 3,
+  "winners": 0,
+  "losers": 3,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 1,
+  "memo_hits": 2,
+  "fail_fast_skips": 3,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 16032,
+  "completion_tokens": 53310,
+  "elapsed_sec": 102.98
+}

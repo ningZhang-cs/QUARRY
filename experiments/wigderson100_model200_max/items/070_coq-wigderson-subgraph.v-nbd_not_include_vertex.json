@@ -1,0 +1,17 @@
+{
+  "idx": 70,
+  "name": "coq-wigderson-subgraph.v-nbd_not_include_vertex",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "nbd_not_include_vertex",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 98.42,
+  "llm_requests": 8,
+  "prompt_tokens": 15456,
+  "completion_tokens": 19074,
+  "total_tokens": 34530,
+  "proof_len": 0
+}

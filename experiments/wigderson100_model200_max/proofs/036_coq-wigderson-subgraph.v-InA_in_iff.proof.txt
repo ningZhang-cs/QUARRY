@@ -1,0 +1,17 @@
+Lemma InA_in_iff {A} : forall p (l : list (M.key * A)), (InA (@M.eq_key_elt A) p l) <-> In p l.
+Proof.
+intros p l.
+induction l as [| x l IH].
+- split; intro H.
++ inversion H.
++ inversion H.
+- split; intro H.
++ inversion H as [y l' Heq | y l' Hin]; subst.
+* left. destruct p as [k a], x as [k0 a0].
+unfold M.eq_key_elt in Heq. simpl in Heq.
+destruct Heq as [Hk Ha]. hnf in Hk. subst. reflexivity.
+* right. apply IH. exact Hin.
++ destruct H as [H | H].
+* subst. constructor 1. unfold M.eq_key_elt. split; reflexivity.
+* constructor 2. apply IH. exact H.
+Qed.

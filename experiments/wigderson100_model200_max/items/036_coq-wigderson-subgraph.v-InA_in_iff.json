@@ -1,0 +1,17 @@
+{
+  "idx": 36,
+  "name": "coq-wigderson-subgraph.v-InA_in_iff",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "InA_in_iff",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 50.01,
+  "llm_requests": 8,
+  "prompt_tokens": 14736,
+  "completion_tokens": 22105,
+  "total_tokens": 36841,
+  "proof_len": 556
+}

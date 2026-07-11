@@ -1,0 +1,21 @@
+{
+  "example_name": "lambda-Cube.v-prism2",
+  "project_name": "CoqGym/coq_projects/lambda",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 8,
+  "evaluated_candidates": 8,
+  "winners": 4,
+  "losers": 4,
+  "aborted": 0,
+  "pairwise_usable": true,
+  "unique_sublemmas_tested": 9,
+  "memo_hits": 3,
+  "fail_fast_skips": 4,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 15384,
+  "completion_tokens": 85864,
+  "elapsed_sec": 166.65
+}

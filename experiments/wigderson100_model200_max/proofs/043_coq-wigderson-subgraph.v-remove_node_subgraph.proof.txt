@@ -1,0 +1,95 @@
+Lemma aux_in_nodes_m : forall g a, S.In a (nodes g) -> M.In a g.
+Proof.
+ strivial use: Sin_domain unfold: graph, nodes, nodemap.
+Qed.
+
+Lemma aux_in_find : forall (g : M.t nodeset) (a : M.key), M.In a g -> exists v : nodeset, M.find a g = Some v.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_find_in_elements : forall (g : M.t nodeset) (a : M.key) (v : nodeset), M.find a g = Some v -> In (a, v) (M.elements g).
+Proof.
+ srun (eauto) use: PositiveMap.elements_correct.
+Qed.
+
+Lemma aux_elements_in_nodes : forall (g : M.t nodeset) (a : M.key) (v : nodeset), In (a, v) (M.elements g) -> S.In a (nodes g).
+Proof.
+ qauto use: Sin_domain, PositiveMap.elements_complete unfold: PositiveMap.MapsTo, PositiveMap.In, nodes, PositiveSet.elt, PositiveMap.key, PositiveMap.elements.
+Qed.
+
+Lemma aux_find_in_nodes : forall (g : M.t nodeset) (a : M.key) (v : nodeset), M.find a g = Some v -> S.In a (nodes g).
+Proof.
+intros g a v H.
+apply (aux_elements_in_nodes g a v).
+apply (aux_find_in_elements g a v H).
+Qed.
+
+Lemma aux_m_in_nodes : forall g a, M.In a g -> S.In a (nodes g).
+Proof.
+intros g a H.
+destruct (aux_in_find g a H) as [v Hv].
+eapply aux_find_in_nodes.
+exact Hv.
+Qed.
+
+Lemma aux_remove_node_nodes : forall g v, S.Subset (nodes (remove_node v g)) (nodes g).
+Proof.
+intros g v a H.
+apply aux_m_in_nodes.
+apply aux_in_nodes_m in H.
+pose proof (remove_node_neq2 g a v H) as Hneq.
+exact (proj2 (remove_node_neq g a v Hneq) H).
+Qed.
+
+Lemma aux_find_map : forall (A B : Type) (f : A -> B) u m s, M.find u (M.map f m) = Some s -> exists s', M.find u m = Some s' /\ s = f s'.
+Proof.
+ qauto use: WP.F.map_mapsto_iff unfold: PositiveMap.MapsTo.
+Qed.
+
+Lemma aux_find_remove_eq : forall (A : Type) (u v : M.key) (m : M.t A) (s : A), u = v -> M.find u (M.remove v m) = Some s -> M.find u m = Some s.
+Proof.
+ qauto use: WF.remove_in_iff unfold: PositiveMap.MapsTo, PositiveMap.In.
+Qed.
+
+Lemma aux_find_remove_neq : forall (A : Type) (u v : M.key) (m : M.t A) (s : A), u <> v -> M.find u (M.remove v m) = Some s -> M.find u m = Some s.
+Proof.
+ hauto use: WP.F.remove_neq_o.
+Qed.
+
+Lemma aux_find_remove_some : forall (A : Type) u v (m : M.t A) s, M.find u (M.remove v m) = Some s -> M.find u m = Some s.
+Proof.
+intros A u v m s H.
+destruct (positive_eq_dec u v) as [E | NE].
+- exact (aux_find_remove_eq A u v m s E H).
+- exact (aux_find_remove_neq A u v m s NE H).
+Qed.
+
+Lemma aux_remove_node_find : forall g v u s, M.find u (remove_node v g) = Some s -> exists s', M.find u g = Some s' /\ s = S.remove v s'.
+Proof.
+intros g v u s H.
+unfold remove_node in H.
+destruct (aux_find_map nodeset nodeset (S.remove v) u (M.remove v g) s H) as [s' [H1 H2]].
+exists s'. split.
+- apply (aux_find_remove_some nodeset u v g s' H1).
+- exact H2.
+Qed.
+
+Lemma aux_remove_node_adj : forall g v u, S.Subset (adj (remove_node v g) u) (adj g u).
+Proof.
+intros g v u a H.
+destruct (in_adj_exists (remove_node v g) a u H) as [s [Hfind Hin]].
+destruct (aux_remove_node_find g v u s Hfind) as [s' [Hfind' Heq]].
+subst s.
+rewrite SP.FM.remove_iff in Hin.
+destruct Hin as [Hin' _].
+exact (find_in_adj g a s' u Hfind' Hin').
+Qed.
+
+Lemma remove_node_subgraph : forall g v, is_subgraph (remove_node v g) g.
+Proof.
+intros g v.
+split.
+- apply aux_remove_node_nodes.
+- intro u. apply aux_remove_node_adj.
+Qed.

@@ -1,0 +1,17 @@
+{
+  "idx": 81,
+  "name": "coq-wigderson-wigderson.v-three_color_up_inj",
+  "project": "coq-wigderson",
+  "file": "wigderson.v",
+  "lemma": "three_color_up_inj",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 210.99,
+  "llm_requests": 8,
+  "prompt_tokens": 17364,
+  "completion_tokens": 25197,
+  "total_tokens": 42561,
+  "proof_len": 0
+}

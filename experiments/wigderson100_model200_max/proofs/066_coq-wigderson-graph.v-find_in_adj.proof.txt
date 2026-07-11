@@ -1,0 +1,10 @@
+Lemma find_in_adj : forall g i v j,
+    M.find(A := nodeset) j g = Some v ->
+    S.In i v ->
+    S.In i (adj g j).
+Proof.
+intros g i v j H H0.
+unfold adj.
+rewrite H.
+exact H0.
+Qed.

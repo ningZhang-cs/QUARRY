@@ -1,0 +1,21 @@
+{
+  "example_name": "group-theory-g1.v-powers_of_one_element",
+  "project_name": "CoqGym/coq_projects/group-theory",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 5,
+  "evaluated_candidates": 5,
+  "winners": 0,
+  "losers": 5,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 3,
+  "memo_hits": 2,
+  "fail_fast_skips": 5,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 15800,
+  "completion_tokens": 50801,
+  "elapsed_sec": 51.65
+}

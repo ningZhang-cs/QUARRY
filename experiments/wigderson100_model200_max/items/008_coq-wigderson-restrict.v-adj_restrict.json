@@ -1,0 +1,17 @@
+{
+  "idx": 8,
+  "name": "coq-wigderson-restrict.v-adj_restrict",
+  "project": "coq-wigderson",
+  "file": "restrict.v",
+  "lemma": "adj_restrict",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 71.38,
+  "llm_requests": 8,
+  "prompt_tokens": 17520,
+  "completion_tokens": 20765,
+  "total_tokens": 38285,
+  "proof_len": 0
+}

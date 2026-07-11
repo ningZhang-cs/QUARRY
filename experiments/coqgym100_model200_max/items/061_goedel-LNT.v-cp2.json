@@ -1,0 +1,17 @@
+{
+  "idx": 61,
+  "name": "goedel-LNT.v-cp2",
+  "project": "goedel",
+  "file": "LNT.v",
+  "lemma": "cp2",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 111.45,
+  "llm_requests": 8,
+  "prompt_tokens": 16007,
+  "completion_tokens": 28878,
+  "total_tokens": 44885,
+  "proof_len": 1090
+}

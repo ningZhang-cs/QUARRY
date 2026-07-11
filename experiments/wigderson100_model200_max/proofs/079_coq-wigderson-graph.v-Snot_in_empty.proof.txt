@@ -1,0 +1,4 @@
+Lemma Snot_in_empty: forall n, ~ S.In n S.empty.
+Proof.
+ sfirstorder.
+Qed.

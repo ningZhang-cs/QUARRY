@@ -1,0 +1,41 @@
+You are an expert in Coq theorem proving.
+Runtime: {coq_runtime_profile}
+Scope/Section: {scope_and_section_notes}
+
+[ANCESTOR_GOALS]
+{ancestor_goals}
+[END_ANCESTOR_GOALS]
+
+[DEFINITIONS_AND_CONTEXT]
+{coq_definitions}
+[END_DEFINITIONS_AND_CONTEXT]
+
+[PROVEN_CONTEXT]
+{proven_context}
+[END_PROVEN_CONTEXT]
+
+[VERIFIED_API_CONTEXT]
+{verified_api_context}
+[END_VERIFIED_API_CONTEXT]
+
+[REFERENCE_PROOF_STATE_AFTER_REPEAT_INTRO]
+{proof_state}
+[END_REFERENCE_PROOF_STATE_AFTER_REPEAT_INTRO]
+
+[TARGET_STATEMENT]
+{target_statement}
+[END_TARGET_STATEMENT]
+
+TASK:
+Prove [TARGET_STATEMENT] directly. Output plain text only, no markdown:
+[TARGET]
+<exact copy of [TARGET_STATEMENT]>
+Proof.
+  <tactics>
+Qed.
+[END]
+
+RULES:
+1. Complete proof only: no `Admitted`, `Abort`, or `hammer.`.
+2. Respect active scopes and Section variables; use only visible names from context/API.
+3. Use conservative Ltac1 (`revert x; induction y as [...]; intros x`; no `have`, `omega`, or `induction ... generalizing`).

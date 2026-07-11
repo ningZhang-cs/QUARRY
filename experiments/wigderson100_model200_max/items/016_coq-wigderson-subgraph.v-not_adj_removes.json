@@ -1,0 +1,17 @@
+{
+  "idx": 16,
+  "name": "coq-wigderson-subgraph.v-not_adj_removes",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "not_adj_removes",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 30.61,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 276
+}

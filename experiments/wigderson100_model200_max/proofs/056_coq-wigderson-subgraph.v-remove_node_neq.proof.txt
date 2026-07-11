@@ -1,0 +1,31 @@
+Lemma aux_map_fwd : forall (A B : Type) (f : A -> B) (m : M.t A) (i : M.key), M.In i (M.map f m) -> M.In i m.
+Proof.
+ strivial use: WF.map_in_iff.
+Qed.
+
+Lemma aux_map_bwd : forall (A B : Type) (f : A -> B) (m : M.t A) (i : M.key), M.In i m -> M.In i (M.map f m).
+Proof.
+ strivial use: WF.map_in_iff.
+Qed.
+
+Lemma aux_map_in_iff : forall (A B : Type) (f : A -> B) (m : M.t A) (i : M.key), M.In i (M.map f m) <-> M.In i m.
+Proof.
+intros A B f m i.
+split.
+- exact (fun H => aux_map_fwd A B f m i H).
+- exact (fun H => aux_map_bwd A B f m i H).
+Qed.
+
+Lemma aux_remove_neq_in_iff : forall (A : Type) (m : M.t A) (i j : M.key), i <> j -> M.In i (M.remove j m) <-> M.In i m.
+Proof.
+ hfcrush use: WP.F.remove_in_iff.
+Qed.
+
+Lemma remove_node_neq : forall g i j, i <> j -> M.In i g <-> M.In i (remove_node j g).
+Proof.
+intros g i j Hneq.
+unfold remove_node.
+rewrite aux_map_in_iff.
+rewrite (aux_remove_neq_in_iff _ g i j Hneq).
+reflexivity.
+Qed.

@@ -1,0 +1,12 @@
+Lemma two_coloring_from_three (f : coloring) p c :
+  three_coloring f p ->
+  S.In c p ->
+  (forall x, M.find x f <> Some c) ->
+  two_coloring f (S.remove c p).
+Proof.
+intros Hthree Hin Hnot.
+apply (n_coloring_missed f p c 2%nat).
+- exact Hthree.
+- exact Hin.
+- exact Hnot.
+Qed.

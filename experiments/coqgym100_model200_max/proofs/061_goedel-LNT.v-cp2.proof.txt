@@ -1,0 +1,32 @@
+Lemma aux_nnE_imp : forall (T : System) (g : Formula), SysPrf T (impH (notH (notH g)) g).
+Proof.
+ srun (eauto) use: folLogic.noMiddle unfold: fol.orH, Formula, System, impH, notH, SysPrf.
+Qed.
+
+Lemma aux_nnI_imp : forall (T : System) (f : Formula), SysPrf T (impH f (notH (notH f))).
+Proof.
+ srun (eauto) use: folLogic.cp1, folLogic.noMiddle unfold: SysPrf, Formula, System, notH, fol.orH, impH.
+Qed.
+
+Lemma aux_imp_trans : forall (T : System) (a b c : Formula), SysPrf T (impH a b) -> SysPrf T (impH b c) -> SysPrf T (impH a c).
+Proof.
+ srun (eauto) use: impTrans unfold: impH, System, SysPrf, Formula.
+Qed.
+
+Lemma aux_cp1_nn : forall (T : System) (f g : Formula), SysPrf T (impH (notH (notH g)) (notH (notH f))) -> SysPrf T (impH (notH f) (notH g)).
+Proof.
+ srun (eauto) use: cp1 unfold: Formula, notH.
+Qed.
+
+Lemma cp2 :
+ forall (T : System) (f g : Formula),
+ SysPrf T (impH g f) -> SysPrf T (impH (notH f) (notH g)).
+Proof.
+intros T f g H.
+apply aux_cp1_nn.
+apply aux_imp_trans with (b := f).
+- apply aux_imp_trans with (b := g).
++ apply aux_nnE_imp.
++ exact H.
+- apply aux_nnI_imp.
+Qed.

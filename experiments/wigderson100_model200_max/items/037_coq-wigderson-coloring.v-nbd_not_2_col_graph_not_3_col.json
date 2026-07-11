@@ -1,0 +1,17 @@
+{
+  "idx": 37,
+  "name": "coq-wigderson-coloring.v-nbd_not_2_col_graph_not_3_col",
+  "project": "coq-wigderson",
+  "file": "coloring.v",
+  "lemma": "nbd_not_2_col_graph_not_3_col",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 20.63,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 327
+}

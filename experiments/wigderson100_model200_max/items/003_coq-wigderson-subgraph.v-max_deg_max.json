@@ -1,0 +1,17 @@
+{
+  "idx": 3,
+  "name": "coq-wigderson-subgraph.v-max_deg_max",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "max_deg_max",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example coq-wigderson-subgraph.v-max_deg_max exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.01,
+  "llm_requests": 8,
+  "prompt_tokens": 16664,
+  "completion_tokens": 22476,
+  "total_tokens": 39140,
+  "proof_len": 0
+}

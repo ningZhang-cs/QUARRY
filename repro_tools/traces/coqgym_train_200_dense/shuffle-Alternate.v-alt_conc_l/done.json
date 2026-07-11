@@ -1,0 +1,21 @@
+{
+  "example_name": "shuffle-Alternate.v-alt_conc_l",
+  "project_name": "CoqGym/coq_projects/shuffle",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 8,
+  "evaluated_candidates": 8,
+  "winners": 8,
+  "losers": 0,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 10,
+  "memo_hits": 0,
+  "fail_fast_skips": 0,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 9104,
+  "completion_tokens": 17088,
+  "elapsed_sec": 62.19
+}

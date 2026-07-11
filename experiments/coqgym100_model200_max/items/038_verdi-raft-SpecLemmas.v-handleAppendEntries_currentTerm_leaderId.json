@@ -1,0 +1,17 @@
+{
+  "idx": 38,
+  "name": "verdi-raft-SpecLemmas.v-handleAppendEntries_currentTerm_leaderId",
+  "project": "verdi-raft",
+  "file": "raft/SpecLemmas.v",
+  "lemma": "handleAppendEntries_currentTerm_leaderId",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 48.21,
+  "llm_requests": 8,
+  "prompt_tokens": 19136,
+  "completion_tokens": 28863,
+  "total_tokens": 47999,
+  "proof_len": 950
+}

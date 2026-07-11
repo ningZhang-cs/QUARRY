@@ -1,0 +1,20 @@
+Theorem handleAppendEntries_currentTerm_leaderId :
+    forall h st t n pli plt es ci st' ps,
+      handleAppendEntries h st t n pli plt es ci = (st', ps) ->
+      currentTerm st < currentTerm st' \/
+      (currentTerm st <= currentTerm st' /\ (leaderId st' = leaderId st \/ leaderId st' <> None)).
+Proof.
+intros h st t n pli plt es ci st' ps H.
+pose proof (handleAppendEntries_currentTerm h st t n pli plt es ci st' ps H) as Hterm.
+right. split; [exact Hterm |].
+unfold handleAppendEntries in H.
+destruct (Nat.ltb t (currentTerm st)).
+- inversion H; subst; left; reflexivity.
+- destruct (Nat.eqb pli 0).
++ destruct (haveNewEntries st es); inversion H; subst; right; simpl; discriminate.
++ destruct (findAtIndex (log st) pli) as [e|].
+* destruct (negb (Nat.eqb plt (eTerm e))).
+{ inversion H; subst; left; reflexivity. }
+{ destruct (haveNewEntries st es); inversion H; subst; right; simpl; discriminate. }
+* inversion H; subst; left; reflexivity.
+Qed.

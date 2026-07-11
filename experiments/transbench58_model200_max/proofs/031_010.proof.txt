@@ -1,0 +1,51 @@
+Lemma aux_all_pairs_in : forall n i j : nat, In (i, j) (all_pairs n) <-> (i < j)%nat /\ (j < n)%nat.
+Proof.
+intros n i j.
+unfold all_pairs.
+rewrite in_flat_map.
+split.
+- intros [i' [Hi' Hmap]].
+rewrite in_map_iff in Hmap.
+destruct Hmap as [j' [Heq Hj']].
+inversion Heq; subst.
+rewrite in_seq in Hi', Hj'.
+lia.
+- intros [Hij Hjn].
+exists i.
+rewrite in_seq.
+split.
++ lia.
++ rewrite in_map_iff.
+exists j.
+split; [reflexivity |].
+rewrite in_seq.
+lia.
+Qed.
+
+Lemma aux_find_some : forall (A : Type) (f : A -> bool) (l : list A) (x : A), In x l -> f x = true -> exists y : A, find f l = Some y /\ In y l /\ f y = true.
+Proof.
+intros A f l x HIn Hfx.
+destruct (find f l) as [y | ] eqn:Hfind.
+- exists y. split.
++ reflexivity.
++ exact (@find_some A f l y Hfind).
+- exfalso.
+pose proof (@find_none A f l Hfind x HIn) as Hfalse.
+rewrite Hfx in Hfalse.
+discriminate.
+Qed.
+
+Theorem two_sum_correct : forall (nums : list Z) (target : Z), two_sum_requires nums target -> two_sum_spec nums target (two_sum nums target).
+Proof.
+intros nums target [i [j [Hij [Hj Hsum]]]].
+unfold two_sum, two_sum_spec.
+assert (Hin : In (i, j) (all_pairs (length nums))).
+{ apply aux_all_pairs_in. split; assumption. }
+assert (Hgood : pair_good nums target (i, j) = true).
+{ unfold pair_good. simpl. apply Z.eqb_eq. exact Hsum. }
+destruct (aux_find_some (nat * nat) (pair_good nums target) (all_pairs (length nums)) (i, j) Hin Hgood) as [[a b] [Hfind [Hin' Hgood']]].
+destruct (proj1 (aux_all_pairs_in (length nums) a b) Hin') as [Hab Hb].
+unfold pair_good in Hgood'. simpl in Hgood'.
+apply Z.eqb_eq in Hgood'.
+exists a, b. repeat split; assumption.
+Qed.

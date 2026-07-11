@@ -1,0 +1,16 @@
+Lemma Comp_mon: monotonic TX TY (Comp G F).
+Proof.
+constructor.
+- intros R S Hinc. unfold Comp.
+apply (mon_m HG), (mon_m HF). exact Hinc.
+- intros R S HRS Hinc. unfold Comp.
+apply (mon_t HG).
++ apply (mon_t HF); assumption.
++ apply (mon_m HF); assumption.
+- intros R S HRS Hinc. unfold Comp.
+apply (mon_a HG).
++ intro l. destruct l;
+first [ apply (mon_t HF) | apply (mon_a HF) ];
+first [ apply HRS | exact Hinc ].
++ apply (mon_m HF); assumption.
+Qed.

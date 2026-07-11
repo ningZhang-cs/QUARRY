@@ -1,0 +1,37 @@
+Lemma aux_OZ : succZ (predZ OZ) = predZ (succZ OZ).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_pos_O : succZ (predZ (pos O)) = predZ (succZ (pos O)).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_pos_S : forall n : nat, succZ (predZ (pos (S n))) = predZ (succZ (pos (S n))).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_neg_O : succZ (predZ (neg O)) = predZ (succZ (neg O)).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_neg_S : forall n : nat, succZ (predZ (neg (S n))) = predZ (succZ (neg (S n))).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma succ_pred_pred_succZ : forall x : Z, succZ (predZ x) = predZ (succZ x).
+Proof.
+intro x.
+destruct x as [| n | n].
+- apply aux_OZ.
+- destruct n as [| n].
++ apply aux_pos_O.
++ apply aux_pos_S.
+- destruct n as [| n].
++ apply aux_neg_O.
++ apply aux_neg_S.
+Qed.

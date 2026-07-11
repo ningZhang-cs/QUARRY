@@ -1,0 +1,9 @@
+Lemma invar_1_0 :
+ forall (d : preDTA) (a c : ad) (t : term_list) (n : nat) 
+   (s : state) (p : prec_list),
+ MapGet state d a = Some s ->
+ MapGet prec_list s c = Some p ->
+ rec_list_terms d p t n = true -> rec_term d a (app c t) (S n) = true.
+Proof.
+ hauto lq: on.
+Qed.

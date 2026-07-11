@@ -1,0 +1,17 @@
+{
+  "idx": 34,
+  "name": "tree-automata-empty_test.v-pl_non_empty_path_true_0",
+  "project": "tree-automata",
+  "file": "empty_test.v",
+  "lemma": "pl_non_empty_path_true_0",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 100.2,
+  "llm_requests": 8,
+  "prompt_tokens": 18168,
+  "completion_tokens": 27170,
+  "total_tokens": 45338,
+  "proof_len": 819
+}

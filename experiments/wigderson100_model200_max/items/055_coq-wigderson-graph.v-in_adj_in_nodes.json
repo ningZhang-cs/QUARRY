@@ -1,0 +1,17 @@
+{
+  "idx": 55,
+  "name": "coq-wigderson-graph.v-in_adj_in_nodes",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "in_adj_in_nodes",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 92.41,
+  "llm_requests": 8,
+  "prompt_tokens": 20016,
+  "completion_tokens": 19067,
+  "total_tokens": 39083,
+  "proof_len": 0
+}

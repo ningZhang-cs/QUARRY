@@ -1,0 +1,7 @@
+Lemma not_adj_removes : forall (g : graph) (n p : node) s,
+    ~ S.In n s -> ~ S.In p s ->
+    ~ (S.In n (adj (remove_nodes g s) p)) ->
+    ~ (S.In n (adj g p)).
+Proof.
+ hfcrush use: adj_remove_nodes_spec unfold: nodeset, PositiveOrderedTypeBits.t, PositiveSet.elt, node.
+Qed.

@@ -1,0 +1,21 @@
+{
+  "example_name": "ails-measure2state.v-cond1_sty",
+  "project_name": "CoqGym/coq_projects/ails",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 4,
+  "evaluated_candidates": 4,
+  "winners": 0,
+  "losers": 4,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 3,
+  "memo_hits": 1,
+  "fail_fast_skips": 4,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 13152,
+  "completion_tokens": 14154,
+  "elapsed_sec": 184.63
+}

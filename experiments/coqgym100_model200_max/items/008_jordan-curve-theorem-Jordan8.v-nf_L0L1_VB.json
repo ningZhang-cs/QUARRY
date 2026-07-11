@@ -1,0 +1,17 @@
+{
+  "idx": 8,
+  "name": "jordan-curve-theorem-Jordan8.v-nf_L0L1_VB",
+  "project": "jordan-curve-theorem",
+  "file": "Jordan8.v",
+  "lemma": "nf_L0L1_VB",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 504.41,
+  "llm_requests": 8,
+  "prompt_tokens": 19808,
+  "completion_tokens": 28599,
+  "total_tokens": 48407,
+  "proof_len": 0
+}

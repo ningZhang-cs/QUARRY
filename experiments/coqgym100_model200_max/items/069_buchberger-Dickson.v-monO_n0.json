@@ -1,0 +1,17 @@
+{
+  "idx": 69,
+  "name": "buchberger-Dickson.v-monO_n0",
+  "project": "buchberger",
+  "file": "theories/Dickson.v",
+  "lemma": "monO_n0",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 2.45,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 82
+}

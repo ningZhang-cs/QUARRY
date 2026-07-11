@@ -1,0 +1,5 @@
+Lemma cardinal_remove : forall g v m,
+    (S.cardinal (adj (remove_node m g) v) <= S.cardinal (adj g v))%nat.
+Proof.
+ hauto use: adj_remove_node_spec, SP.subset_cardinal unfold: PositiveSet.Subset, nodeset.
+Qed.

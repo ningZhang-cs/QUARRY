@@ -1,0 +1,30 @@
+Lemma aux_empty_nodes : forall g, S.Subset (nodes empty_graph) (nodes g).
+Proof.
+ fcrush.
+Qed.
+
+Lemma aux_find_empty_graph : forall v, M.find v empty_graph = None.
+Proof.
+ sauto lq: on.
+Qed.
+
+Lemma aux_empty_adj_eq : forall v, Logic.eq (adj empty_graph v) S.empty.
+Proof.
+intros v. unfold adj. rewrite aux_find_empty_graph. reflexivity.
+Qed.
+
+Lemma aux_empty_adj : forall g v, S.Subset (adj empty_graph v) (adj g v).
+Proof.
+intros g v a H.
+rewrite (aux_empty_adj_eq v) in H.
+exfalso.
+exact (Snot_in_empty a H).
+Qed.
+
+Lemma empty_subgraph_is_subgraph (g : graph) : is_subgraph empty_graph g.
+Proof.
+unfold is_subgraph.
+split.
+- exact (aux_empty_nodes g).
+- intro v. exact (aux_empty_adj g v).
+Qed.

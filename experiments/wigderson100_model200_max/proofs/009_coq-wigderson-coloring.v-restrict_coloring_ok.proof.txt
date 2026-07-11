@@ -1,0 +1,5 @@
+Lemma restrict_coloring_ok : forall (g : graph) (f : coloring) p (s : nodeset),
+    coloring_ok p g f -> coloring_ok p g (restrict f s).
+Proof.
+ hauto use: @restrict_agree_2, @restrict_agree, @restrict_in_set unfold: PositiveOrderedTypeBits.t, PositiveSet.elt, coloring, coloring_ok, nodeset, PositiveMap.key, node.
+Qed.

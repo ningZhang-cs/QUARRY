@@ -1,0 +1,17 @@
+{
+  "idx": 97,
+  "name": "coq-wigderson-graph.v-Sremove_elements",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "Sremove_elements",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 254.92,
+  "llm_requests": 40,
+  "prompt_tokens": 84268,
+  "completion_tokens": 107797,
+  "total_tokens": 192065,
+  "proof_len": 3373
+}

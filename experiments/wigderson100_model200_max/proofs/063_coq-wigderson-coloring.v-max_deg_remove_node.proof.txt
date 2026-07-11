@@ -1,0 +1,129 @@
+Lemma aux_max_deg_remove_node_le : forall (g : graph) (x : node), (max_deg (remove_node x g) <= max_deg g)%nat.
+Proof.
+ srun (eauto) use: remove_node_subgraph, max_deg_subgraph unfold: remove_node.
+Qed.
+
+Lemma aux_find_remove_neq : forall (A : Type) (k x : M.key) (m : M.t A), k <> x -> M.find k (M.remove x m) = M.find k m.
+Proof.
+ srun (eauto) use: WP.F.remove_neq_o.
+Qed.
+
+Lemma aux_find_remove_node_neq : forall (g : graph) (v x : node), v <> x -> M.find v (remove_node x g) = option_map (S.remove x) (M.find v g).
+Proof.
+intros g v x Hneq.
+unfold remove_node.
+rewrite WF.map_o.
+rewrite aux_find_remove_neq by assumption.
+reflexivity.
+Qed.
+
+Lemma aux_adj_remove_node_neq : forall (g : graph) (v x : node), v <> x -> S.Equal (adj (remove_node x g) v) (S.remove x (adj g v)).
+Proof.
+intros g v x Hneq.
+unfold adj.
+rewrite aux_find_remove_node_neq by assumption.
+destruct (M.find v g) as [s|]; simpl; reflexivity.
+Qed.
+
+Lemma aux_remove_notin_equal : forall (x : node) (s : nodeset), ~ S.In x s -> S.Equal (S.remove x s) s.
+Proof.
+ srun (eauto) use: SP.remove_equal unfold: PositiveOrderedTypeBits.t, node, nodeset, PositiveSet.elt.
+Qed.
+
+Lemma aux_degree_remove_node_preserve : forall (g : graph) (v x : node), S.Equal (adj (remove_node x g) v) (S.remove x (adj g v)) -> ~ S.In x (adj g v) -> S.cardinal (adj (remove_node x g) v) = S.cardinal (adj g v).
+Proof.
+intros g v x H H0.
+apply SP.Equal_cardinal in H.
+rewrite H.
+apply SP.Equal_cardinal.
+apply aux_remove_notin_equal.
+exact H0.
+Qed.
+
+Lemma aux_list_max_ge_in_nat : forall (a : nat) (l : list nat), (forall k : nat, In k l -> (k <= list_max l)%nat) -> In a l -> (a <= list_max l)%nat.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_list_max_ge_in : forall (p : M.key * nodeset) (l : list (M.key * nodeset)), (forall q : M.key * nodeset, In q l -> (S.cardinal (snd q) <= list_max (map (fun r => S.cardinal (snd r)) l))%nat) -> In p l -> (S.cardinal (snd p) <= list_max (map (fun r => S.cardinal (snd r)) l))%nat.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_InA_In_elements : forall (g : graph) (v : node) (s : nodeset), (exists p, In p (M.elements g) /\ M.eq_key_elt (v, s) p) -> In (v, s) (M.elements g).
+Proof.
+ sauto q: on.
+Qed.
+
+Lemma aux_max_deg_ge_find_cardinal : forall (g : graph) (v : node) (s : nodeset), M.find v g = Some s -> In (S.cardinal s) (map (fun p => S.cardinal (snd p)) (M.elements g)) /\ (S.cardinal s <= max_deg g)%nat.
+Proof.
+intros g v s Hfind.
+assert (Hin : In (v, s) (M.elements g)).
+{ apply M.find_2, M.elements_1, SetoidList.InA_alt in Hfind.
+destruct Hfind as [p [Heq Hp]].
+apply aux_InA_In_elements.
+exists p. split; assumption. }
+split.
+- change (S.cardinal s) with ((fun p : M.key * nodeset => S.cardinal (snd p)) (v, s)).
+apply in_map. exact Hin.
+- unfold max_deg.
+apply (aux_list_max_ge_in (v, s) (M.elements g)).
+{ intros q Hq.
+pose proof (proj1 (list_max_le (map (fun r => S.cardinal (snd r)) (M.elements g)) _) (Nat.le_refl _)) as Hall.
+exact (proj1 (Forall_forall _ _) Hall (S.cardinal (snd q)) (in_map (fun r => S.cardinal (snd r)) _ q Hq)). }
+exact Hin.
+Qed.
+
+Lemma aux_max_deg_ge_degree : forall (g : graph) (v : node) (n : nat), degree v g = Some n -> (max_deg g < n)%nat -> False.
+Proof.
+intros g v n Hdeg Hlt.
+unfold degree in Hdeg.
+destruct (M.find v g) as [s|] eqn:Hfind; [| discriminate].
+inversion Hdeg; subst n.
+destruct (aux_max_deg_ge_find_cardinal g v s Hfind) as [Hin _].
+assert (Hle : (S.cardinal s <= max_deg g)%nat).
+{
+unfold max_deg.
+apply aux_list_max_ge_in_nat.
+- intros k Hk.
+assert (Hall : Forall (fun x => (x <= list_max (map (fun p => S.cardinal (snd p)) (M.elements g)))%nat) (map (fun p => S.cardinal (snd p)) (M.elements g))).
+{ apply list_max_le. lia. }
+rewrite Forall_forall in Hall.
+exact (Hall k Hk).
+- exact Hin.
+}
+lia.
+Qed.
+
+Lemma max_deg_remove_node :
+  forall (n : nat) (g : graph) (v x : node),
+    degree v g = Some n ->
+    degree x g = Some n ->
+    max_deg g = n ->
+    ~ S.In x (adj g v) ->
+    x <> v ->
+    max_deg (remove_node x g) = n.
+Proof.
+intros n g v x Hv Hx Hmax Hnot_adj Hneq.
+apply Nat.le_antisymm.
+- rewrite <- Hmax.
+apply aux_max_deg_remove_node_le.
+- destruct (Nat.le_gt_cases n (max_deg (remove_node x g))) as [Hle | Hlt].
++ exact Hle.
++ exfalso.
+apply (aux_max_deg_ge_degree (remove_node x g) v n).
+* unfold degree in Hv |- *.
+destruct (M.find v g) as [s|] eqn:Hs; [| discriminate].
+inversion Hv; subst n.
+pose proof (aux_adj_remove_node_neq g v x (not_eq_sym Hneq)) as Hadj.
+pose proof (aux_degree_remove_node_preserve g v x Hadj Hnot_adj) as Hcard.
+unfold adj in Hcard.
+rewrite Hs in Hcard.
+destruct (M.find v (remove_node x g)) as [s'|] eqn:Hs'.
+-- f_equal. exact Hcard.
+-- unfold remove_node in Hs'.
+rewrite WF.map_o, WF.remove_neq_o in Hs' by congruence.
+rewrite Hs in Hs'.
+discriminate.
+* exact Hlt.
+Qed.

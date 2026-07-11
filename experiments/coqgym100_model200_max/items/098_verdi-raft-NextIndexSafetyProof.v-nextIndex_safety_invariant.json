@@ -1,0 +1,17 @@
+{
+  "idx": 98,
+  "name": "verdi-raft-NextIndexSafetyProof.v-nextIndex_safety_invariant",
+  "project": "verdi-raft",
+  "file": "raft-proofs/NextIndexSafetyProof.v",
+  "lemma": "nextIndex_safety_invariant",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 53.42,
+  "llm_requests": 8,
+  "prompt_tokens": 19080,
+  "completion_tokens": 27142,
+  "total_tokens": 46222,
+  "proof_len": 1265
+}

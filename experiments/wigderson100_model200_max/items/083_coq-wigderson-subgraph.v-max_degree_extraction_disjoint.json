@@ -1,0 +1,17 @@
+{
+  "idx": 83,
+  "name": "coq-wigderson-subgraph.v-max_degree_extraction_disjoint",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "max_degree_extraction_disjoint",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 74.56,
+  "llm_requests": 8,
+  "prompt_tokens": 20168,
+  "completion_tokens": 19471,
+  "total_tokens": 39639,
+  "proof_len": 779
+}

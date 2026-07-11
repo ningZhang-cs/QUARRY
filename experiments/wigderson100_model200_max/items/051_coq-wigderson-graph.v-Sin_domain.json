@@ -1,0 +1,17 @@
+{
+  "idx": 51,
+  "name": "coq-wigderson-graph.v-Sin_domain",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "Sin_domain",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 101.43,
+  "llm_requests": 8,
+  "prompt_tokens": 18856,
+  "completion_tokens": 24203,
+  "total_tokens": 43059,
+  "proof_len": 0
+}

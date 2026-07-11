@@ -1,0 +1,17 @@
+{
+  "idx": 25,
+  "name": "008",
+  "project": "transbench",
+  "file": "task_008.v",
+  "lemma": "reverse_correct",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 86.76,
+  "llm_requests": 16,
+  "prompt_tokens": 14624,
+  "completion_tokens": 24703,
+  "total_tokens": 39327,
+  "proof_len": 0
+}

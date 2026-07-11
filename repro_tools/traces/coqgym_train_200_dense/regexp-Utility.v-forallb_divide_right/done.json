@@ -1,0 +1,21 @@
+{
+  "example_name": "regexp-Utility.v-forallb_divide_right",
+  "project_name": "CoqGym/coq_projects/regexp",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 3,
+  "evaluated_candidates": 3,
+  "winners": 0,
+  "losers": 3,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 3,
+  "memo_hits": 0,
+  "fail_fast_skips": 0,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 10864,
+  "completion_tokens": 18689,
+  "elapsed_sec": 179.94
+}

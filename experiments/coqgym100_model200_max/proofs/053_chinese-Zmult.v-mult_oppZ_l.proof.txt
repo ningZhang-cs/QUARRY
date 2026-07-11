@@ -1,0 +1,23 @@
+Lemma aux_mult_oppZ_l_OZ : forall y : Z, multZ (oppZ OZ) y = oppZ (multZ OZ y).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_mult_oppZ_l_pos : forall (n : nat) (y : Z), multZ (oppZ (pos n)) y = oppZ (multZ (pos n) y).
+Proof.
+ hauto lq: on use: multZ_commutativity, mult_oppZ_r, tech_opp_pos_negZ unfold: commutativity.
+Qed.
+
+Lemma aux_mult_oppZ_l_neg : forall (n : nat) (y : Z), multZ (oppZ (neg n)) y = oppZ (multZ (neg n) y).
+Proof.
+ hauto lq: on use: multZ_commutativity, mult_oppZ_r, tech_opp_pos_negZ unfold: commutativity.
+Qed.
+
+Lemma mult_oppZ_l : forall x y : Z, multZ (oppZ x) y = oppZ (multZ x y).
+Proof.
+intros x y.
+destruct x as [| n | n].
+- apply aux_mult_oppZ_l_OZ.
+- apply aux_mult_oppZ_l_pos.
+- apply aux_mult_oppZ_l_neg.
+Qed.

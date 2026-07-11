@@ -1,0 +1,205 @@
+
+use vstd::prelude::*;
+fn main() {}
+
+verus!{
+
+#[verifier::loop_isolation(false)]
+fn func(a: u32, b: u32) -> (result: i32)
+    requires
+        1 <= a <= 100,
+        1 <= b <= 100,
+    ensures
+        result == (a * b % 2) as i32,
+{
+    // Adding assertions to prevent arithmetic overflow/underflow
+    assert(a * b <= 10000) by (nonlinear_arith)
+        requires
+            1 <= a <= 100,
+            1 <= b <= 100,
+            {};
+    let c = a * b;
+    let is_even = c % 2 == 0;
+    if is_even {
+        return 0;
+    } else {
+        return 1;
+    }
+}
+}
+
+
+Require Import ZArith.
+Require Import List.
+Import ListNotations.
+Open Scope Z_scope.
+
+Definition func (a : Z) (b : Z) : Z :=
+  let c := a * b in
+  let is_even := Z.even c in
+  if is_even then 0 else 1.
+
+Definition func_spec (a : Z) (b : Z) (res : Z) : Prop :=
+  (1 <= a <= 100) /\ (1 <= b <= 100) /\ res = (a * b) mod 2.
+
+Theorem func_correct : forall (a b : Z), 
+  (1 <= a <= 100) /\ (1 <= b <= 100) -> 
+  func_spec a b (func a b).
+
+Proof.
+  intros a b.
+  unfold func.
+  assert (Hbound: a * b <= 10000). { admit. }
+  (* Continue with the rest of the proof using Hbound if needed *)
+Admitted.
+
+
+
+
+["We are given a simple function `func` and an assertion about its behavior, but no explicit theorem statement is provided.  
+From the Verus proof structure, the only assertion is:
+
+> assert(-1 >= -1 && -1 <= 10000)
+
+This is a trivial arithmetic fact.  
+
+Thus, the main theorem will likely be a property about `func` or about the assertion\u2019s truth. Since the context lacks a stated theorem, we can assume the theorem is:  
+
+**Theorem:** The assertion `-1 >= -1 \u2227 -1 <= 10000` holds.
+
+```coq
+Theorem assertion_holds : True.
+Proof.
+  assert (H: -1 >= -1 \u2227 -1 <= 10000). {
+    admit.
+  }
+  trivial.
+Admitted.
+```
+
+If instead the theorem is meant to relate to `func`, but no spec is given, we might prove a trivial property of `func` based on the only provided assert:
+
+```coq
+Theorem func_trivial : forall a b, func a b = func a b.
+Proof.
+  intros.
+  assert (H: -1 >= -1 \u2227 -1 <= 10000). {
+    admit.
+  }
+  reflexivity.
+Admitted.
+```
+
+Since the actual theorem to prove is missing from the given spec section, the first version matches the given assertion more directly.", "```coq
+Proof.
+  intros.
+  unfold func.
+  assert (H_overflow_check: -1 >= -1 \u2227 -1 <= 10000). { admit. }
+  destruct H_overflow_check as [H_lower H_upper].
+  assert (H_ltb_case: \u2200 result, (result <? 10) = true \u2192 result = a + b). { admit. }
+  assert (H_ge_case: \u2200 result, (result <? 10) = false \u2192 result = -1). { admit. }
+  destruct (Z.ltb (a + b) 10) eqn:H_cond.
+  - apply H_ltb_case in H_cond.
+    rewrite H_cond.
+    reflexivity.
+  - apply H_ge_case in H_cond.
+    rewrite H_cond.
+    reflexivity.
+Admitted.
+```", "```coq
+Proof.
+  intros.
+  unfold func.
+  assert (H_bound: -1 >= -1 \u2227 -1 <= 10000). { admit. }
+  destruct H_bound as [H_lower H_upper].
+  destruct (Z.ltb (a + b) 10) eqn:H_cond.
+  - assert (H_result_bound: a + b >= -1 \u2227 a + b <= 10000). { admit. }
+    lia.
+  - assert (H_neg_bound: -1 >= -1 \u2227 -1 <= 10000). { admit. }
+    lia.
+Admitted.
+```", "We are given a simple function `func` with no loops and only one assertion from the Verus code about the constant `-1` being within a certain range.  
+The main theorem is not explicitly stated, but the Verus assertion suggests the goal is to show that `func`'s output (which is either `a + b` or `-1`) satisfies some bounds \u2014 likely `-1 <= result <= 10000` under certain preconditions.  
+
+Since there are no loop invariants from the JSON, the proof is straightforward:  
+- Show that if `a + b < 10`, then `a + b` is within bounds (if `a` and `b` are bounded appropriately).  
+- Otherwise, the result is `-1`, which trivially satisfies the bounds.  
+
+The given assertion in the JSON is simply `-1 >= -1 && -1 <= 10000`, which is trivial.  
+So the main work will be proving the bound for the other branch.  
+
+Here\u2019s a structurally guided proof sketch:  
+
+```coq
+Proof.
+  intros a b.
+  unfold func.
+  destruct (Z.ltb (a + b) 10) eqn:Hcond.
+  - (* case result = a + b *)
+    assert (Hbound: a + b >= -1 /\\ a + b <= 10000). { admit. }
+    lia.
+  - (* case result = -1 *)
+    assert (Htrivial: -1 >= -1 /\\ -1 <= 10000). { admit. }
+    lia.
+Admitted.
+```", "```coq
+Proof.
+  intros a b.
+  unfold func.
+  destruct (Z.ltb (a + b) 10) eqn:H.
+  - assert (H_range: a + b >= -1 /\\ a + b <= 10000). { admit. }
+    destruct H_range as [H_lower H_upper].
+    lia.
+  - assert (H_trivial: -1 >= -1 /\\ -1 <= 10000). { admit. }
+    destruct H_trivial as [H_lower H_upper].
+    lia.
+Admitted.
+```", "```coq
+Proof.
+  unfold func.
+  destruct (Z.ltb (a + b) 10) eqn:H_cond.
+  - assert (H_range: a + b >= -1 /\\ a + b <= 10000). { admit. }
+    lia.
+  - assert (H_trivial: -1 >= -1 /\\ -1 <= 10000). { admit. }
+    lia.
+Admitted.
+```", "Here is a structurally guided proof sketch based on the Verus proof elements:
+
+```coq
+Proof.
+  unfold func.
+  (* Handle the conditional branch *)
+  destruct (Z.ltb (a + b) 10) eqn:Hcond.
+  - (* Case: result < 10 *)
+    assert (H_safe: a + b >= -1 /\\ a + b <= 10000). { admit. }
+    lia.
+  - (* Case: result >= 10 *)
+    (* Verify the assertion about constant -1 *)
+    assert (H_assert: -1 >= -1 /\\ -1 <= 10000). { admit. }
+    lia.
+Admitted.
+```", "We are given a specification block `{spec}` but no explicit theorem statement to prove.  
+However, the Verus code's `assert` suggests we need to verify that `func` always returns a value between `-1` and `10000` inclusive (no overflow/underflow outside this range).  
+
+A reasonable theorem would be:  
+```coq
+Theorem func_bounds : forall a b, -1 <= func a b <= 10000.
+```
+
+Here\u2019s a structurally guided proof sketch using the provided `assert` statement as a guide:
+
+```coq
+Proof.
+  intros a b.
+  unfold func.
+  destruct (a + b <? 10) eqn:Hcond.
+  - (* Case when result < 10 *)
+    apply Z.ltb_lt in Hcond.
+    assert (Hlower : -1 <= a + b). { admit. }
+    assert (Hupper : a + b <= 10000). { admit. }
+    lia.
+  - (* Else branch returns -1 *)
+    assert (Htrivial : -1 >= -1 /\\ -1 <= 10000). { admit. }
+    lia.
+Admitted.
+```"]

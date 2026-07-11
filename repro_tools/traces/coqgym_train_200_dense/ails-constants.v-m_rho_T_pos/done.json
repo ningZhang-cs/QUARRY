@@ -1,0 +1,21 @@
+{
+  "example_name": "ails-constants.v-m_rho_T_pos",
+  "project_name": "CoqGym/coq_projects/ails",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 7,
+  "evaluated_candidates": 7,
+  "winners": 0,
+  "losers": 7,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 6,
+  "memo_hits": 1,
+  "fail_fast_skips": 11,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 16072,
+  "completion_tokens": 23984,
+  "elapsed_sec": 319.12
+}

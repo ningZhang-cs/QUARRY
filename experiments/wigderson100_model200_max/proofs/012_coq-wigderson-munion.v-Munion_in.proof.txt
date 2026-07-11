@@ -1,0 +1,59 @@
+Lemma aux_munion_in_l {A} : forall i (m1 m2 : M.t A),
+M.In i m1 -> M.In i (Munion m1 m2).
+Proof.
+intros i m1 m2.
+unfold Munion.
+pattern m1, (M.fold (fun k v => M.add k v) m1 m2).
+apply WP.fold_rec_bis.
+- intros m m' a Heq IH [e He].
+apply IH. exists e. unfold M.MapsTo in *. rewrite Heq. exact He.
+- intros [e He]. exfalso. eapply M.empty_1. exact He.
+- intros k e a m' _ _ IH [v Hv].
+unfold M.MapsTo in Hv.
+rewrite WF.add_o in Hv.
+match type of Hv with
+| context [if ?c then _ else _] => destruct c as [Heq | Hneq]
+end.
++ exists e. unfold M.MapsTo. rewrite WF.add_eq_o; auto.
++ destruct IH as [v' Hv'].
+* exists v. exact Hv.
+* exists v'. unfold M.MapsTo in *. rewrite WF.add_o.
+match goal with
+| |- context [if ?c then _ else _] => destruct c
+end; [contradiction | exact Hv'].
+Qed.
+
+Lemma aux_munion_in_r {A} : forall i (m1 m2 : M.t A),
+M.In i m2 -> M.In i (Munion m1 m2).
+Proof.
+intros i m1 m2 H.
+unfold Munion.
+pattern (M.fold (fun k v => M.add k v) m1 m2).
+apply WP.fold_rec_nodep.
+- exact H.
+- intros k e a _ [v Hv].
+unfold M.MapsTo in Hv.
+destruct (Pos.eq_dec k i) as [Heq | Hneq].
++ exists e. unfold M.MapsTo. apply WF.add_eq_o. exact Heq.
++ exists v. unfold M.MapsTo. rewrite WF.add_o.
+match goal with
+| |- context [if ?c then _ else _] => destruct c
+end.
+* contradiction.
+* exact Hv.
+Qed.
+
+Lemma Munion_in {A} : forall i (m1 m2 : M.t A),
+    M.In i (Munion m1 m2) <-> M.In i m1 \/ M.In i m2.
+Proof.
+intros i m1 m2. split.
+- intros [v Hv].
+unfold M.MapsTo in Hv.
+apply Munion_case in Hv.
+destruct Hv as [H1 | H2].
++ left. exists v. exact H1.
++ right. exists v. exact H2.
+- intros [H1 | H2].
++ apply aux_munion_in_l. exact H1.
++ apply aux_munion_in_r. exact H2.
+Qed.

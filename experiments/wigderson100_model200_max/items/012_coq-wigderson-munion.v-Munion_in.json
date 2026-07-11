@@ -1,0 +1,17 @@
+{
+  "idx": 12,
+  "name": "coq-wigderson-munion.v-Munion_in",
+  "project": "coq-wigderson",
+  "file": "munion.v",
+  "lemma": "Munion_in",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 104.38,
+  "llm_requests": 24,
+  "prompt_tokens": 47800,
+  "completion_tokens": 75783,
+  "total_tokens": 123583,
+  "proof_len": 1673
+}

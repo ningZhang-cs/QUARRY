@@ -1,0 +1,7 @@
+Theorem frequency_list_unique :
+ forall l : list A, unique_key (frequency_list l).
+Proof.
+induction l as [|a l1 IH].
+- simpl. apply unique_key_nil.
+- simpl. apply add_frequency_list_unique_key. exact IH.
+Qed.

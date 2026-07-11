@@ -1,0 +1,17 @@
+{
+  "idx": 66,
+  "name": "verdi-raft-StateMachineSafetyProof.v-lifted_maxIndex_sanity_do_generic_server",
+  "project": "verdi-raft",
+  "file": "raft-proofs/StateMachineSafetyProof.v",
+  "lemma": "lifted_maxIndex_sanity_do_generic_server",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 135.22,
+  "llm_requests": 8,
+  "prompt_tokens": 19616,
+  "completion_tokens": 27415,
+  "total_tokens": 47031,
+  "proof_len": 0
+}

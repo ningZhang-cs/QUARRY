@@ -1,0 +1,17 @@
+{
+  "idx": 58,
+  "name": "tree-automata-union.v-mpl_compat_7_2",
+  "project": "tree-automata",
+  "file": "union.v",
+  "lemma": "mpl_compat_7_2",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example tree-automata-union.v-mpl_compat_7_2 exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 19472,
+  "completion_tokens": 27848,
+  "total_tokens": 47320,
+  "proof_len": 0
+}

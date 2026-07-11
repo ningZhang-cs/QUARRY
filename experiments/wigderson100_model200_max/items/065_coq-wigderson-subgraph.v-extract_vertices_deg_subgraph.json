@@ -1,0 +1,17 @@
+{
+  "idx": 65,
+  "name": "coq-wigderson-subgraph.v-extract_vertices_deg_subgraph",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "extract_vertices_deg_subgraph",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 168.33,
+  "llm_requests": 32,
+  "prompt_tokens": 73340,
+  "completion_tokens": 80460,
+  "total_tokens": 153800,
+  "proof_len": 2686
+}

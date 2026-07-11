@@ -1,0 +1,17 @@
+{
+  "idx": 51,
+  "name": "coquelicot-Complex.v-Cmod_2Rmax",
+  "project": "coquelicot",
+  "file": "theories/Complex.v",
+  "lemma": "Cmod_2Rmax",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 9.18,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 148
+}

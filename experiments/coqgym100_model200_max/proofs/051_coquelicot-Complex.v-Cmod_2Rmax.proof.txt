@@ -1,0 +1,5 @@
+Lemma Cmod_2Rmax : forall x,
+  Cmod x <= sqrt 2 * Rmax (Rabs (fst x)) (Rabs (snd x)).
+Proof.
+ strivial use: sqrt_plus_sqr unfold: Im, Re, Cmod.
+Qed.

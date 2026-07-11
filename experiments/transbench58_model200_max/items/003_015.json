@@ -1,0 +1,17 @@
+{
+  "idx": 3,
+  "name": "015",
+  "project": "transbench",
+  "file": "benchmark_25_MBPP_task_id_764_0.v",
+  "lemma": "count_digits_correct",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 162.55,
+  "llm_requests": 24,
+  "prompt_tokens": 25072,
+  "completion_tokens": 44301,
+  "total_tokens": 69373,
+  "proof_len": 0
+}

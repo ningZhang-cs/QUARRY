@@ -1,0 +1,4 @@
+Lemma subgraph_of_nodes : forall g i s, S.In i (nodes (subgraph_of g s)) -> S.In i s.
+Proof.
+ srun (eauto) use: subgraph_vertices_set unfold: PositiveSet.Subset.
+Qed.

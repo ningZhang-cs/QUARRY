@@ -1,0 +1,21 @@
+{
+  "example_name": "constructive-geometry-part3.v-Triangle_axioms_i",
+  "project_name": "CoqGym/coq_projects/constructive-geometry",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 7,
+  "unique_nonempty_candidates": 7,
+  "evaluated_candidates": 7,
+  "winners": 7,
+  "losers": 0,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 10,
+  "memo_hits": 10,
+  "fail_fast_skips": 0,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 11792,
+  "completion_tokens": 24666,
+  "elapsed_sec": 89.67
+}

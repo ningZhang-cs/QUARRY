@@ -1,0 +1,17 @@
+{
+  "idx": 48,
+  "name": "verdi-raft-AppliedEntriesMonotonicProof.v-entries_max_thing",
+  "project": "verdi-raft",
+  "file": "raft-proofs/AppliedEntriesMonotonicProof.v",
+  "lemma": "entries_max_thing",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 357.23,
+  "llm_requests": 24,
+  "prompt_tokens": 49355,
+  "completion_tokens": 85974,
+  "total_tokens": 135329,
+  "proof_len": 1621
+}

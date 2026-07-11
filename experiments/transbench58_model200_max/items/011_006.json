@@ -1,0 +1,17 @@
+{
+  "idx": 11,
+  "name": "006",
+  "project": "transbench",
+  "file": "task_006.v",
+  "lemma": "remove_duplicates_correct",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 54.94,
+  "llm_requests": 16,
+  "prompt_tokens": 15760,
+  "completion_tokens": 23230,
+  "total_tokens": 38990,
+  "proof_len": 563
+}

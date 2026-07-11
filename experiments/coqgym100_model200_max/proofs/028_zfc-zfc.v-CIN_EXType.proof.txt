@@ -1,0 +1,6 @@
+Theorem CIN_EXType :
+ forall E E' : Ens,
+ CIN E' E -> depprod (pi1 E) (fun a : pi1 E => EQC E' (pi2 E a)).
+Proof.
+ sauto q: on.
+Qed.

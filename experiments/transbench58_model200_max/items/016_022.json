@@ -1,0 +1,17 @@
+{
+  "idx": 16,
+  "name": "022",
+  "project": "transbench",
+  "file": "human_eval_json_114_0.v",
+  "lemma": "find_odd_numbers_correct",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 57.32,
+  "llm_requests": 16,
+  "prompt_tokens": 14576,
+  "completion_tokens": 28394,
+  "total_tokens": 42970,
+  "proof_len": 410
+}

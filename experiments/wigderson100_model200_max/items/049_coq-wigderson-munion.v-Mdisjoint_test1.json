@@ -1,0 +1,17 @@
+{
+  "idx": 49,
+  "name": "coq-wigderson-munion.v-Mdisjoint_test1",
+  "project": "coq-wigderson",
+  "file": "munion.v",
+  "lemma": "Mdisjoint_test1",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 4.06,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 230
+}

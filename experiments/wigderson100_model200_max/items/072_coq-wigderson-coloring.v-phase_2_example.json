@@ -1,0 +1,17 @@
+{
+  "idx": 72,
+  "name": "coq-wigderson-coloring.v-phase_2_example",
+  "project": "coq-wigderson",
+  "file": "coloring.v",
+  "lemma": "phase_2_example",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example coq-wigderson-coloring.v-phase_2_example exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 603.51,
+  "llm_requests": 8,
+  "prompt_tokens": 20039,
+  "completion_tokens": 29010,
+  "total_tokens": 49049,
+  "proof_len": 0
+}

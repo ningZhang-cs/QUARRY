@@ -1,0 +1,21 @@
+{
+  "example_name": "regexp-Boolean.v-And_assoc",
+  "project_name": "CoqGym/coq_projects/regexp",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 3,
+  "evaluated_candidates": 3,
+  "winners": 2,
+  "losers": 1,
+  "aborted": 0,
+  "pairwise_usable": true,
+  "unique_sublemmas_tested": 3,
+  "memo_hits": 0,
+  "fail_fast_skips": 0,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 13144,
+  "completion_tokens": 13787,
+  "elapsed_sec": 156.5
+}

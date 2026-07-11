@@ -1,0 +1,14 @@
+Theorem havoc_inline_post_correct : forall (v : list Z) (a : Z) (b : bool), havoc_inline_post_spec v a b (havoc_inline_post v a b).
+Proof.
+intros v a b H.
+unfold havoc_inline_post_pre in H.
+destruct H as [Ha [Hb Hv]].
+unfold havoc_inline_post_post, havoc_inline_post.
+repeat split.
+- lia.
+- lia.
+- induction Hv as [| x l Hx Hrest IH].
++ reflexivity.
++ simpl. rewrite Hx, IH. reflexivity.
+- subst b. reflexivity.
+Qed.

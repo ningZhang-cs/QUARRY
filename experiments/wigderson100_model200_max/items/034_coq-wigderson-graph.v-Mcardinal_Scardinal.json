@@ -1,0 +1,17 @@
+{
+  "idx": 34,
+  "name": "coq-wigderson-graph.v-Mcardinal_Scardinal",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "Mcardinal_Scardinal",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 49.1,
+  "llm_requests": 8,
+  "prompt_tokens": 20768,
+  "completion_tokens": 27411,
+  "total_tokens": 48179,
+  "proof_len": 1194
+}

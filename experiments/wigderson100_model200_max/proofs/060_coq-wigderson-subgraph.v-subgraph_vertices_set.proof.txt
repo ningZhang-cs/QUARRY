@@ -1,0 +1,67 @@
+Lemma aux_nodes_in : forall g a, S.In a (nodes g) -> M.In a g.
+Proof.
+ strivial use: Sin_domain unfold: graph, nodes, nodemap.
+Qed.
+
+Lemma aux_empty_graph_not_in : forall a, ~ M.In a empty_graph.
+Proof.
+ sauto q: on.
+Qed.
+
+Lemma aux_in_add : forall p a (v : S.t) m, M.In a (M.add p v m) -> a = p \/ M.In a m.
+Proof.
+intros p a v m H.
+apply WF.add_in_iff in H.
+destruct H as [H | H].
+- left. symmetry. exact H.
+- right. exact H.
+Qed.
+
+Lemma aux_xfoldi_subgraph_of : forall g s init p a,
+M.In a (M.xfoldi (fun v adj g' => if S.mem v s then M.add v (S.inter s adj) g' else g') g init p) ->
+S.In a s \/ M.In a init.
+Proof.
+intros g s init p a.
+revert init p.
+induction g as [| l IHl o r IHr]; intros init p H.
+- simpl in H. right. exact H.
+- destruct o as [x |].
++ simpl in H. apply IHr in H. destruct H as [Hs | Hmid].
+* left. exact Hs.
+* destruct (S.mem p s) eqn:Hp.
+-- apply aux_in_add in Hmid. destruct Hmid as [Hap | Hl].
+++ left. subst a. exact Hp.
+++ apply IHl in Hl. exact Hl.
+-- apply IHl in Hmid. exact Hmid.
++ simpl in H. apply IHr in H. destruct H as [Hs | Hl].
+* left. exact Hs.
+* apply IHl in Hl. exact Hl.
+Qed.
+
+Lemma aux_subgraph_of_fold : forall g s init a,
+M.In a (M.fold (fun v adj g' => if S.mem v s then M.add v (S.inter s adj) g' else g') g init) ->
+S.In a s \/ M.In a init.
+Proof.
+intros g s init a H.
+unfold M.fold in H.
+eapply aux_xfoldi_subgraph_of.
+exact H.
+Qed.
+
+Lemma aux_subgraph_of_in : forall g s a, M.In a (subgraph_of g s) -> S.In a s.
+Proof.
+intros g s a H.
+unfold subgraph_of in H.
+apply aux_subgraph_of_fold in H.
+destruct H as [H | H].
+- exact H.
+- exfalso. apply (aux_empty_graph_not_in a H).
+Qed.
+
+Lemma subgraph_vertices_set : forall g s, S.Subset (nodes (subgraph_of g s)) s.
+Proof.
+intros g s a H.
+apply aux_nodes_in in H.
+apply aux_subgraph_of_in in H.
+exact H.
+Qed.

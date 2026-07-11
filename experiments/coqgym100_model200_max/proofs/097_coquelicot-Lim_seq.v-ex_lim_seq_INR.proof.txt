@@ -1,0 +1,5 @@
+Lemma ex_lim_seq_INR :
+  ex_lim_seq INR.
+Proof.
+ srun (eauto) use: is_lim_seq_INR unfold: ex_lim_seq.
+Qed.

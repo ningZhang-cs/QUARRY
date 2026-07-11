@@ -1,0 +1,17 @@
+{
+  "idx": 62,
+  "name": "tree-automata-empty_test.v-dta_app_ne_inc_3",
+  "project": "tree-automata",
+  "file": "empty_test.v",
+  "lemma": "dta_app_ne_inc_3",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example tree-automata-empty_test.v-dta_app_ne_inc_3 exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 13864,
+  "completion_tokens": 26431,
+  "total_tokens": 40295,
+  "proof_len": 0
+}

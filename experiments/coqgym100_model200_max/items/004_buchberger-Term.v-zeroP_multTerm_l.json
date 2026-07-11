@@ -1,0 +1,17 @@
+{
+  "idx": 4,
+  "name": "buchberger-Term.v-zeroP_multTerm_l",
+  "project": "buchberger",
+  "file": "theories/Term.v",
+  "lemma": "zeroP_multTerm_l",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example buchberger-Term.v-zeroP_multTerm_l exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 18448,
+  "completion_tokens": 26894,
+  "total_tokens": 45342,
+  "proof_len": 0
+}

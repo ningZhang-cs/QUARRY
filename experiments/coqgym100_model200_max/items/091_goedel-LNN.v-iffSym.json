@@ -1,0 +1,17 @@
+{
+  "idx": 91,
+  "name": "goedel-LNN.v-iffSym",
+  "project": "goedel",
+  "file": "LNN.v",
+  "lemma": "iffSym",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 56.97,
+  "llm_requests": 8,
+  "prompt_tokens": 17440,
+  "completion_tokens": 17147,
+  "total_tokens": 34587,
+  "proof_len": 648
+}

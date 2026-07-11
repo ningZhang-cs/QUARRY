@@ -1,0 +1,61 @@
+Lemma aux_inv_I :
+forall (m:fmap)(x:dart)(t:tag)(p:point),
+inv_hmap (I m x t p) -> inv_hmap m.
+Proof.
+ hauto lq: on.
+Qed.
+
+Lemma aux_inv_L_hmap :
+forall (m:fmap)(k:dim)(x y:dart),
+inv_hmap (L m k x y) -> inv_hmap m.
+Proof.
+ hauto lq: on.
+Qed.
+
+Lemma aux_inv_L_exd_x :
+forall (m:fmap)(k:dim)(x y:dart),
+inv_hmap (L m k x y) -> exd m x.
+Proof.
+ hauto lq: on.
+Qed.
+
+Lemma aux_inv_L_exd_y :
+forall (m:fmap)(k:dim)(x y:dart),
+inv_hmap (L m k x y) -> exd m y.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma succ_pred_clos :
+   forall (m:fmap)(k:dim)(z:dart),
+     inv_hmap m -> exd m z ->
+       (cA m k z <> nil /\ cA_1 m k z <> nil).
+Proof.
+intro m.
+induction m as [| m0 IHm x t p | m0 IHm k0 x y]; intros k z H H0.
+- simpl in H0. contradiction.
+- assert (Hm0 : inv_hmap m0) by (exact (aux_inv_I m0 x t p H)).
+assert (Hz : z <> nil) by (exact (exd_not_nil (I m0 x t p) z H H0)).
+simpl in H0.
+simpl.
+destruct (eq_dart_dec x z) as [Heq | Hneq].
++ split; exact Hz.
++ destruct H0 as [Hxz | Hz0].
+* contradiction.
+* exact (IHm k z Hm0 Hz0).
+- assert (Hm0 : inv_hmap m0) by (exact (aux_inv_L_hmap m0 k0 x y H)).
+assert (Hx : exd m0 x) by (exact (aux_inv_L_exd_x m0 k0 x y H)).
+assert (Hy : exd m0 y) by (exact (aux_inv_L_exd_y m0 k0 x y H)).
+simpl in H0.
+destruct (IHm k z Hm0 H0) as [Hcz Hc1z].
+destruct (IHm k x Hm0 Hx) as [Hcx Hc1x].
+destruct (IHm k y Hm0 Hy) as [Hcy Hc1y].
+assert (Hnx : x <> nil) by (exact (exd_not_nil m0 x Hm0 Hx)).
+assert (Hny : y <> nil) by (exact (exd_not_nil m0 y Hm0 Hy)).
+simpl.
+destruct (eq_dim_dec k0 k) as [Hk | Hnk].
++ split.
+* destruct (eq_dart_dec x z); [exact Hny | destruct (eq_dart_dec (cA_1 m0 k y) z); [exact Hcx | exact Hcz]].
+* destruct (eq_dart_dec y z); [exact Hnx | destruct (eq_dart_dec (cA m0 k x) z); [exact Hc1y | exact Hc1z]].
++ split; [exact Hcz | exact Hc1z].
+Qed.

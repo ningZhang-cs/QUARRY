@@ -1,0 +1,17 @@
+{
+  "idx": 36,
+  "name": "tree-automata-lattice_fixpoint.v-iteres_last",
+  "project": "tree-automata",
+  "file": "lattice_fixpoint.v",
+  "lemma": "iteres_last",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example tree-automata-lattice_fixpoint.v-iteres_last exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 19904,
+  "completion_tokens": 27100,
+  "total_tokens": 47004,
+  "proof_len": 0
+}

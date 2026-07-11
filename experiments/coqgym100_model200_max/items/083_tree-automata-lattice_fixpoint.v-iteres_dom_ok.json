@@ -1,0 +1,17 @@
+{
+  "idx": 83,
+  "name": "tree-automata-lattice_fixpoint.v-iteres_dom_ok",
+  "project": "tree-automata",
+  "file": "lattice_fixpoint.v",
+  "lemma": "iteres_dom_ok",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example tree-automata-lattice_fixpoint.v-iteres_dom_ok exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 19760,
+  "completion_tokens": 27224,
+  "total_tokens": 46984,
+  "proof_len": 0
+}

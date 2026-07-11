@@ -1,0 +1,10 @@
+Theorem pbleaf_or_not :
+ forall p, (exists a : _, p = pbleaf a) \/ (forall a : A, p <> pbleaf a).
+Proof.
+intros p.
+destruct p as [a | l | r | l r].
+- left. exists a. reflexivity.
+- right. intros a H. inversion H.
+- right. intros a H. inversion H.
+- right. intros a H. inversion H.
+Qed.

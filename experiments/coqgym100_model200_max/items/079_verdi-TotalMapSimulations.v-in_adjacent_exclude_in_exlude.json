@@ -1,0 +1,17 @@
+{
+  "idx": 79,
+  "name": "verdi-TotalMapSimulations.v-in_adjacent_exclude_in_exlude",
+  "project": "verdi",
+  "file": "core/TotalMapSimulations.v",
+  "lemma": "in_adjacent_exclude_in_exlude",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 48.71,
+  "llm_requests": 8,
+  "prompt_tokens": 21400,
+  "completion_tokens": 28526,
+  "total_tokens": 49926,
+  "proof_len": 725
+}

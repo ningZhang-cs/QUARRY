@@ -1,0 +1,17 @@
+{
+  "idx": 88,
+  "name": "verdi-raft-InLogInAllEntriesProof.v-in_log_in_all_entries_append_entries_reply",
+  "project": "verdi-raft",
+  "file": "raft-proofs/InLogInAllEntriesProof.v",
+  "lemma": "in_log_in_all_entries_append_entries_reply",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 96.44,
+  "llm_requests": 8,
+  "prompt_tokens": 13016,
+  "completion_tokens": 27216,
+  "total_tokens": 40232,
+  "proof_len": 0
+}

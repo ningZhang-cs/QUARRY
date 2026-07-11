@@ -1,0 +1,57 @@
+[tool.poetry]
+name = "quarry"
+version = "0.1.0"
+description = "LLM-driven recursive decomposition for Coq theorem proving"
+authors = ["Anonymous"]
+license = "Apache-2.0"
+readme = "README.md"
+packages = [{ include = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+openai = "^0.27.8"
+python-dotenv = "^1.0.0"
+black = "^23.7.0"
+tiktoken = "^0.4.0"
+click = "^8.1.6"
+prompt-toolkit = "^3.0.39"
+termcolor = "^2.3.0"
+caribou = "^0.3.0"
+tqdm = "^4.66.1"
+sexpdata = "^1.0.1"
+pampy = "^0.3.0"
+coq-serapy = { git = "https://github.com/sakekasi/coq_serapy.git" }
+word2number = "^1.1"
+python-dateutil = "^2.8.2"
+ipywidgets = "^8.1.1"
+jupyter-client = "^8.5.0"
+widgetsnbextension = "^4.0.9"
+jupyter = "^1.0.0"
+prettyprinttree = "^2.0.0"
+python-json-logger = "^2.0.7"
+jsonlog = "^4.0.0"
+dataclasses-jsonschema = "^2.16.0"
+toolong = "^1.0.3"
+tqdm-multiprocess = { git = "https://github.com/sakekasi/tqdm-multiprocess.git" }
+json-repair = "^0.12.2"
+hypothesis = "^6.100.1"
+
+matplotlib = "^3.8.4"
+pyserde = "^0.24.0"
+z3-solver = "^4.15.4.0"
+numpy = "<2"
+pandas = "^2.2.0"
+scipy = "^1.13.0"
+scikit-learn = "<1.7"
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.0.272"
+ipykernel = "^6.26.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+
+[tool.black]
+line-length = 88

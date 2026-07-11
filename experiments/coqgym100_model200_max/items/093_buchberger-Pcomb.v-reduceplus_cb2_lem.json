@@ -1,0 +1,17 @@
+{
+  "idx": 93,
+  "name": "buchberger-Pcomb.v-reduceplus_cb2_lem",
+  "project": "buchberger",
+  "file": "theories/Pcomb.v",
+  "lemma": "reduceplus_cb2_lem",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 72.08,
+  "llm_requests": 8,
+  "prompt_tokens": 20024,
+  "completion_tokens": 27199,
+  "total_tokens": 47223,
+  "proof_len": 0
+}

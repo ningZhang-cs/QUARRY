@@ -1,0 +1,9 @@
+Lemma siota_subset p q : (p <= q)%nat -> S.Subset (siota p) (siota q).
+Proof.
+intros Hle a Ha.
+destruct (of_nat_surj a) as [n Hn]. subst a.
+apply (siota_spec p n) in Ha.
+destruct Ha as [_ Ha2].
+apply (siota_spec q n).
+split; lia.
+Qed.

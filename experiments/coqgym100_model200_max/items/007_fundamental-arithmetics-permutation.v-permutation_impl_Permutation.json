@@ -1,0 +1,17 @@
+{
+  "idx": 7,
+  "name": "fundamental-arithmetics-permutation.v-permutation_impl_Permutation",
+  "project": "fundamental-arithmetics",
+  "file": "permutation.v",
+  "lemma": "permutation_impl_Permutation",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 86.23,
+  "llm_requests": 8,
+  "prompt_tokens": 15080,
+  "completion_tokens": 27680,
+  "total_tokens": 42760,
+  "proof_len": 0
+}

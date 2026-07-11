@@ -1,0 +1,17 @@
+{
+  "idx": 32,
+  "name": "verdi-raft-VarDRaftSerializedCorrect.v-input_correct_filterMap_trace_non_empty_out",
+  "project": "verdi-raft",
+  "file": "systems/VarDRaftSerializedCorrect.v",
+  "lemma": "input_correct_filterMap_trace_non_empty_out",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 29.13,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 349
+}

@@ -1,0 +1,17 @@
+{
+  "idx": 52,
+  "name": "buchberger-DivTerm.v-divTerm_eqT",
+  "project": "buchberger",
+  "file": "theories/DivTerm.v",
+  "lemma": "divTerm_eqT",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 484.14,
+  "llm_requests": 40,
+  "prompt_tokens": 87933,
+  "completion_tokens": 150367,
+  "total_tokens": 238300,
+  "proof_len": 2528
+}

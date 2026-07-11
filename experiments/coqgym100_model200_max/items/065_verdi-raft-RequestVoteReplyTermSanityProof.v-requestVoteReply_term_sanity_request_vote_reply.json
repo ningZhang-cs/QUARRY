@@ -1,0 +1,17 @@
+{
+  "idx": 65,
+  "name": "verdi-raft-RequestVoteReplyTermSanityProof.v-requestVoteReply_term_sanity_request_vote_reply",
+  "project": "verdi-raft",
+  "file": "raft-proofs/RequestVoteReplyTermSanityProof.v",
+  "lemma": "requestVoteReply_term_sanity_request_vote_reply",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example verdi-raft-RequestVoteReplyTermSanityProof.v-requestVoteReply_term_sanity_request_vote_reply exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 16528,
+  "completion_tokens": 27550,
+  "total_tokens": 44078,
+  "proof_len": 0
+}

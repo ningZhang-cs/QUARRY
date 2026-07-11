@@ -1,0 +1,4 @@
+Lemma Zodd_sqr1 : forall z : Z, Zodd z -> Zodd (z * z).
+Proof.
+ sauto lq: on.
+Qed.

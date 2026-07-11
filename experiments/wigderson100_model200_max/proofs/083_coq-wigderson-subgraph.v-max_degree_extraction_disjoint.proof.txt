@@ -1,0 +1,19 @@
+Lemma aux_extract_remove_first : forall (g g' : graph) (n : nat) s (x : S.elt), (s, g') = extract_vertices_degs g n -> S.In x s -> ~ M.In x g'.
+Proof.
+ strivial use: extract_vertices_remove.
+Qed.
+
+Lemma aux_extract_remove_second : forall (g' g'' : graph) (m : nat) s' (x : S.elt), (s', g'') = extract_vertices_degs g' m -> S.In x s' -> M.In x g'.
+Proof.
+ strivial use: extract_vertices_remove.
+Qed.
+
+Lemma max_degree_extraction_disjoint : forall (g g' g'' : graph) (n m : nat) s s',
+    (s, g') = extract_vertices_degs g n ->
+    (s', g'') = extract_vertices_degs g' m ->
+    S.Empty (S.inter s s').
+Proof.
+intros g g' g'' n m s s' H1 H2 x Hx.
+exact (aux_extract_remove_first g g' n s x H1 (S.inter_1 _ _ Hx)
+(aux_extract_remove_second g' g'' m s' x H2 (S.inter_2 _ _ Hx))).
+Qed.

@@ -1,0 +1,10 @@
+Lemma coloring_max_deg_complete g d c s :
+  no_selfloop g ->
+  undirected g ->
+  d = max_deg g ->
+  (d > 0)%nat ->
+  s = fst (extract_vertices_degs g d) ->
+  coloring_complete (S.singleton c) (subgraph_of g s) (constant_color s c).
+Proof.
+ hfcrush use: max_degree_extraction_independent_set, constant_col_indep_set unfold: PositiveSet.singleton.
+Qed.

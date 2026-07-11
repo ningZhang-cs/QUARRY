@@ -1,0 +1,17 @@
+{
+  "idx": 90,
+  "name": "weak-up-to-Relations.v-comp_star_star",
+  "project": "weak-up-to",
+  "file": "Relations.v",
+  "lemma": "comp_star_star",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 43.77,
+  "llm_requests": 8,
+  "prompt_tokens": 13712,
+  "completion_tokens": 28006,
+  "total_tokens": 41718,
+  "proof_len": 338
+}

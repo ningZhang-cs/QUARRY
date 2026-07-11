@@ -1,0 +1,17 @@
+{
+  "idx": 73,
+  "name": "verdi-raft-AppliedEntriesMonotonicProof.v-sorted_app",
+  "project": "verdi-raft",
+  "file": "raft-proofs/AppliedEntriesMonotonicProof.v",
+  "lemma": "sorted_app",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 21.03,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 123
+}

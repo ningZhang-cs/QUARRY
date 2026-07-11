@@ -1,0 +1,17 @@
+{
+  "idx": 84,
+  "name": "verdi-raft-AllEntriesLogProof.v-handleTimeout_currentTerm_leaderId",
+  "project": "verdi-raft",
+  "file": "raft-proofs/AllEntriesLogProof.v",
+  "lemma": "handleTimeout_currentTerm_leaderId",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example verdi-raft-AllEntriesLogProof.v-handleTimeout_currentTerm_leaderId exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 0
+}

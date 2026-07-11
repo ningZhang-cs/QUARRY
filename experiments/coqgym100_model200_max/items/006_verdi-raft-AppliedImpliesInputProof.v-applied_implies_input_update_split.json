@@ -1,0 +1,17 @@
+{
+  "idx": 6,
+  "name": "verdi-raft-AppliedImpliesInputProof.v-applied_implies_input_update_split",
+  "project": "verdi-raft",
+  "file": "raft-proofs/AppliedImpliesInputProof.v",
+  "lemma": "applied_implies_input_update_split",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example verdi-raft-AppliedImpliesInputProof.v-applied_implies_input_update_split exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 15864,
+  "completion_tokens": 27073,
+  "total_tokens": 42937,
+  "proof_len": 0
+}

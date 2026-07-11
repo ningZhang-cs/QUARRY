@@ -1,0 +1,17 @@
+{
+  "idx": 98,
+  "name": "coq-wigderson-restrict.v-restrict_in_set2",
+  "project": "coq-wigderson",
+  "file": "restrict.v",
+  "lemma": "restrict_in_set2",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 53.38,
+  "llm_requests": 8,
+  "prompt_tokens": 16680,
+  "completion_tokens": 9674,
+  "total_tokens": 26354,
+  "proof_len": 425
+}

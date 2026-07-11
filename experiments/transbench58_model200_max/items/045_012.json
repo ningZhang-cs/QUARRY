@@ -1,0 +1,17 @@
+{
+  "idx": 45,
+  "name": "012",
+  "project": "transbench",
+  "file": "task_012.v",
+  "lemma": "element_wise_modulo_correct",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 102.43,
+  "llm_requests": 16,
+  "prompt_tokens": 14520,
+  "completion_tokens": 29439,
+  "total_tokens": 43959,
+  "proof_len": 0
+}

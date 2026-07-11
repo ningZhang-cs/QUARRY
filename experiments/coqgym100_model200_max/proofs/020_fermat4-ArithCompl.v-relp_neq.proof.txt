@@ -1,0 +1,9 @@
+Lemma relp_neq : forall m n : Z, m <> 1 -> m <> -1 -> rel_prime m n -> m <> n.
+Proof.
+intros m n Hm1 Hm2 Hrp Heq.
+rewrite <- Heq in Hrp.
+assert (Hrp' : rel_prime (m * 1) m).
+{ replace (m * 1) with m by lia. exact Hrp. }
+apply relp_mult2 in Hrp'.
+lia.
+Qed.

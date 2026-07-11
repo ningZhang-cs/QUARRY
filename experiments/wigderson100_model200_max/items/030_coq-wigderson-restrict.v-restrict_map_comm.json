@@ -1,0 +1,17 @@
+{
+  "idx": 30,
+  "name": "coq-wigderson-restrict.v-restrict_map_comm",
+  "project": "coq-wigderson",
+  "file": "restrict.v",
+  "lemma": "restrict_map_comm",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 88.95,
+  "llm_requests": 8,
+  "prompt_tokens": 17784,
+  "completion_tokens": 19783,
+  "total_tokens": 37567,
+  "proof_len": 0
+}

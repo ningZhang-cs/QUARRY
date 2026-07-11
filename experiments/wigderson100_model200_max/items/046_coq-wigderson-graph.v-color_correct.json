@@ -1,0 +1,17 @@
+{
+  "idx": 46,
+  "name": "coq-wigderson-graph.v-color_correct",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "color_correct",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 105.46,
+  "llm_requests": 8,
+  "prompt_tokens": 19981,
+  "completion_tokens": 20495,
+  "total_tokens": 40476,
+  "proof_len": 0
+}

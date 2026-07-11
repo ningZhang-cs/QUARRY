@@ -1,0 +1,4 @@
+Lemma adj_ext: forall g i j, E.eq i j -> S.eq (adj g i) (adj g j).
+Proof.
+ sauto.
+Qed.

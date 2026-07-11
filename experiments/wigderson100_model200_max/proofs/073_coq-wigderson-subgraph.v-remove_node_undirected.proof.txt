@@ -1,0 +1,38 @@
+Lemma aux_remove_node_adj_in : forall g v i j, S.In i (adj (remove_node v g) j) -> S.In i (adj g j).
+Proof.
+ strivial use: adj_remove_node_spec.
+Qed.
+
+Lemma aux_remove_node_adj_neq1 : forall g v i j, S.In i (adj (remove_node v g) j) -> i <> v.
+Proof.
+ strivial use: adj_remove_node_spec.
+Qed.
+
+Lemma aux_remove_node_adj_neq2 : forall g v i j, S.In i (adj (remove_node v g) j) -> j <> v.
+Proof.
+ strivial use: adj_remove_node_spec.
+Qed.
+
+Lemma aux_remove_node_adj_intro : forall g v i j, S.In i (adj g j) -> i <> v -> j <> v -> S.In i (adj (remove_node v g) j).
+Proof.
+ strivial use: adj_remove_node_spec unfold: PositiveSet.elt, PositiveOrderedTypeBits.t, node.
+Qed.
+
+Lemma aux_undirected_sym : forall g i j, undirected g -> S.In j (adj g i) -> S.In i (adj g j).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma remove_node_undirected : forall g i, undirected g -> undirected (remove_node i g).
+Proof.
+intros g i H i0 j H0.
+apply aux_remove_node_adj_intro.
+- apply aux_undirected_sym.
++ exact H.
++ apply aux_remove_node_adj_in with (v := i).
+exact H0.
+- apply aux_remove_node_adj_neq2 with (g := g) (i := j).
+exact H0.
+- apply aux_remove_node_adj_neq1 with (g := g) (j := i0).
+exact H0.
+Qed.

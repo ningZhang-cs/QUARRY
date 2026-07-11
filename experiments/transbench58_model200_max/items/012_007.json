@@ -1,0 +1,17 @@
+{
+  "idx": 12,
+  "name": "007",
+  "project": "transbench",
+  "file": "task_007.v",
+  "lemma": "sum_negatives_correct",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 70.55,
+  "llm_requests": 16,
+  "prompt_tokens": 13624,
+  "completion_tokens": 24295,
+  "total_tokens": 37919,
+  "proof_len": 445
+}

@@ -1,0 +1,18 @@
+Lemma aux_eqlistA_Eeq_eq_fwd : forall al bl, eqlistA E.eq al bl -> al=bl.
+Proof.
+intros al bl H.
+induction H; subst; try reflexivity; f_equal; assumption.
+Qed.
+
+Lemma aux_eqlistA_Eeq_eq_bwd : forall al bl, al=bl -> eqlistA E.eq al bl.
+Proof.
+ fcrush.
+Qed.
+
+Lemma eqlistA_Eeq_eq: forall al bl, eqlistA E.eq al bl <-> al=bl.
+Proof.
+intros al bl.
+split.
+- exact (aux_eqlistA_Eeq_eq_fwd al bl).
+- exact (aux_eqlistA_Eeq_eq_bwd al bl).
+Qed.

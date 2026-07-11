@@ -1,0 +1,15 @@
+Lemma aux_loop : forall (original remaining : list Z), remove_duplicates_loop original remaining = filter (fun x => Nat.eqb (count_frequency original x) 1) remaining.
+Proof.
+intros original remaining.
+induction remaining as [|h t IH].
+- reflexivity.
+- simpl.
+case (Nat.eqb (count_frequency original h) 1).
++ rewrite IH. reflexivity.
++ rewrite IH. reflexivity.
+Qed.
+
+Theorem remove_duplicates_correct : forall arr : list Z, remove_duplicates_spec arr (remove_duplicates arr).
+Proof.
+intro arr. unfold remove_duplicates, remove_duplicates_spec. apply aux_loop.
+Qed.

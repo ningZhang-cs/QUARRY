@@ -1,0 +1,17 @@
+{
+  "idx": 46,
+  "name": "goedel-checkPrf.v-checkPrfEQ2IsPR",
+  "project": "goedel",
+  "file": "checkPrf.v",
+  "lemma": "checkPrfEQ2IsPR",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 43.06,
+  "llm_requests": 8,
+  "prompt_tokens": 18608,
+  "completion_tokens": 25157,
+  "total_tokens": 43765,
+  "proof_len": 102
+}

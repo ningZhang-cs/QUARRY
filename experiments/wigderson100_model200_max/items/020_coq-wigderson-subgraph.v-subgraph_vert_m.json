@@ -1,0 +1,17 @@
+{
+  "idx": 20,
+  "name": "coq-wigderson-subgraph.v-subgraph_vert_m",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "subgraph_vert_m",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 18.59,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 216
+}

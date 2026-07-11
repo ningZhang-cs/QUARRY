@@ -1,0 +1,17 @@
+{
+  "idx": 88,
+  "name": "coq-wigderson-coloring.v-barbar",
+  "project": "coq-wigderson",
+  "file": "coloring.v",
+  "lemma": "barbar",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 243.13,
+  "llm_requests": 8,
+  "prompt_tokens": 15753,
+  "completion_tokens": 31013,
+  "total_tokens": 46766,
+  "proof_len": 0
+}

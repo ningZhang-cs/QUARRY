@@ -1,0 +1,17 @@
+{
+  "idx": 42,
+  "name": "verdi-raft-RefinementSpecLemmas.v-votesWithLog_update_elections_data_timeout",
+  "project": "verdi-raft",
+  "file": "raft/RefinementSpecLemmas.v",
+  "lemma": "votesWithLog_update_elections_data_timeout",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example verdi-raft-RefinementSpecLemmas.v-votesWithLog_update_elections_data_timeout exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 0
+}

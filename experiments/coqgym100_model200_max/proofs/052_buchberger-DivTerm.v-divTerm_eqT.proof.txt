@@ -1,0 +1,101 @@
+Lemma aux_eqTerm_eqT :
+forall a b : Term A n,
+eqTerm (A:=A) eqA (n:=n) a b -> eqT a b.
+Proof.
+ hauto lq: on.
+Qed.
+
+Lemma aux_eqTerm_refl : forall x : Term A n, eqTerm (A:=A) eqA (n:=n) x x.
+Proof.
+ sauto.
+Qed.
+
+Lemma aux_eqT_refl : forall x : Term A n, eqT x x.
+Proof.
+intros x.
+apply aux_eqTerm_eqT.
+apply aux_eqTerm_refl.
+Qed.
+
+Lemma aux_eqT_sym : forall x y : Term A n, eqT x y -> eqT y x.
+Proof.
+ fcrush.
+Qed.
+
+Lemma aux_eqT_trans : forall x y z : Term A n, eqT x y -> eqT y z -> eqT x z.
+Proof.
+ scongruence unfold: eqT.
+Qed.
+
+Lemma aux_eqT_multTerm_l : forall x y z : Term A n, eqT x y -> eqT (multTerm (A:=A) multA (n:=n) x z) (multTerm (A:=A) multA (n:=n) y z).
+Proof.
+ sauto q: on.
+Qed.
+
+Lemma aux_eqT_mult_div :
+forall (a b c : Term A n) (nZc : ~ zeroP (A:=A) A0 eqA (n:=n) c),
+eqT a b ->
+eqT a (multTerm (A:=A) multA (n:=n) (divTerm a nZc) c) ->
+eqT b (multTerm (A:=A) multA (n:=n) (divTerm b nZc) c).
+Proof.
+intros a b c nZc H H0.
+apply aux_eqT_trans with (y := a).
+- apply aux_eqT_sym. exact H.
+- apply aux_eqT_trans with (y := multTerm (A:=A) multA (n:=n) (divTerm a nZc) c).
++ exact H0.
++ apply aux_eqT_multTerm_l.
+apply eqT_divTerm.
+* exact H.
+* apply aux_eqT_refl.
+Qed.
+
+Lemma aux_eqT_fst_eqTerm :
+forall x y : Term A n,
+eqT x y -> eqA (fst x) (fst y) -> eqTerm (A:=A) eqA (n:=n) x y.
+Proof.
+ hauto.
+Qed.
+
+Lemma aux_divA_multA :
+forall (a b : A) (nZb : ~ eqA b A0),
+eqA a (multA (divA a b nZb) b).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_multTerm_divTerm_fst :
+forall (b c : Term A n) (nZc : ~ zeroP (A:=A) A0 eqA (n:=n) c),
+eqA (fst b) (fst (multTerm (A:=A) multA (n:=n) (divTerm b nZc) c)).
+Proof.
+intros b c nZc.
+destruct b as [a1 m1]; destruct c as [a2 m2]; simpl.
+apply aux_divA_multA.
+Qed.
+
+Lemma aux_eqT_to_eqTerm_div :
+forall (b c : Term A n) (nZc : ~ zeroP (A:=A) A0 eqA (n:=n) c),
+eqT b (multTerm (A:=A) multA (n:=n) (divTerm b nZc) c) ->
+eqTerm (A:=A) eqA (n:=n) b (multTerm (A:=A) multA (n:=n) (divTerm b nZc) c).
+Proof.
+intros b c nZc H.
+apply aux_eqT_fst_eqTerm.
+- exact H.
+- apply aux_multTerm_divTerm_fst.
+Qed.
+
+Theorem divTerm_eqT :
+ forall a b c : Term A n,
+ eqT a b ->
+ ~ zeroP (A:=A) A0 eqA (n:=n) a ->
+ ~ zeroP (A:=A) A0 eqA (n:=n) b ->
+ forall nZc : ~ zeroP (A:=A) A0 eqA (n:=n) c,
+ eqTerm (A:=A) eqA (n:=n) a (multTerm (A:=A) multA (n:=n) (divTerm a nZc) c) ->
+ eqTerm (A:=A) eqA (n:=n) b (multTerm (A:=A) multA (n:=n) (divTerm b nZc) c).
+Proof.
+intros a b c H H0 H1 nZc H2.
+apply aux_eqT_to_eqTerm_div.
+apply aux_eqT_mult_div with (a := a).
+- exact H.
+- apply aux_eqTerm_eqT.
+exact H2.
+Qed.

@@ -1,0 +1,4 @@
+Lemma undirected_adj_in : forall (g : graph) (v : node) i , undirected g -> S.In i (adj g v) -> M.In i g.
+Proof.
+ hfcrush use: in_adj_exists unfold: PositiveMap.In, undirected, PositiveSet.elt, PositiveOrderedTypeBits.t, node, PositiveMap.MapsTo.
+Qed.

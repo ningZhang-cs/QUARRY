@@ -1,0 +1,4 @@
+Lemma subgraph_trans : forall g g' g'', is_subgraph g g' -> is_subgraph g' g'' -> is_subgraph g g''.
+Proof.
+ sfirstorder.
+Qed.

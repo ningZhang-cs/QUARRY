@@ -1,0 +1,17 @@
+{
+  "idx": 0,
+  "name": "coq-wigderson-subgraph.v-extract_vertices_remove",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "extract_vertices_remove",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 191.3,
+  "llm_requests": 8,
+  "prompt_tokens": 19080,
+  "completion_tokens": 28744,
+  "total_tokens": 47824,
+  "proof_len": 0
+}

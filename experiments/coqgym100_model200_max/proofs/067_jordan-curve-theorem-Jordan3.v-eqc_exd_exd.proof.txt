@@ -1,0 +1,21 @@
+Lemma eqc_exd_exd : forall (m:fmap)(x y:dart),
+  eqc m x y -> (exd m x /\ exd m y).
+Proof.
+intro m.
+induction m as [| m0 IHm x0 t0 p0 | m0 IHm d0 x0 y0]; intros x y H.
+- simpl in H. contradiction.
+- simpl in H. simpl.
+destruct H as [[Hx Hy] | H].
++ subst. split; left; reflexivity.
++ destruct (IHm x y H) as [Hx Hy].
+split; right; assumption.
+- simpl in H. simpl.
+destruct H as [H | [[H1 H2] | [H1 H2]]].
++ apply (IHm x y H).
++ destruct (IHm x x0 H1) as [Hx _].
+destruct (IHm y0 y H2) as [_ Hy].
+split; assumption.
++ destruct (IHm x y0 H1) as [Hx _].
+destruct (IHm x0 y H2) as [_ Hy].
+split; assumption.
+Qed.

@@ -1,0 +1,17 @@
+{
+  "idx": 45,
+  "name": "coq-wigderson-subgraph.v-extract_deg_vert_dec",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "extract_deg_vert_dec",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 137.24,
+  "llm_requests": 8,
+  "prompt_tokens": 15904,
+  "completion_tokens": 20684,
+  "total_tokens": 36588,
+  "proof_len": 0
+}

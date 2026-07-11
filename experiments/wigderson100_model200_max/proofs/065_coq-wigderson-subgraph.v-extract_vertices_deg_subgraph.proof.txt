@@ -1,0 +1,78 @@
+Lemma aux_cardinal_map : forall (f : nodeset -> nodeset) (m : graph),
+M.cardinal (M.map f m) = M.cardinal m.
+Proof.
+ srun (eauto) use: cardinal_map unfold: graph, nodemap.
+Qed.
+
+Lemma aux_cardinal_remove_node : forall (g : graph) (v : node) (n : nat),
+degree v g = Some n -> M.cardinal (remove_node v g) < M.cardinal g.
+Proof.
+intros g v n H.
+unfold remove_node.
+rewrite aux_cardinal_map.
+apply Mremove_cardinal_less.
+eapply degree_gt_0_in.
+exact H.
+Qed.
+
+Lemma aux_subset_nodes : forall (g1 g2 g3 : graph), S.Subset (nodes g1) (nodes g2) -> S.Subset (nodes g2) (nodes g3) -> S.Subset (nodes g1) (nodes g3).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_subset_adj_step : forall (g2 g3 : graph) (v : node) (a : S.elt), S.In a (adj g2 v) -> S.Subset (adj g2 v) (adj g3 v) -> S.In a (adj g3 v).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_subset_adj_step1 : forall (g1 g2 : graph) (v : node) (a : S.elt), S.Subset (adj g1 v) (adj g2 v) -> S.In a (adj g1 v) -> S.In a (adj g2 v).
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_subset_adj : forall (g1 g2 g3 : graph) (v : node), S.Subset (adj g1 v) (adj g2 v) -> S.Subset (adj g2 v) (adj g3 v) -> S.Subset (adj g1 v) (adj g3 v).
+Proof.
+intros g1 g2 g3 v H1 H2.
+unfold S.Subset.
+intros a Ha.
+exact (aux_subset_adj_step g2 g3 v a (aux_subset_adj_step1 g1 g2 v a H1 Ha) H2).
+Qed.
+
+Lemma aux_is_subgraph_trans : forall (g1 g2 g3 : graph),
+is_subgraph g1 g2 -> is_subgraph g2 g3 -> is_subgraph g1 g3.
+Proof.
+intros g1 g2 g3 H H0.
+destruct H as [H1 H2]. destruct H0 as [H3 H4].
+split.
+- exact (aux_subset_nodes g1 g2 g3 H1 H3).
+- intros v. exact (aux_subset_adj g1 g2 g3 v (H2 v) (H4 v)).
+Qed.
+
+Lemma extract_vertices_deg_subgraph (g : graph) n :
+  is_subgraph (remove_deg_n_graph g n) g.
+Proof.
+assert (H : forall k g0, M.cardinal g0 <= k -> is_subgraph (remove_deg_n_graph g0 n) g0).
+{ induction k as [| k IH]; intros g0 Hcard;
+unfold remove_deg_n_graph; rewrite extract_vertices_deg_equation;
+destruct (extract_deg_vert_dec g0 n) as [[v Hv] | Hnone].
+- assert (Hlt : M.cardinal (remove_node v g0) < M.cardinal g0).
+{ eapply aux_cardinal_remove_node. exact Hv. }
+lia.
+- simpl. apply subgraph_refl.
+- simpl.
+destruct (extract_vertices_deg (remove_node v g0) n) as [l g''] eqn:Heq.
+simpl.
+assert (Hsub1 : is_subgraph g'' (remove_node v g0)).
+{ unfold remove_deg_n_graph in IH.
+assert (Hlt : M.cardinal (remove_node v g0) < M.cardinal g0).
+{ eapply aux_cardinal_remove_node. exact Hv. }
+assert (Hle : M.cardinal (remove_node v g0) <= k) by lia.
+specialize (IH (remove_node v g0) Hle).
+rewrite Heq in IH. simpl in IH. exact IH. }
+eapply aux_is_subgraph_trans.
++ exact Hsub1.
++ apply remove_node_subgraph.
+- simpl. apply subgraph_refl. }
+apply (H (M.cardinal g) g).
+lia.
+Qed.

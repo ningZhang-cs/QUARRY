@@ -1,0 +1,17 @@
+{
+  "idx": 44,
+  "name": "fermat4-Pythagorean.v-pytha_thm2",
+  "project": "fermat4",
+  "file": "Pythagorean.v",
+  "lemma": "pytha_thm2",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 466.88,
+  "llm_requests": 24,
+  "prompt_tokens": 39424,
+  "completion_tokens": 85904,
+  "total_tokens": 125328,
+  "proof_len": 1549
+}

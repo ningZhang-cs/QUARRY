@@ -1,0 +1,21 @@
+{
+  "example_name": "lambda-Substitution.v-subst_rec_lift_rec",
+  "project_name": "CoqGym/coq_projects/lambda",
+  "coq_version": "8.11",
+  "root_hammer_solved": false,
+  "raw_valid_candidates": 8,
+  "unique_nonempty_candidates": 6,
+  "evaluated_candidates": 6,
+  "winners": 0,
+  "losers": 6,
+  "aborted": 0,
+  "pairwise_usable": false,
+  "unique_sublemmas_tested": 5,
+  "memo_hits": 1,
+  "fail_fast_skips": 4,
+  "depth2_triggered": 0,
+  "llm_requests": 8,
+  "prompt_tokens": 17184,
+  "completion_tokens": 30213,
+  "elapsed_sec": 79.47
+}

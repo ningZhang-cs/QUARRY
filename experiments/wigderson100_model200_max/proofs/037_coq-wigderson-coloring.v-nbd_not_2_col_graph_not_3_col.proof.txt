@@ -1,0 +1,9 @@
+Lemma nbd_not_2_col_graph_not_3_col : forall (g : graph) (f : coloring) (p : colors),
+    coloring_complete p g f ->
+    (exists (v : M.key) (ci : node),
+        M.find v f = Some ci /\
+          (~ two_coloring (restrict_on_nbd f g v) (S.remove ci p))) ->
+    ~ three_coloring f p.
+Proof.
+ hfcrush use: nbd_2_colorable_3.
+Qed.

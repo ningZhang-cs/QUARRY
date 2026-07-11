@@ -1,0 +1,11 @@
+Lemma adj_find_exists : forall (g: graph) (i j: node), S.In i (match M.find j g with Some a => a | None => S.empty end) -> exists v, M.find j g = Some v /\ S.In i v.
+Proof.
+ sauto q: on.
+Qed.
+
+Lemma in_adj_exists : forall g i j,
+    S.In i (adj g j) -> exists v, M.find j g = Some v /\ S.In i v.
+Proof.
+intros g i j H. unfold adj in H.
+apply (adj_find_exists g i j H).
+Qed.

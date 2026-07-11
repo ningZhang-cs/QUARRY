@@ -1,0 +1,26 @@
+Lemma aux_EQ_refl : forall E : Ens, EQ E E.
+Proof.
+ srun (eauto) use: EQ_refl.
+Qed.
+
+Lemma aux_pi2_IN : forall (X : Ens) (b : pi1 X) (E' : Ens), EQ E' (pi2 X b) -> IN E' X.
+Proof.
+ sauto lq: on.
+Qed.
+
+Theorem Union_IN :
+ forall E E' : Ens,
+ IN E' (Union E) -> EXType _ (fun E1 : Ens => IN E1 E /\ IN E' E1).
+Proof.
+intros E E' H.
+destruct E as [A f].
+unfold Union in H.
+simpl in H.
+destruct H as [y Hy].
+destruct y as [a b].
+apply EXTypei with (x := f a).
+split.
+- apply EXTypei with (x := a).
+apply aux_EQ_refl.
+- apply (aux_pi2_IN (f a) b E' Hy).
+Qed.

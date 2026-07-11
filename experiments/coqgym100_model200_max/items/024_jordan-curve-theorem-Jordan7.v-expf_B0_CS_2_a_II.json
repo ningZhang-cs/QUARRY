@@ -1,0 +1,17 @@
+{
+  "idx": 24,
+  "name": "jordan-curve-theorem-Jordan7.v-expf_B0_CS_2_a_II",
+  "project": "jordan-curve-theorem",
+  "file": "Jordan7.v",
+  "lemma": "expf_B0_CS_2_a_II",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 139.29,
+  "llm_requests": 8,
+  "prompt_tokens": 19336,
+  "completion_tokens": 27380,
+  "total_tokens": 46716,
+  "proof_len": 0
+}

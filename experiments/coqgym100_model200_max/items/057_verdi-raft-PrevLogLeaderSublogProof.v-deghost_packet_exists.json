@@ -1,0 +1,17 @@
+{
+  "idx": 57,
+  "name": "verdi-raft-PrevLogLeaderSublogProof.v-deghost_packet_exists",
+  "project": "verdi-raft",
+  "file": "raft-proofs/PrevLogLeaderSublogProof.v",
+  "lemma": "deghost_packet_exists",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 102.59,
+  "llm_requests": 8,
+  "prompt_tokens": 14864,
+  "completion_tokens": 25261,
+  "total_tokens": 40125,
+  "proof_len": 0
+}

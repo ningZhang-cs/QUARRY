@@ -1,0 +1,38 @@
+Lemma Mcardinal_Scardinal: forall A (m : M.t A) s,
+    (forall k, M.In k m <-> S.In k s) ->
+    M.cardinal m = S.cardinal s.
+Proof.
+intros A m s H.
+revert s H.
+pattern m.
+apply WP.map_induction.
+- intros m0 Hm0 s0 H0.
+rewrite (WP.cardinal_1 Hm0).
+symmetry.
+apply SP.cardinal_1.
+intros k Hk.
+apply H0 in Hk.
+destruct Hk as [v Hv].
+exact (Hm0 k v Hv).
+- intros m0 m' IH x e Hnin Hadd s0 H0.
+rewrite (WP.cardinal_2 Hnin Hadd).
+assert (Hxs : S.In x s0).
+{ apply H0. exists e. unfold M.MapsTo. rewrite (Hadd x).
+erewrite WF.add_eq_o; [reflexivity | reflexivity]. }
+rewrite <- (SP.remove_cardinal_1 Hxs).
+f_equal.
+apply IH.
+intro k.
+destruct (E.eq_dec x k) as [Heq | Hneq].
++ split.
+* intros [v Hv]. exfalso. apply Hnin. exists v.
+eapply M.MapsTo_1; [apply E.eq_sym; exact Heq | exact Hv].
+* intro Hk. exfalso. eapply S.remove_1; [exact Heq | exact Hk].
++ assert (Hfind : M.find k m' = M.find k m0).
+{ rewrite (Hadd k). erewrite WF.add_neq_o; [reflexivity | exact Hneq]. }
+split.
+* intro Hk. apply S.remove_2; [exact Hneq |].
+apply H0. unfold M.In, M.MapsTo. rewrite Hfind. exact Hk.
+* intro Hk. apply S.remove_3 in Hk. apply H0 in Hk.
+unfold M.In, M.MapsTo in Hk. rewrite Hfind in Hk. exact Hk.
+Qed.

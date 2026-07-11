@@ -1,0 +1,7 @@
+Lemma dup_drop_step_star_step_1 :
+    forall l l',
+      dup_drop_step l l' ->
+      dup_drop_step_star l l'.
+Proof.
+ sauto lq: on.
+Qed.

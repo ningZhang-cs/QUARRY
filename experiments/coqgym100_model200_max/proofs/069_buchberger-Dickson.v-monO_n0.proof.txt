@@ -1,0 +1,4 @@
+Theorem monO_n0 : forall m : mon 0, m = n_0.
+Proof.
+ srun (eauto) use: mon_0.
+Qed.

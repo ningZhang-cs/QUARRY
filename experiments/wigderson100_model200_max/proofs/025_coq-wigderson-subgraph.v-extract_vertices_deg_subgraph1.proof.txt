@@ -1,0 +1,9 @@
+Lemma extract_vertices_deg_subgraph1 g g' g'' n v l :
+  extract_vertices_deg g n = ((v, g') :: l, g'') -> is_subgraph g' g.
+Proof.
+intros H.
+symmetry in H.
+apply R_extract_vertices_deg_correct in H.
+inversion H; subst.
+apply remove_node_subgraph.
+Qed.

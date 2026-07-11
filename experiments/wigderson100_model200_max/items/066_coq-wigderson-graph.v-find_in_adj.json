@@ -1,0 +1,17 @@
+{
+  "idx": 66,
+  "name": "coq-wigderson-graph.v-find_in_adj",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "find_in_adj",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 37.26,
+  "llm_requests": 8,
+  "prompt_tokens": 19688,
+  "completion_tokens": 9256,
+  "total_tokens": 28944,
+  "proof_len": 180
+}

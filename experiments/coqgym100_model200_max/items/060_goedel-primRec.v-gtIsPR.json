@@ -1,0 +1,17 @@
+{
+  "idx": 60,
+  "name": "goedel-primRec.v-gtIsPR",
+  "project": "goedel",
+  "file": "primRec.v",
+  "lemma": "gtIsPR",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": true,
+  "error": "example goedel-primRec.v-gtIsPR exceeded time budget of 10.0 minute(s)",
+  "elapsed_sec": 600.0,
+  "llm_requests": 8,
+  "prompt_tokens": 10656,
+  "completion_tokens": 26413,
+  "total_tokens": 37069,
+  "proof_len": 0
+}

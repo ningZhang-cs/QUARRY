@@ -1,0 +1,17 @@
+{
+  "idx": 19,
+  "name": "025",
+  "project": "transbench",
+  "file": "human_eval_json_123_0.v",
+  "lemma": "myfun2_correct",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 180.94,
+  "llm_requests": 32,
+  "prompt_tokens": 35776,
+  "completion_tokens": 58919,
+  "total_tokens": 94695,
+  "proof_len": 0
+}

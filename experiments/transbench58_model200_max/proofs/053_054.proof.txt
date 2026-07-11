@@ -1,0 +1,24 @@
+Lemma aux_loop_filter : forall (arr : list Z) (index : nat), find_negative_loop arr index = filter_negative arr.
+Proof.
+intros arr.
+induction arr as [ | h t IH].
+- intros index.
+reflexivity.
+- intros index.
+simpl.
+unfold filter_negative.
+simpl filter.
+destruct (h <? 0)%Z.
++ rewrite IH.
+reflexivity.
++ rewrite IH.
+reflexivity.
+Qed.
+
+Theorem find_negative_numbers_correct : forall (arr : list Z), find_negative_numbers_spec arr (find_negative_numbers arr).
+Proof.
+intros arr.
+unfold find_negative_numbers_spec.
+unfold find_negative_numbers.
+apply aux_loop_filter.
+Qed.

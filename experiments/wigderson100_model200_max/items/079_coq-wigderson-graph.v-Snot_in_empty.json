@@ -1,0 +1,17 @@
+{
+  "idx": 79,
+  "name": "coq-wigderson-graph.v-Snot_in_empty",
+  "project": "coq-wigderson",
+  "file": "graph.v",
+  "lemma": "Snot_in_empty",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 19.8,
+  "llm_requests": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "proof_len": 74
+}

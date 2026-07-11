@@ -1,0 +1,7 @@
+Lemma constant_color_inv2 {A} s c : forall i d, M.find i (@constant_color A s c) = Some d -> c = d.
+Proof.
+intros i d H.
+rewrite (constant_color_colors s c i (constant_color_inv s c d i H)) in H.
+inversion H.
+reflexivity.
+Qed.

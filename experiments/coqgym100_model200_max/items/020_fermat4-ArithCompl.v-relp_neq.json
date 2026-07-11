@@ -1,0 +1,17 @@
+{
+  "idx": 20,
+  "name": "fermat4-ArithCompl.v-relp_neq",
+  "project": "fermat4",
+  "file": "ArithCompl.v",
+  "lemma": "relp_neq",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 48.94,
+  "llm_requests": 8,
+  "prompt_tokens": 10168,
+  "completion_tokens": 24825,
+  "total_tokens": 34993,
+  "proof_len": 255
+}

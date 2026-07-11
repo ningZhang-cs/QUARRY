@@ -1,0 +1,17 @@
+{
+  "idx": 55,
+  "name": "verdi-raft-RefinementSpecLemmas.v-votes_same_append_entries",
+  "project": "verdi-raft",
+  "file": "raft/RefinementSpecLemmas.v",
+  "lemma": "votes_same_append_entries",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 182.75,
+  "llm_requests": 16,
+  "prompt_tokens": 31832,
+  "completion_tokens": 53294,
+  "total_tokens": 85126,
+  "proof_len": 0
+}

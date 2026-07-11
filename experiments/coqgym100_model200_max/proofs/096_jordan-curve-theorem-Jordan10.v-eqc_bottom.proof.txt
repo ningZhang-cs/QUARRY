@@ -1,0 +1,5 @@
+Lemma eqc_bottom: forall(m:fmap)(k:dim)(x:dart),
+  inv_hmap m -> exd m x -> eqc m x (bottom m k x).
+Proof.
+ strivial use: eqc_bottom_top.
+Qed.

@@ -1,0 +1,17 @@
+{
+  "idx": 73,
+  "name": "coq-wigderson-subgraph.v-remove_node_undirected",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "remove_node_undirected",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 90.3,
+  "llm_requests": 8,
+  "prompt_tokens": 18847,
+  "completion_tokens": 21486,
+  "total_tokens": 40333,
+  "proof_len": 1175
+}

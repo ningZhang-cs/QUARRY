@@ -1,0 +1,50 @@
+Lemma aux_in_nodes : forall (g : graph) i, M.In i g -> S.In i (nodes g).
+Proof.
+intros g i H.
+unfold nodes.
+apply Sin_domain.
+exact H.
+Qed.
+
+Lemma aux_subgraph_of_in : forall (g : graph) s i, M.In i (subgraph_of g s) -> S.In i s.
+Proof.
+intros g s i H.
+apply (subgraph_of_nodes g i s).
+apply aux_in_nodes.
+exact H.
+Qed.
+
+Lemma aux_constant_color_in : forall (s : nodeset) (c : S.elt) i, S.In i s -> M.In i (constant_color s c).
+Proof.
+ srun (eauto) use: @constant_color_colors unfold: PositiveMap.In, PositiveMap.MapsTo, nodeset.
+Qed.
+
+Lemma aux_constant_color_subset : forall (s : nodeset) (c : S.elt), S.Subset (Mdomain (constant_color s c)) s.
+Proof.
+ hauto use: Sin_domain, @constant_color_inv unfold: PositiveSet.Subset, PositiveMap.In, PositiveMap.MapsTo, PositiveSet.elt, PositiveMap.key.
+Qed.
+
+Lemma aux_constant_color_find : forall (s : nodeset) (c : S.elt) i ci, M.find i (constant_color s c) = Some ci -> ci = c.
+Proof.
+ hauto use: @constant_color_inv2.
+Qed.
+
+Lemma constant_col_indep_set : forall (g : graph) s c,
+    independent_set g s ->
+    coloring_complete (S.singleton c) (subgraph_of g s) (constant_color s c).
+Proof.
+intros g s c H.
+split.
+- intros i Hi.
+apply aux_constant_color_in.
+eapply aux_subgraph_of_in.
+eexact Hi.
+- eapply indep_set_ok.
++ exact H.
++ apply aux_constant_color_subset.
++ intros i ci Hfind.
+apply aux_constant_color_find in Hfind.
+rewrite Hfind.
+apply S.singleton_2.
+reflexivity.
+Qed.

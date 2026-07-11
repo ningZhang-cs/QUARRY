@@ -1,0 +1,17 @@
+{
+  "idx": 85,
+  "name": "coq-wigderson-subgraph.v-adj_remove_nodes_spec",
+  "project": "coq-wigderson",
+  "file": "subgraph.v",
+  "lemma": "adj_remove_nodes_spec",
+  "solved": false,
+  "leaf_solved": false,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 92.13,
+  "llm_requests": 8,
+  "prompt_tokens": 18147,
+  "completion_tokens": 21615,
+  "total_tokens": 39762,
+  "proof_len": 0
+}

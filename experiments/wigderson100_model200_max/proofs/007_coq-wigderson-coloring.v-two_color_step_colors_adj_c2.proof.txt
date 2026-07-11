@@ -1,0 +1,5 @@
+Lemma two_color_step_colors_adj_c2 : forall g v c1 c2 f i,
+    no_selfloop g -> S.In i (adj g v) -> M.find i (two_color_step g v c1 c2 f) = Some c2.
+Proof.
+ hauto use: PositiveMap.gso, @constant_color_colors unfold: no_selfloop, nodeset, PositiveSet.elt, PositiveSet.In, two_color_step, PositiveOrderedTypeBits.t, node, PositiveMap.key.
+Qed.

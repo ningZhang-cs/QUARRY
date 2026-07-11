@@ -1,0 +1,60 @@
+{
+  "total": 100,
+  "solved": 52,
+  "success_rate": 0.52,
+  "leaf_solved": 52,
+  "decomp_solved": 0,
+  "timed_out": 2,
+  "wall_seconds": 2234.82,
+  "wall_minutes": 37.25,
+  "total_llm_requests": 975,
+  "avg_llm_requests": 9.75,
+  "total_tokens": 4562038,
+  "avg_tokens": 45620.4,
+  "checkpoints": {
+    "1m": {
+      "solved": 34,
+      "rate": 0.34
+    },
+    "2m": {
+      "solved": 42,
+      "rate": 0.42
+    },
+    "3m": {
+      "solved": 46,
+      "rate": 0.46
+    },
+    "5m": {
+      "solved": 50,
+      "rate": 0.5
+    },
+    "10m": {
+      "solved": 52,
+      "rate": 0.52
+    }
+  },
+  "config": {
+    "dataset_pkl": "data/COQ_WIGDERSON_TEST_SAMPLED_DATASET.pkl",
+    "out_dir": "experiments/wigderson100_model200_max",
+    "difficulty_model": "repro_tools/models/difficulty_model_200.json",
+    "disable_ranking": false,
+    "ranking_strategy": "weighted",
+    "ranking_aggregation": "max",
+    "ranking_random_seed": 0,
+    "model": "openai/gpt-5.2",
+    "rollout": 8,
+    "online_top_b": 1,
+    "online_try_all_topb": false,
+    "max_depth": 5,
+    "max_requests": 60,
+    "max_minutes": 10.0,
+    "hammer_timeout": 30,
+    "use_direct_proof": false,
+    "workers": 5,
+    "trace": true,
+    "resume": true,
+    "run_id": "wigderson100_model200_max",
+    "lemmas": "",
+    "limit": 0
+  }
+}

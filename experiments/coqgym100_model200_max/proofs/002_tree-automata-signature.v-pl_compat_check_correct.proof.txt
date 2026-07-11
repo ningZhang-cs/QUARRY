@@ -1,0 +1,17 @@
+Lemma pl_compat_check_correct :
+ forall (p : prec_list) (n : nat),
+ pl_tl_length p n -> pl_compat_check p = Some n.
+Proof.
+intros p n H.
+induction H as [| a pl n H IH | a la ls n H IH1 H0 IH2].
+- reflexivity.
+- simpl. rewrite IH. reflexivity.
+- destruct ls as [a0 la0 ls0|].
++ simpl. simpl in IH2. rewrite IH1, IH2.
+assert (Hbeq : forall m : nat, beq_nat m m = true).
+{ intro m. induction m as [| m' IHm'].
+- reflexivity.
+- simpl. exact IHm'. }
+rewrite Hbeq. reflexivity.
++ simpl in IH2. discriminate IH2.
+Qed.

@@ -1,0 +1,17 @@
+{
+  "idx": 2,
+  "name": "tree-automata-signature.v-pl_compat_check_correct",
+  "project": "tree-automata",
+  "file": "signature.v",
+  "lemma": "pl_compat_check_correct",
+  "solved": true,
+  "leaf_solved": true,
+  "timed_out": false,
+  "error": null,
+  "elapsed_sec": 42.08,
+  "llm_requests": 8,
+  "prompt_tokens": 17154,
+  "completion_tokens": 29118,
+  "total_tokens": 46272,
+  "proof_len": 510
+}

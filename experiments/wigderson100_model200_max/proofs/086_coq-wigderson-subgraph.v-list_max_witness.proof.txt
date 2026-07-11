@@ -1,0 +1,43 @@
+Lemma aux_max_le_gt : forall n m : nat, n <= m \/ m < n.
+Proof.
+intros n m. lia.
+Qed.
+
+Lemma aux_max_l : forall n m : nat, n <= m -> max n m = m.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_max_r : forall n m : nat, m < n -> max n m = n.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_max_choice : forall n m : nat, max n m = n \/ max n m = m.
+Proof.
+intros n m.
+destruct (aux_max_le_gt n m) as [H | H].
+- right. apply aux_max_l. exact H.
+- left. apply aux_max_r. exact H.
+Qed.
+
+Lemma aux_in_list_max : forall l, l <> [] -> In (list_max l) l.
+Proof.
+induction l as [|a l' IH]; intros H.
+- exfalso. apply H. reflexivity.
+- simpl. destruct l' as [|b l''].
++ simpl. rewrite Nat.max_l by lia. left. reflexivity.
++ assert (Hne : b :: l'' <> []) by (intros C; inversion C).
+destruct (aux_max_choice a (list_max (b :: l''))) as [E | E].
+* left. rewrite E. reflexivity.
+* right. rewrite E. apply IH. exact Hne.
+Qed.
+
+Lemma list_max_witness : forall l n, l <> [] -> list_max l = n -> {x | In x l /\ x = n}.
+Proof.
+intros l n Hl Hmax.
+exists n.
+split.
+- rewrite <- Hmax. apply aux_in_list_max. exact Hl.
+- reflexivity.
+Qed.

@@ -1,0 +1,39 @@
+Lemma aux_pl_tl_length_0 :
+forall p : prec_list, pl_tl_length p 0 -> p = prec_empty.
+Proof.
+ sauto lq: on.
+Qed.
+
+Lemma aux_pl_tl_length_S :
+forall (p : prec_list) (n : nat), pl_tl_length p (S n) -> p <> prec_empty.
+Proof.
+ sauto lq: on.
+Qed.
+
+Lemma aux_pl_compat_empty :
+forall p0 p1 : prec_list,
+p0 = prec_empty -> p1 = prec_empty -> pl_compat p0 p1.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma aux_pl_compat_nonempty :
+forall p0 p1 : prec_list,
+p0 <> prec_empty -> p1 <> prec_empty -> pl_compat p0 p1.
+Proof.
+ sfirstorder.
+Qed.
+
+Lemma pl_tl_length_pl_compat :
+ forall (p0 p1 : prec_list) (n : nat),
+ pl_tl_length p0 n -> pl_tl_length p1 n -> pl_compat p0 p1.
+Proof.
+intros p0 p1 n H0 H1.
+destruct n as [| n'].
+- apply aux_pl_compat_empty.
++ apply aux_pl_tl_length_0. exact H0.
++ apply aux_pl_tl_length_0. exact H1.
+- apply aux_pl_compat_nonempty.
++ apply (aux_pl_tl_length_S p0 n'). exact H0.
++ apply (aux_pl_tl_length_S p1 n'). exact H1.
+Qed.
