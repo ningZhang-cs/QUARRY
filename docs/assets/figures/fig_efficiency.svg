@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="316" viewBox="0 0 1000 316" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#16202c">
+  <rect width="1000" height="316" fill="#ffffff"/>
+  <line x1="506" y1="14" x2="506" y2="302" stroke="#dbe2ea" stroke-width="1"/>
+
+  <text x="252" y="24" text-anchor="middle" font-size="14" font-weight="700">(a) Cumulative Success Rate vs. Wall-Clock Time</text>
+
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="58" y1="242" x2="478" y2="242"/>
+    <line x1="58" y1="210" x2="478" y2="210"/>
+    <line x1="58" y1="178" x2="478" y2="178"/>
+    <line x1="58" y1="146" x2="478" y2="146"/>
+    <line x1="58" y1="114" x2="478" y2="114"/>
+    <line x1="58" y1="82" x2="478" y2="82"/>
+    <line x1="58" y1="50" x2="478" y2="50"/>
+  </g>
+  <g stroke="#3a4656" stroke-width="1.2">
+    <line x1="58" y1="50" x2="58" y2="242"/>
+    <line x1="58" y1="242" x2="478" y2="242"/>
+  </g>
+  <line x1="258" y1="50" x2="258" y2="242" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="266" y="232" font-size="11.5" font-weight="600" fill="#526173">&gt;90% solved by 5 min</text>
+
+  <g text-anchor="end" fill="#526173" font-size="11.5">
+    <text x="50" y="246">0%</text>
+    <text x="50" y="214">10%</text>
+    <text x="50" y="182">20%</text>
+    <text x="50" y="150">30%</text>
+    <text x="50" y="118">40%</text>
+    <text x="50" y="86">50%</text>
+    <text x="50" y="54">60%</text>
+  </g>
+  <g text-anchor="middle" fill="#526173" font-size="11.5">
+    <text x="98" y="260">1</text>
+    <text x="138" y="260">2</text>
+    <text x="178" y="260">3</text>
+    <text x="258" y="260">5</text>
+    <text x="458" y="260">10</text>
+    <text x="268" y="280" font-weight="600" fill="#2d3a4a">Wall-Clock Time (min)</text>
+  </g>
+
+  <polyline fill="none" stroke="#235a8c" stroke-width="2.4" points="98,117.2 138,88.4 178,85.2 258,75.6 458,66.0"/>
+  <g fill="#235a8c">
+    <circle cx="98" cy="117.2" r="3.8"/>
+    <circle cx="138" cy="88.4" r="3.8"/>
+    <circle cx="178" cy="85.2" r="3.8"/>
+    <circle cx="258" cy="75.6" r="3.8"/>
+    <circle cx="458" cy="66.0" r="3.8"/>
+    <text x="458" y="57" text-anchor="end" font-size="11.5" font-weight="700">55%</text>
+  </g>
+
+  <polyline fill="none" stroke="#2e6f56" stroke-width="2.4" points="98,133.2 138,107.6 178,94.8 258,82.0 458,75.6"/>
+  <g fill="#2e6f56">
+    <circle cx="98" cy="133.2" r="3.8"/>
+    <circle cx="138" cy="107.6" r="3.8"/>
+    <circle cx="178" cy="94.8" r="3.8"/>
+    <circle cx="258" cy="82.0" r="3.8"/>
+    <circle cx="458" cy="75.6" r="3.8"/>
+    <text x="458" y="92" text-anchor="end" font-size="11.5" font-weight="700">52%</text>
+  </g>
+
+  <polyline fill="none" stroke="#c05237" stroke-width="2.4" points="98,219.9 138,197.9 178,192.4 258,192.4 458,192.4"/>
+  <g fill="#c05237">
+    <circle cx="98" cy="219.9" r="3.8"/>
+    <circle cx="138" cy="197.9" r="3.8"/>
+    <circle cx="178" cy="192.4" r="3.8"/>
+    <circle cx="258" cy="192.4" r="3.8"/>
+    <circle cx="458" cy="192.4" r="3.8"/>
+    <text x="458" y="183" text-anchor="end" font-size="11.5" font-weight="700">15.5%</text>
+  </g>
+
+  <g font-size="11.5" fill="#2d3a4a">
+    <line x1="78" y1="300" x2="96" y2="300" stroke="#235a8c" stroke-width="2.5"/>
+    <text x="102" y="304">CoqGym100</text>
+    <line x1="196" y1="300" x2="214" y2="300" stroke="#2e6f56" stroke-width="2.5"/>
+    <text x="220" y="304">Wigderson100</text>
+    <line x1="330" y1="300" x2="348" y2="300" stroke="#c05237" stroke-width="2.5"/>
+    <text x="354" y="304">TransBench58</text>
+  </g>
+
+  <text x="758" y="24" text-anchor="middle" font-size="14" font-weight="700">(b) LLM Requests per Theorem (vs. Cobblestone)</text>
+
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="566" y1="242" x2="978" y2="242"/>
+    <line x1="566" y1="194" x2="978" y2="194"/>
+    <line x1="566" y1="146" x2="978" y2="146"/>
+    <line x1="566" y1="98" x2="978" y2="98"/>
+    <line x1="566" y1="50" x2="978" y2="50"/>
+  </g>
+  <g stroke="#3a4656" stroke-width="1.2">
+    <line x1="566" y1="50" x2="566" y2="242"/>
+    <line x1="566" y1="242" x2="978" y2="242"/>
+  </g>
+  <g text-anchor="end" fill="#526173" font-size="11.5">
+    <text x="558" y="246">0</text>
+    <text x="558" y="198">5</text>
+    <text x="558" y="150">10</text>
+    <text x="558" y="102">15</text>
+    <text x="558" y="54">20</text>
+  </g>
+
+  <rect x="598" y="131.6" width="38" height="110.4" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="617" y="125" text-anchor="middle" font-size="11.5" fill="#526173">11.5</text>
+  <rect x="642" y="172.9" width="38" height="69.1" rx="2" fill="#235a8c"/>
+  <text x="661" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#235a8c">7.2</text>
+  <text x="639" y="261" text-anchor="middle" font-size="12" font-weight="600">CoqGym100</text>
+  <text x="639" y="277" text-anchor="middle" font-size="11" fill="#526173">38.5K tok</text>
+
+  <rect x="734" y="103.8" width="38" height="138.2" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="753" y="97" text-anchor="middle" font-size="11.5" fill="#526173">14.4</text>
+  <rect x="778" y="147.9" width="38" height="94.1" rx="2" fill="#235a8c"/>
+  <text x="797" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#235a8c">9.8</text>
+  <text x="775" y="261" text-anchor="middle" font-size="12" font-weight="600">Wigderson100</text>
+  <text x="775" y="277" text-anchor="middle" font-size="11" fill="#526173">45.6K tok</text>
+
+  <rect x="870" y="56.7" width="38" height="185.3" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="889" y="50" text-anchor="middle" font-size="11.5" fill="#526173">19.3</text>
+  <rect x="914" y="95.1" width="38" height="146.9" rx="2" fill="#235a8c"/>
+  <text x="933" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#235a8c">15.3</text>
+  <text x="911" y="261" text-anchor="middle" font-size="12" font-weight="600">TransBench58</text>
+  <text x="911" y="277" text-anchor="middle" font-size="11" fill="#526173">46.9K tok</text>
+
+  <g font-size="11.5" fill="#2d3a4a">
+    <rect x="658" y="294" width="12" height="12" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+    <text x="676" y="304">Cobblestone</text>
+    <rect x="778" y="294" width="12" height="12" rx="2" fill="#235a8c"/>
+    <text x="796" y="304">QUARRY (fewer requests)</text>
+  </g>
+</svg>

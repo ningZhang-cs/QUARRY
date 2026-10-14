@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="356" viewBox="0 0 1000 356" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#16202c">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#3a4656"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="356" fill="#ffffff"/>
+
+  <path d="M748 48 V22 H276 V46" fill="none" stroke="#526173" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="512" y="16" text-anchor="middle" font-size="12.5" font-weight="600" fill="#526173">unsolved subgoals re-enter loop (depth &#8804; 5)</text>
+
+  <g stroke="#3a4656" stroke-width="1.4" fill="none" marker-end="url(#arr)">
+    <line x1="126" y1="74" x2="158" y2="74"/>
+    <line x1="392" y1="74" x2="416" y2="74"/>
+    <line x1="636" y1="74" x2="660" y2="74"/>
+    <line x1="846" y1="74" x2="878" y2="74"/>
+  </g>
+
+  <rect x="14" y="48" width="112" height="52" rx="6" fill="#edf6f2" stroke="#2e6f56" stroke-width="1.4"/>
+  <text x="70" y="71" text-anchor="middle" font-weight="700" font-size="14" fill="#16202c">Original</text>
+  <text x="70" y="89" text-anchor="middle" font-weight="700" font-size="14" fill="#16202c">Goal</text>
+
+  <rect x="160" y="48" width="232" height="52" rx="6" fill="#eef4fa" stroke="#235a8c" stroke-width="1.5"/>
+  <text x="276" y="70" text-anchor="middle" font-weight="700" font-size="14.5" fill="#235a8c">1. Generate</text>
+  <text x="276" y="89" text-anchor="middle" font-size="12.5" fill="#526173">LLM (k rollouts) + Rocq check</text>
+
+  <rect x="418" y="48" width="218" height="52" rx="6" fill="#fdf1ed" stroke="#c05237" stroke-width="1.5"/>
+  <text x="527" y="70" text-anchor="middle" font-weight="700" font-size="14.5" fill="#c05237">2. Rank</text>
+  <text x="527" y="89" text-anchor="middle" font-size="12.5" fill="#526173">28-feature difficulty model</text>
+
+  <rect x="662" y="48" width="184" height="52" rx="6" fill="#eef4fa" stroke="#235a8c" stroke-width="1.5"/>
+  <text x="754" y="70" text-anchor="middle" font-weight="700" font-size="14.5" fill="#235a8c">3. Solve</text>
+  <text x="754" y="89" text-anchor="middle" font-size="12.5" fill="#526173">CoqHammer-first DFS</text>
+
+  <rect x="880" y="48" width="106" height="52" rx="6" fill="#edf6f2" stroke="#2e6f56" stroke-width="1.5"/>
+  <text x="933" y="71" text-anchor="middle" font-weight="700" font-size="14" fill="#2e6f56">Verified</text>
+  <text x="933" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#2e6f56">Qed.</text>
+
+  <rect x="160" y="118" width="232" height="154" rx="5" fill="#f7f9fb" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#2d3a4a">
+    <text x="172" y="138" font-weight="700" fill="#235a8c">[LEMMA]</text>
+    <text x="172" y="154">Lemma max_deg_remove_node_le :</text>
+    <text x="172" y="168" fill="#526173">  forall x g, max_deg ...</text>
+    <text x="172" y="182" font-weight="700" fill="#235a8c">[END]</text>
+    <text x="172" y="200" font-weight="700" fill="#235a8c">[LEMMA]</text>
+    <text x="172" y="216">Lemma degree_remove_preserve :</text>
+    <text x="172" y="230" fill="#526173">  forall n g v x, ...</text>
+    <text x="172" y="246" font-weight="700" fill="#2e6f56">[TARGET] Proof. apply ...</text>
+    <text x="172" y="261" font-size="10" fill="#526173">Verified under Admitted sublemmas</text>
+  </g>
+
+  <rect x="418" y="118" width="218" height="154" rx="5" fill="#f7f9fb" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="430" y="138" font-size="11.5" font-weight="600" fill="#16202c">Sublemma scores d&#x03B8;(l) &#x2192; max</text>
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#526173">
+    <text x="430" y="162">remove_le</text>
+    <rect x="524" y="152" width="20" height="12" rx="2" fill="#2e6f56"/>
+    <text x="550" y="162" fill="#16202c" font-weight="600">0.12</text>
+
+    <text x="430" y="184">adj_neq</text>
+    <rect x="524" y="174" width="52" height="12" rx="2" fill="#235a8c"/>
+    <text x="582" y="184" fill="#16202c" font-weight="600">0.34</text>
+
+    <text x="430" y="206">deg_pres</text>
+    <rect x="524" y="196" width="58" height="12" rx="2" fill="#235a8c"/>
+    <text x="588" y="206" fill="#16202c" font-weight="600">0.38</text>
+
+    <text x="430" y="228">ge_deg</text>
+    <rect x="524" y="218" width="76" height="12" rx="2" fill="#c05237"/>
+    <text x="606" y="228" fill="#c05237" font-weight="700">0.51</text>
+  </g>
+  <line x1="430" y1="242" x2="624" y2="242" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="430" y="260" font-size="11" fill="#16202c">Score(c) = max = <tspan font-weight="700" fill="#235a8c">0.51</tspan> <tspan fill="#526173">(vs 0.89 alt.)</tspan></text>
+
+  <rect x="662" y="118" width="184" height="154" rx="5" fill="#f7f9fb" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g stroke="#526173" stroke-width="1.1" fill="none">
+    <line x1="754" y1="154" x2="698" y2="176"/>
+    <line x1="754" y1="154" x2="754" y2="176"/>
+    <line x1="754" y1="154" x2="810" y2="176"/>
+    <line x1="754" y1="204" x2="722" y2="228"/>
+    <line x1="754" y1="204" x2="786" y2="228"/>
+  </g>
+  <g text-anchor="middle" font-size="11" font-weight="600">
+    <rect x="728" y="130" width="52" height="24" rx="4" fill="#eef4fa" stroke="#235a8c" stroke-width="1.2"/>
+    <text x="754" y="146" fill="#235a8c">Goal</text>
+
+    <rect x="674" y="176" width="48" height="26" rx="4" fill="#edf6f2" stroke="#2e6f56" stroke-width="1.2"/>
+    <text x="698" y="193" fill="#2e6f56">Sub1 &#10003;</text>
+
+    <rect x="730" y="176" width="48" height="26" rx="4" fill="#eef4fa" stroke="#235a8c" stroke-width="1.2"/>
+    <text x="754" y="193" fill="#235a8c">Sub2</text>
+
+    <rect x="786" y="176" width="48" height="26" rx="4" fill="#edf6f2" stroke="#2e6f56" stroke-width="1.2"/>
+    <text x="810" y="193" fill="#2e6f56">Sub3 &#10003;</text>
+
+    <rect x="692" y="228" width="58" height="26" rx="4" fill="#edf6f2" stroke="#2e6f56" stroke-width="1.2"/>
+    <text x="721" y="245" fill="#2e6f56">S2.1 &#10003;</text>
+
+    <rect x="758" y="228" width="58" height="26" rx="4" fill="#edf6f2" stroke="#2e6f56" stroke-width="1.2"/>
+    <text x="787" y="245" fill="#2e6f56">S2.2 &#10003;</text>
+  </g>
+
+  <rect x="14" y="294" width="220" height="48" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="124" y="315" text-anchor="middle" font-weight="700" font-size="13.5">Trace logger</text>
+  <text x="124" y="332" text-anchor="middle" font-size="12" fill="#526173">nodes.jsonl + candidates.jsonl</text>
+
+  <line x1="236" y1="318" x2="762" y2="318" stroke="#3a4656" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="500" y="310" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2d3a4a">Offline pairwise margin learning (Algorithm 2 &#x00B7; 200 disjoint CoqGym goals)</text>
+
+  <rect x="766" y="294" width="220" height="48" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="876" y="315" text-anchor="middle" font-weight="700" font-size="13.5">Offline replay</text>
+  <text x="876" y="332" text-anchor="middle" font-size="12" fill="#526173">Learn &#x03B8; &amp; evaluate policies</text>
+</svg>
