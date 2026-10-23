@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QUARRY — Planning to Hammer (OOPSLA 2026)</title>
+  <meta name="description" content="QUARRY: Planning to Hammer — Difficulty-Aware Decomposition for Automating Rocq Proofs. Accepted at OOPSLA 2026 (PACMPL)." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#235a8c" />
+  <meta name="color-scheme" content="light" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QUARRY" />
+  <meta property="og:title" content="Planning to Hammer: Difficulty-Aware Decomposition for Automating Rocq Proofs" />
+  <meta property="og:description" content="QUARRY separates proof planning from execution: LLMs propose Rocq-verified sublemma decompositions, a learned difficulty model ranks candidates by predicted hammer solvability, and CoqHammer discharges leaves recursively. OOPSLA 2026." />
+  <meta property="og:image" content="assets/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="citation_title" content="Planning to Hammer: Difficulty-Aware Decomposition for Automating Rocq Proofs" />
+  <meta name="citation_author" content="Zhang, Ning" />
+  <meta name="citation_author" content="Di, Nongyu" />
+  <meta name="citation_author" content="Li, Zenan" />
+  <meta name="citation_author" content="Yao, Yuan" />
+  <meta name="citation_author" content="Ma, Xiaoxing" />
+  <meta name="citation_publication_date" content="2026/10" />
+  <meta name="citation_journal_title" content="Proceedings of the ACM on Programming Languages (OOPSLA)" />
+  <meta name="citation_volume" content="10" />
+  <meta name="citation_issue" content="OOPSLA2" />
+  <meta name="citation_doi" content="10.1145/3839497" />
+  <meta name="citation_pdf_url" content="assets/pdfs/QUARRY-paper.pdf" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="QUARRY: back to top">
+        <span class="brand-sc">Quarry</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#intro">Introduction</a>
+        <a href="#example">Example</a>
+        <a href="#overview">Overview</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#cite">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1>Planning to Hammer</h1>
+      <p class="hero-subtitle">Difficulty-Aware Decomposition for Automating Rocq Proofs</p>
+
+      <p class="authors">
+        Ning Zhang<sup>1</sup><span class="author-sep">&middot;</span>
+        Nongyu Di<sup>1</sup><span class="author-sep">&middot;</span>
+        Zenan Li<sup>2</sup><span class="author-sep">&middot;</span>
+        Yuan Yao<sup>1</sup><span class="author-sep">&middot;</span>
+        Xiaoxing Ma<sup>1</sup>
+      </p>
+      <div class="affils">
+        <span><sup>1</sup> Nanjing University</span>
+        <span><sup>2</sup> ETH Zurich</span>
+      </div>
+      <p class="venue">Proc. ACM Program. Lang., Vol. 10, No. OOPSLA2, Article 365 (OOPSLA 2026)</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="assets/pdfs/QUARRY-paper.pdf" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Paper
+        </a>
+        <a class="btn" href="https://github.com/ningZhang-cs/QUARRY" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Code
+        </a>
+        <a class="btn" href="https://doi.org/10.1145/3839497" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          DOI
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="intro">
+    <div class="container">
+      <p class="tldr"><strong>TL;DR.</strong> LLMs can sketch high-level proof strategies but stumble on low-level Rocq rigor, whereas CoqHammer reliably discharges local obligations but cannot plan ahead: <strong>QUARRY</strong> separates planning from execution—proposing Rocq-checked sublemma decompositions, ranking candidates by estimated hammer solvability, and discharging leaves recursively.</p>
+
+      <h2 class="sec-title">Introduction</h2>
+      <p class="prose">
+        Interactive theorem provers such as Rocq provide kernel-checked software assurance, yet constructing proofs for program verification remains labor-intensive. Proofs must coordinate interacting definitions, data-structure invariants, and logical specifications across dozens of tactic steps, where a single local error invalidates the script.
+      </p>
+      <p class="prose">
+        Neural and symbolic tools fail for complementary reasons. Frontier LLMs often identify the right proof skeleton but hallucinate auxiliary lemmas or emit ill-typed tactic chains when expanding an entire proof in one pass. Conversely, hammer-style automation such as CoqHammer excels at local equational and set-theoretic goals, but times out when long-range decomposition is required. <strong>Rather than asking one engine to do both, QUARRY plans decompositions first and hands leaf obligations to automation.</strong>
+      </p>
+      <p class="prose">
+        Because recursive search is expensive under a bounded budget, choosing <em>which</em> candidate decomposition to expand is critical: a decomposition is only as tractable as its hardest sublemma. QUARRY validates candidate decompositions in Rocq under temporarily <code>Admitted</code> sublemmas, scores each sublemma from normalized SerAPI proof states using a lightweight learned linear model, and commits to the top-ranked plan. Under a uniform 10-minute budget across CoqGym100, Wigderson100, and TransBench58, QUARRY proves <strong>55%</strong>, <strong>52%</strong>, and <strong>16%</strong> of theorems—improving over the strongest baseline by <strong>7 to 13 percentage points</strong> on every benchmark.
+      </p>
+    </div>
+  </section>
+
+  <section class="band" id="example">
+    <div class="container">
+      <h2 class="sec-title">Running Example</h2>
+      <p class="sec-lead">
+        Consider <code>max_deg_remove_node</code> from the <code>coq-wigderson</code> graph-coloring verification project: removing a vertex <code>x</code> non-adjacent to a maximum-degree vertex <code>v</code> preserves <code>max_deg</code>. The human proof spans over 25 tactics across four interacting definitions (<code>degree</code>, <code>max_deg</code>, <code>remove_node</code>, <code>adj</code>).
+      </p>
+      <ul class="variant-list">
+        <li><strong class="var-b">Monolithic baselines fail.</strong> Standalone CoqHammer times out on the combined search space, and all 8 independent GPT-5.2 full-proof attempts are rejected by Rocq due to hallucinated helper lemmas, <code>Admitted</code> holes, or scope mismatches (<code>Pos.le</code> vs. <code>Nat.le</code>).</li>
+        <li><strong class="var-a">QUARRY plans then hammers.</strong> QUARRY splits the equality via <code>Nat.le_antisymm</code> into four sublemmas, ranks the winning plan ahead of harder alternatives, and constructs a depth-3, 12-node proof tree whose leaves each touch only one or two definitions and close automatically.</li>
+      </ul>
+
+      <div class="fig-card flush">
+        <button class="fig-stage" type="button" aria-label="Zoom Figure 1">
+          <img src="assets/figures/fig_proof_tree.svg" width="1000" height="404" decoding="async" alt="Figure 1: Depth-3, 12-node proof tree for max_deg_remove_node found by QUARRY. Blue nodes are solved by LLM decomposition; green leaves are discharged by CoqHammer or simple induction." />
+          <span class="fig-zoom-hint" aria-hidden="true">Enlarge</span>
+        </button>
+        <p class="fig-caption">
+          <strong>Figure 1.</strong> Proof tree for <code>max_deg_remove_node</code> found by QUARRY (depth 3, 12 nodes). Blue nodes undergo recursive decomposition; green leaves are discharged automatically by CoqHammer or short induction scripts.
+        </p>
+      </div>
+
+      <details class="case-details">
+        <summary>Inspect kernel-checked decompositions across all three benchmarks</summary>
+
+        <div class="tabs-bar" role="tablist" aria-label="Kernel-checked proof decompositions">
+          <button class="tab-btn active" type="button" role="tab" id="case-tab-max_deg" aria-controls="case-panel" aria-selected="true" data-case="max_deg">
+            Wigderson &middot; max_deg_remove_node
+            <span class="pill-mini">(12 nodes)</span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="case-tab-pytha" aria-controls="case-panel" aria-selected="false" tabindex="-1" data-case="pytha">
+            CoqGym &middot; pytha_thm2
+            <span class="pill-mini">(5 nodes)</span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="case-tab-two_sum" aria-controls="case-panel" aria-selected="false" tabindex="-1" data-case="two_sum">
+            TransBench &middot; two_sum_correct
+            <span class="pill-mini">(3 nodes)</span>
+          </button>
+        </div>
+
+        <div class="case-shell" id="case-panel" role="tabpanel" aria-labelledby="case-tab-max_deg">
+          <div class="case-header">
+            <div class="case-title-group">
+              <h3 id="case-title"></h3>
+              <p class="case-meta" id="case-subtitle"></p>
+            </div>
+            <div class="case-badges">
+              <span class="badge-chip event" id="case-bench-badge"></span>
+              <span class="badge-chip win" id="case-tree-badge"></span>
+              <span class="badge-chip leaf" id="case-leaf-badge"></span>
+            </div>
+          </div>
+
+          <div class="case-event-block">
+            <div class="block-label">
+              <span>Target theorem statement</span>
+            </div>
+            <p class="case-meta case-event-desc" id="case-goal-desc"></p>
+            <pre class="code-diff framed" id="case-goal-code"></pre>
+          </div>
+
+          <div class="diff-split">
+            <div class="diff-pane">
+              <div class="diff-pane-head cheaper">
+                <span class="variant-name">
+                  <span class="variant-letter cheaper">P</span>
+                  <span id="case-left-heading"></span>
+                </span>
+              </div>
+              <div class="diff-pane-note" id="case-left-note"></div>
+              <pre class="code-diff" id="case-left-code"></pre>
+            </div>
+
+            <div class="diff-pane">
+              <div class="diff-pane-head hammer">
+                <span class="variant-name">
+                  <span class="variant-letter hammer">H</span>
+                  <span id="case-right-heading"></span>
+                </span>
+              </div>
+              <div class="diff-pane-note" id="case-right-note"></div>
+              <pre class="code-diff" id="case-right-code"></pre>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band" id="overview">
+    <div class="container">
+      <h2 class="sec-title">Technical Overview</h2>
+      <p class="sec-lead">
+        QUARRY organizes proof synthesis into a bounded <strong>Generate&ndash;Rank&ndash;Solve</strong> loop backed by an offline trace-driven difficulty learner.
+      </p>
+
+      <div class="fig-card">
+        <button class="fig-stage" type="button" aria-label="Zoom Figure 2">
+          <img src="assets/figures/fig_workflow.svg" width="1000" height="356" loading="lazy" decoding="async" alt="Figure 2: QUARRY Generate-Rank-Solve loop and offline trace-driven Algorithm 2 weight learning pipeline." />
+          <span class="fig-zoom-hint" aria-hidden="true">Enlarge</span>
+        </button>
+        <p class="fig-caption">
+          <strong>Figure 2.</strong> The QUARRY workflow. Valid decompositions are filtered by Rocq under temporarily <code>Admitted</code> sublemmas, ranked by predicted max sublemma difficulty, and recursively solved hammer-first. Execution traces support offline weight learning (Algorithm 2).
+        </p>
+      </div>
+
+      <ol class="steps-list">
+        <li>
+          <strong>Generate &amp; Verify.</strong> Whenever CoqHammer cannot close a goal directly, the LLM proposes <code>k</code> structured candidate decompositions (<code>[LEMMA]</code> declarations plus a <code>[TARGET]</code> tactic proof). Rocq immediately checks that every sublemma parses and that the target proof closes the goal assuming the sublemmas are <code>Admitted</code>, discarding ill-typed or circular plans.
+        </li>
+        <li>
+          <strong>Rank by Estimated Solvability.</strong> For each surviving sublemma, SerAPI runs <code>Proof. repeat intro.</code> to normalize top-level binders into an intros-state and extracts 28 lightweight features (19 normalized proof-state features + 9 raw statement features). A linear model learned offline via pairwise squared-hinge margin loss (Algorithm 2, trained on 200 project-disjoint CoqGym goals) scores each sublemma, and candidates are sorted ascending by <code>max</code> sublemma difficulty to avoid bottleneck obligations.
+        </li>
+        <li>
+          <strong>Commit &amp; Solve Hammer-First.</strong> QUARRY commits to the top-<code>B</code> candidate (<code>B = 1</code> by default) and recursively discharges its sublemmas within a hard budget (depth &le; 5, &le; 60 LLM requests, 10-minute wall-clock timeout). CoqHammer runs as a trusted fast path at every node, reusing already-proved sublemmas and returning a complete, kernel-checked Rocq proof with zero <code>Admitted</code>.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="experiments">
+    <div class="container">
+      <h2 class="sec-title">Experiments</h2>
+      <p class="sec-lead">
+        We evaluate QUARRY on <strong>258 theorems</strong> across three benchmarks—<strong>CoqGym100</strong> (100 theorems, 17 projects), <strong>Wigderson100</strong> (100 graph-verification theorems), and <strong>TransBench58</strong> (58 Rust/Verus-to-Rocq translations)—under a uniform 10-minute wall-clock budget with GPT-5.2 as the shared LLM backend.
+      </p>
+
+      <div class="tabs-bar" role="tablist" aria-label="Evaluation results">
+        <button class="tab-btn active" type="button" role="tab" id="result-tab-rq1" aria-controls="result-panel-rq1" aria-selected="true" data-result-tab="rq1">RQ1: Effectiveness</button>
+        <button class="tab-btn" type="button" role="tab" id="result-tab-rq2" aria-controls="result-panel-rq2" aria-selected="false" tabindex="-1" data-result-tab="rq2">RQ2: Efficiency</button>
+        <button class="tab-btn" type="button" role="tab" id="result-tab-rq3" aria-controls="result-panel-rq3" aria-selected="false" tabindex="-1" data-result-tab="rq3">RQ3 &amp; RQ5: Ablations</button>
+        <button class="tab-btn" type="button" role="tab" id="result-tab-rq4" aria-controls="result-panel-rq4" aria-selected="false" tabindex="-1" data-result-tab="rq4">RQ4: Scaling &amp; Backends</button>
+      </div>
+
+      <div class="tab-panel active" id="result-panel-rq1" role="tabpanel" aria-labelledby="result-tab-rq1" data-result-panel="rq1">
+        <div class="finding-box">
+          <strong class="tag">RQ1.</strong>
+          QUARRY outperforms all seven baselines on every benchmark, solving <strong>55%</strong> of CoqGym100, <strong>52%</strong> of Wigderson100, and <strong>16%</strong> (9/58) of TransBench58—a <strong>+7 to +13 percentage point</strong> margin over the strongest baseline. Replacing CoqHammer with Cobblestone as the modular leaf-goal solver further proves <strong>126 / 258</strong> theorems (+7 on CoqGym100, +3 on Wigderson100).
+        </div>
+
+        <p class="table-note">
+          Added Value <code>AV(QUARRY | B)</code> measures the share of theorems proved by QUARRY that baseline <code>B</code> misses, relative to <code>B</code>&rsquo;s solved set. All systems are re-run under a uniform 10-minute per-theorem budget.
+        </p>
+
+        <div class="controls-row">
+          <div class="seg-group" role="group" aria-label="Benchmark selector">
+            <button class="seg-btn active" type="button" aria-pressed="true" data-rq1-bench="all">All (258)</button>
+            <button class="seg-btn" type="button" aria-pressed="false" data-rq1-bench="coqgym">CoqGym100</button>
+            <button class="seg-btn" type="button" aria-pressed="false" data-rq1-bench="wigderson">Wigderson100</button>
+            <button class="seg-btn" type="button" aria-pressed="false" data-rq1-bench="transbench">TransBench58</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Effectiveness benchmark leaderboard">
+            <table class="data-table" id="lb-table">
+              <thead>
+                <tr>
+                  <th scope="col">System</th>
+                  <th scope="col" class="col-family">Paradigm</th>
+                  <th scope="col" class="num sortable sorted" data-sort="rate" aria-sort="descending"><button class="th-sort" type="button">Success Rate <span class="sort-arrow" aria-hidden="true">&#9660;</span></button></th>
+                  <th scope="col" class="bar-cell col-bar">Solved Share</th>
+                  <th scope="col" class="num">Theorems</th>
+                  <th scope="col" class="num">QUARRY AV (%)</th>
+                </tr>
+              </thead>
+              <tbody id="lb-body">
+                <tr><td colspan="6">Loading benchmark results&hellip;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot" id="lb-foot"></div>
+        </div>
+
+        <div class="finding-box lb-takeaway" id="lb-takeaway" aria-live="polite"></div>
+      </div>
+
+      <div class="tab-panel" id="result-panel-rq2" role="tabpanel" aria-labelledby="result-tab-rq2" data-result-panel="rq2">
+        <div class="finding-box">
+          <strong class="tag">RQ2.</strong>
+          Over <strong>90%</strong> of QUARRY&rsquo;s eventually proved theorems complete within 5 minutes (94.5% on CoqGym100, 96.2% on Wigderson100, 100% on TransBench58), with a median solving time of 1&ndash;2 minutes. QUARRY also requires fewer LLM requests per theorem than Cobblestone across all three benchmarks (7.2 vs. 11.5, 9.8 vs. 14.4, and 15.3 vs. 19.3), because hammer-first leaves avoid iterative repair loops.
+        </div>
+
+        <div class="fig-card flush">
+          <button class="fig-stage" type="button" aria-label="Zoom Figure 3">
+            <img src="assets/figures/fig_efficiency.svg" width="1000" height="316" loading="lazy" decoding="async" alt="Figure 3: Cumulative success rate over 10-minute wall-clock time and per-theorem LLM request comparison between QUARRY and Cobblestone." />
+            <span class="fig-zoom-hint" aria-hidden="true">Enlarge</span>
+          </button>
+          <p class="fig-caption">
+            <strong>Figure 3.</strong> Efficiency profile (Figures 4 &amp; 5 in the paper). (a) Cumulative success rate plateaus cleanly after 5 minutes. (b) QUARRY issues substantially fewer LLM requests per theorem than Cobblestone on every benchmark while proving more theorems.
+          </p>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="result-panel-rq3" role="tabpanel" aria-labelledby="result-tab-rq3" data-result-panel="rq3">
+        <div class="finding-box">
+          <strong class="tag">RQ3 &amp; RQ5.</strong>
+          Both core design choices matter individually. Difficulty-aware ranking lifts success by <strong>+3 to +4 percentage points</strong> while lowering total LLM requests; invoking CoqHammer at every recursive node outperforms both no-hammer and root-only union by <strong>+6 to +12 percentage points</strong>. For the ranker itself, combining normalized intros-state features with raw statement features (28 features) and aggregating via <code>max</code> (penalizing bottleneck sublemmas) achieves the strongest cross-distribution transfer.
+        </div>
+
+        <div class="sub-grid-2">
+          <div class="mini-card">
+            <h4>Component Ablations (Table 3)</h4>
+            <p class="desc">Success rate (%) isolating difficulty ranking and recursive CoqHammer integration.</p>
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Configuration</th>
+                      <th scope="col" class="num">CG100</th>
+                      <th scope="col" class="num">Wig100</th>
+                      <th scope="col" class="num">TB58</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ablation-comp-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h4>Difficulty Model Design (Table 5)</h4>
+            <p class="desc">Offline-replay success rate (%) varying feature groups and sublemma aggregation.</p>
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Configuration</th>
+                      <th scope="col" class="num">CG100</th>
+                      <th scope="col" class="num">Wig100</th>
+                      <th scope="col" class="num">TB58</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ablation-rank-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="result-panel-rq4" role="tabpanel" aria-labelledby="result-tab-rq4" data-result-panel="rq4">
+        <div class="finding-box">
+          <strong class="tag">RQ4.</strong>
+          Effectiveness scales smoothly with the per-node rollout budget <code>k</code> up to <code>k &approx; 12</code>; the default <code>k = 8</code> captures most of the gain within 60 requests. QUARRY also transfers across five LLM backends—reaching <strong>58% / 54% / 19%</strong> with GPT-5.4—while proved proof trees stay compact at an average of <strong>1.72 sublemmas</strong> per theorem (69% discharged directly at leaves).
+        </div>
+
+        <div class="fig-card">
+          <button class="fig-stage" type="button" aria-label="Zoom Figure 4">
+            <img src="assets/figures/fig_scaling_backends.svg" width="1000" height="320" loading="lazy" decoding="async" alt="Figure 4: Rollout budget scaling curves and LLM backend sensitivity across GPT-5.4, GPT-5.2, Claude 4.6, DeepSeek, and MiniMax." />
+            <span class="fig-zoom-hint" aria-hidden="true">Enlarge</span>
+          </button>
+          <p class="fig-caption">
+            <strong>Figure 4.</strong> Budget and backend sensitivity (Figures 6 &amp; 8 in the paper). (a) Theorems proved as a function of rollout budget <code>k</code>. (b) Success rate across five LLM backends under identical budgets and prompts.
+          </p>
+        </div>
+
+        <div class="stat-strip" aria-label="Proof tree statistics for 116 proved theorems">
+          <div class="stat-card">
+            <div class="stat-num">116</div>
+            <div class="stat-label">Proved Theorems</div>
+            <div class="stat-sub">55 / 52 / 9 across 3 suites</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">316</div>
+            <div class="stat-label">Total Proof Nodes</div>
+            <div class="stat-sub">132 / 164 / 20</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">200</div>
+            <div class="stat-label">Sublemmas Introduced</div>
+            <div class="stat-sub">77 / 112 / 11</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">1.72</div>
+            <div class="stat-label">Avg Sublemmas</div>
+            <div class="stat-sub">1.40 / 2.15 / 1.22</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">69%</div>
+            <div class="stat-label">Leaf Automation</div>
+            <div class="stat-sub">Max 25 sublemmas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="cite">
+    <div class="container">
+      <h2 class="sec-title">Citation</h2>
+      <div class="cite-row">
+        <p>If you use QUARRY or TransBench58 in your research, please cite:</p>
+        <button class="copy-btn-inline" type="button" data-copy-target="bibtex-code">Copy</button>
+      </div>
+      <div class="bibtex-wrap">
+        <pre class="bibtex-pre" id="bibtex-code">@article{zhang2026quarry,
+  author     = {Zhang, Ning and Di, Nongyu and Li, Zenan and Yao, Yuan and Ma, Xiaoxing},
+  title      = {Planning to Hammer: Difficulty-Aware Decomposition for Automating Rocq Proofs},
+  journal    = {Proceedings of the ACM on Programming Languages},
+  volume     = {10},
+  number     = {OOPSLA2},
+  articleno  = {365},
+  numpages   = {26},
+  month      = oct,
+  year       = {2026},
+  doi        = {10.1145/3839497}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>QUARRY</strong> &middot; OOPSLA 2026 &middot; Nanjing University &amp; ETH Zurich</span>
+      <span>
+        <a href="assets/pdfs/QUARRY-paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+        &middot;
+        <a href="https://github.com/ningZhang-cs/QUARRY" target="_blank" rel="noopener">Code (GitHub)</a>
+        &middot;
+        <a href="https://doi.org/10.1145/3839497" target="_blank" rel="noopener">DOI</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure view" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <p class="lightbox-cap" id="lightbox-cap"></p>
+        <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
