@@ -1,11 +1,20 @@
 # QUARRY: Planning to Hammer — Difficulty-Aware Decomposition for Automating Rocq Proofs
 
+[![OOPSLA 2026](https://img.shields.io/badge/OOPSLA-2026-235A8C?style=flat-square)](https://doi.org/10.1145/3839497)
+[![Project Website](https://img.shields.io/badge/Website-QUARRY-2E6F56?style=flat-square)](https://ningzhang-cs.github.io/QUARRY/)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-C05237?style=flat-square)](https://ningzhang-cs.github.io/QUARRY/assets/pdfs/QUARRY-paper.pdf)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-475569?style=flat-square)](LICENSE)
+
 QUARRY is a planning-based automated theorem-proving system for
 [Rocq/Coq](https://rocq-prover.org/) (OOPSLA 2026). Given a proof obligation,
 it tries CoqHammer as a fast path, asks an LLM for candidate decompositions,
 verifies each candidate in Rocq using temporarily `Admitted` sublemmas, ranks
 valid candidates with a lightweight learned difficulty model, and recursively
 discharges the selected sublemmas.
+
+- **Project Page:** https://ningzhang-cs.github.io/QUARRY/
+- **Paper (PDF):** https://ningzhang-cs.github.io/QUARRY/assets/pdfs/QUARRY-paper.pdf
+- **DOI:** https://doi.org/10.1145/3839497
 
 At a high level, an online run performs the following loop:
 
@@ -42,6 +51,7 @@ QUARRY/
 ├── configs/                               # Configuration files
 ├── switches/                              # Exported opam switch definitions
 ├── verus2coq/                             # Rust/Verus-to-Rocq translation pipeline for TransBench
+├── docs/                                  # Project website (GitHub Pages)
 └── offline_replay.py                      # Standalone offline trace replay utility
 ```
 

@@ -1,0 +1,73 @@
+{
+  "rq1": {
+    "all": {
+      "label": "All Benchmarks (n = 258)",
+      "takeaway": "Across all 258 theorems under a uniform 10-minute budget (GPT-5.2), QUARRY solves 116 theorems (45.0%), outperforming the strongest baseline PALM (34.5%) by +10.5 percentage points and Cobblestone (28.7%) by +16.3 percentage points. Replacing CoqHammer with Cobblestone as the leaf solver further reaches 126 / 258 (48.8%).",
+      "rows": [
+        { "key": "quarry", "method": "QUARRY (ours)", "category": "Planning + Hammer", "rate": 45.0, "solved": "116 / 258", "av": null, "highlight": true },
+        { "key": "palm", "method": "PALM", "category": "Retrieval + LLM", "rate": 34.5, "solved": "89 / 258", "av": 40.4 },
+        { "key": "cot", "method": "ChainOfThought", "category": "One-shot LLM", "rate": 29.8, "solved": "77 / 258", "av": 59.7 },
+        { "key": "cobblestone", "method": "Cobblestone", "category": "LLM Proof Repair", "rate": 28.7, "solved": "74 / 258", "av": 78.4 },
+        { "key": "coqhammer", "method": "CoqHammer", "category": "ATP / Hammer", "rate": 15.9, "solved": "41 / 258", "av": 182.9 },
+        { "key": "proverbot", "method": "Proverbot9001", "category": "Neural Tactic Search", "rate": 8.9, "solved": "23 / 258", "av": 404.3 }
+      ]
+    },
+    "coqgym": {
+      "label": "CoqGym100 (n = 100)",
+      "takeaway": "On CoqGym100, QUARRY proves 55 / 100 theorems (55.0%), improving by +7 pp over PALM (48%) and +17 pp over Cobblestone (38%), while using 7.2 LLM requests per theorem vs. Cobblestone's 11.5. Using Cobblestone as QUARRY's leaf solver proves 62 / 100 (+7).",
+      "rows": [
+        { "key": "quarry", "method": "QUARRY (ours)", "category": "Planning + Hammer", "rate": 55.0, "solved": "55 / 100", "av": null, "highlight": true },
+        { "key": "palm", "method": "PALM", "category": "Retrieval + LLM", "rate": 48.0, "solved": "48 / 100", "av": 27.1 },
+        { "key": "cot", "method": "ChainOfThought", "category": "One-shot LLM", "rate": 45.0, "solved": "45 / 100", "av": 37.8 },
+        { "key": "cobblestone", "method": "Cobblestone", "category": "LLM Proof Repair", "rate": 38.0, "solved": "38 / 100", "av": 78.9 },
+        { "key": "coqhammer", "method": "CoqHammer", "category": "ATP / Hammer", "rate": 19.0, "solved": "19 / 100", "av": 189.5 },
+        { "key": "proverbot", "method": "Proverbot9001", "category": "Neural Tactic Search", "rate": 13.0, "solved": "13 / 100", "av": 323.1 }
+      ]
+    },
+    "wigderson": {
+      "label": "Wigderson100 (n = 100)",
+      "takeaway": "On Wigderson100 (graph-coloring software verification), QUARRY proves 52 / 100 theorems (52.0%), outperforming PALM (39%) by +13 pp and Cobblestone (35%) by +17 pp. Using Cobblestone as QUARRY's leaf solver proves 55 / 100 (+3).",
+      "rows": [
+        { "key": "quarry", "method": "QUARRY (ours)", "category": "Planning + Hammer", "rate": 52.0, "solved": "52 / 100", "av": null, "highlight": true },
+        { "key": "palm", "method": "PALM", "category": "Retrieval + LLM", "rate": 39.0, "solved": "39 / 100", "av": 41.0 },
+        { "key": "cobblestone", "method": "Cobblestone", "category": "LLM Proof Repair", "rate": 35.0, "solved": "35 / 100", "av": 57.1 },
+        { "key": "cot", "method": "ChainOfThought", "category": "One-shot LLM", "rate": 31.0, "solved": "31 / 100", "av": 67.7 },
+        { "key": "coqhammer", "method": "CoqHammer", "category": "ATP / Hammer", "rate": 22.0, "solved": "22 / 100", "av": 136.4 },
+        { "key": "tactician", "method": "Tactician", "category": "Online Tactic Learner", "rate": 13.0, "solved": "13 / 100", "av": 300.0 },
+        { "key": "proverbot", "method": "Proverbot9001", "category": "Neural Tactic Search", "rate": 10.0, "solved": "10 / 100", "av": 420.0 }
+      ]
+    },
+    "transbench": {
+      "label": "TransBench58 (n = 58)",
+      "takeaway": "On TransBench58 (out-of-distribution Rust/Verus-to-Rocq specifications), non-LLM baselines prove 0 theorems and LLM baselines reach 2-3%. QUARRY proves 9 / 58 (15.5%, rounded to 16% in Table 2), a +13 pp margin over the strongest baseline.",
+      "rows": [
+        { "key": "quarry", "method": "QUARRY (ours)", "category": "Planning + Hammer", "rate": 15.5, "solved": "9 / 58", "av": null, "highlight": true },
+        { "key": "palm", "method": "PALM", "category": "Retrieval + LLM", "rate": 3.4, "solved": "2 / 58", "av": 350.0 },
+        { "key": "cot", "method": "ChainOfThought", "category": "One-shot LLM", "rate": 1.7, "solved": "1 / 58", "av": 800.0 },
+        { "key": "cobblestone", "method": "Cobblestone", "category": "LLM Proof Repair", "rate": 1.7, "solved": "1 / 58", "av": 800.0 },
+        { "key": "rango", "method": "Rango", "category": "Retrieval + Repair", "rate": 1.7, "solved": "1 / 58", "av": 800.0 },
+        { "key": "coqhammer", "method": "CoqHammer", "category": "ATP / Hammer", "rate": 0.0, "solved": "0 / 58", "av": "inf" },
+        { "key": "tactician", "method": "Tactician", "category": "Online Tactic Learner", "rate": 0.0, "solved": "0 / 58", "av": "inf" },
+        { "key": "proverbot", "method": "Proverbot9001", "category": "Neural Tactic Search", "rate": 0.0, "solved": "0 / 58", "av": "inf" }
+      ]
+    }
+  },
+  "ablations": {
+    "components": [
+      { "group": "Ranking ablation", "config": "QUARRY-NoRank (unranked)", "coqgym": 51, "wigderson": 49, "transbench": 12 },
+      { "group": "Ranking ablation", "config": "QUARRY (with difficulty ranking)", "coqgym": 55, "wigderson": 52, "transbench": 16, "highlight": true },
+      { "group": "Hammer integration", "config": "CoqHammer only", "coqgym": 19, "wigderson": 22, "transbench": 0 },
+      { "group": "Hammer integration", "config": "QUARRY-NoHammer", "coqgym": 41, "wigderson": 23, "transbench": 9 },
+      { "group": "Hammer integration", "config": "QUARRY-NoHammer U CoqHammer", "coqgym": 49, "wigderson": 40, "transbench": 9 },
+      { "group": "Hammer integration", "config": "QUARRY (hammer at every node)", "coqgym": 55, "wigderson": 52, "transbench": 16, "highlight": true }
+    ],
+    "ranking": [
+      { "group": "Feature set", "config": "Statement only (9 features)", "coqgym": 49, "wigderson": 51, "transbench": 9 },
+      { "group": "Feature set", "config": "Intros-state only (19 features)", "coqgym": 54, "wigderson": 50, "transbench": 14 },
+      { "group": "Feature set", "config": "Full feature set (28 features, default)", "coqgym": 55, "wigderson": 52, "transbench": 16, "highlight": true },
+      { "group": "Aggregation", "config": "mean", "coqgym": 50, "wigderson": 49, "transbench": 10 },
+      { "group": "Aggregation", "config": "sum", "coqgym": 53, "wigderson": 51, "transbench": 14 },
+      { "group": "Aggregation", "config": "max (bottleneck, default)", "coqgym": 55, "wigderson": 52, "transbench": 16, "highlight": true }
+    ]
+  }
+}
